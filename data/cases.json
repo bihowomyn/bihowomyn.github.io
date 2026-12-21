@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "site": "비혼호남여성모임 비호 (@biho_womyn)",
+    "archive": "비호(庇護) · 페미사이드 사법감시 아카이브",
+    "updatedAt": "2026-12-22",
+    "updatedText": "2026. 12. 22.",
+    "officialX": "https://x.com/biho_womyn",
+    "officialEmail": "biho240816@gmail.com",
+    "notes": "공개된 수사기관 발표와 언론 보도로 확인된 날짜·사실만 기록한다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다."
+  },
+  "cases": [
+    {
+      "id": "daejeon-doan-robbery-murder",
+      "title": "대전 도안동 강도살인 범죄",
+      "incidentDate": "2026-12-01",
+      "incidentDateText": "2026. 12. 1.(화)",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "공소청 송치 · 기소 대기",
+      "location": "대전 서구 도안동",
+      "charges": "강도살인 · 특수체포감금",
+      "disclosure": {
+        "status": "공개",
+        "date": "2026-12-08",
+        "dateText": "2026. 12. 8.(화)",
+        "decisionDate": "2026-12-07",
+        "note": "전날(12. 7.) 신상정보공개심의위원회 의결 · 본인 이의 없음으로 유예 없이 공개 · 대전경찰청 누리집 게시(2027. 1. 7.까지 30일간)"
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "지성오",
+        "descriptor": "한국남성",
+        "age": "32"
+      },
+      "summary": [
+        "SNS로 검색한 일면식 없는 30대 여성 강도살인 혐의",
+        "집행유예 기간 재범"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 구속",
+          "date": "2026-12-03",
+          "dateText": "2026. 12. 03.(목)",
+          "state": "done",
+          "note": "대전지방법원 구속영장 발부"
+        },
+        {
+          "label": "피의자 송치",
+          "date": "2026-12-10",
+          "dateText": "2026. 12. 10.(목)",
+          "state": "done",
+          "note": "강도살인·특수체포감금 혐의 · 대전지방공소청 구속 송치"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "2026. 12. 22. 기준 공개 보도로 확인된 기소 발표 없음"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 8.",
+          "title": "대전 강도살인 피의자 신상공개…32살 지성오",
+          "url": "https://www.yna.co.kr/view/MYH20261208005900038"
+        },
+        {
+          "outlet": "더팩트",
+          "date": "2026. 12. 8.",
+          "title": "대전 도안동 강도살인 피의자는 32세 지성오…경찰, 신상 공개",
+          "url": "https://news.tf.co.kr/read/national/2398039.htm"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 10.",
+          "title": "대전서 30대 여성 위협해 61만원 뺏고 살해한 지성오 구속 송치",
+          "url": "https://www.yna.co.kr/view/AKR20261210111000063"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 10.",
+          "title": "'동거인 흉기 협박' 집유 전력…강도살인 지성오 송치",
+          "url": "https://www.newsis.com/view/NISX20261210_0003903870"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    }
+  ]
+}
