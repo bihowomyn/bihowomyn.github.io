@@ -224,6 +224,8 @@
       var countEl = $('[data-count="' + key + '"]');
       if (countEl) countEl.textContent = String(counts[key]);
     });
+    var allCountEl = $('[data-count="all"]');
+    if (allCountEl) allCountEl.textContent = String(counts.total);
   }
 
   function render() {
