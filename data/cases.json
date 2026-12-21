@@ -10,14 +10,117 @@
   },
   "cases": [
     {
+      "id": "jeonju-deokjin-gu-wife-assault-threat",
+      "title": "전북특별자치도 전주시 덕진구 흉기 들고 아내 폭행·자녀 위협 혐의 사건",
+      "incidentDate": "2026-12-17",
+      "incidentDateText": "2026. 12. 17.(목)",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "불구속 · 경찰 조사 중",
+      "location": "전북특별자치도 전주시 덕진구",
+      "charges": "특수협박 · 폭행 등 혐의",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "30대",
+        "note": "현행범 체포 · 불구속 조사 중"
+      },
+      "summary": [
+        "2026. 12. 17. 오전 2시께 전북특별자치도 전주시 덕진구의 한 아파트에서 술에 취해 흉기를 들고 30대 아내를 때리고 어린 자녀들을 위협한 혐의(특수협박·폭행 등)로 현행범 체포돼 조사 중",
+        "경찰은 흉기를 휘두르지 않았고 가족이 다치지 않은 것으로 파악 · 피의자는 \"술에 많이 취해 기억이 안 난다\"고 진술, 이전 가정폭력·아동학대 신고 이력 없음 — 구속·송치 여부 미확인(2026. 12. 22. 기준)"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 현행범 체포",
+          "date": "2026-12-17",
+          "dateText": "2026. 12. 17.(목)",
+          "state": "done",
+          "note": "전북 전주덕진경찰서 · 아내 신고로 출동해 현장에서 체포"
+        },
+        {
+          "label": "피의자 구속영장 신청",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "미확인",
+          "note": "2026. 12. 22. 기준 공개 보도로 확인된 구속영장 신청 발표 없음"
+        },
+        {
+          "label": "피의자 송치",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "미확인",
+          "note": "2026. 12. 22. 기준 공개 보도로 확인된 송치 발표 없음"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "기소 후 법원의 기일 지정 예정"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 17.",
+          "title": "술 취해 아내 폭행·자녀 위협한 30대 조사",
+          "url": "https://www.yna.co.kr/view/AKR20261217139800055"
+        },
+        {
+          "outlet": "뉴스1",
+          "date": "2026. 12. 17.",
+          "title": "만취해 흉기 들고 아내 폭행·자녀 위협한 30대 현행범 체포",
+          "url": "https://www.news1.kr/local/jeonbuk/6390526"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 17.",
+          "title": "아내와 다투다 폭행한 30대 남편 현행범 체포",
+          "url": "https://www.newsis.com/view/NISX20261217_0003913519"
+        },
+        {
+          "outlet": "문화일보",
+          "date": "2026. 12. 19.",
+          "title": "술취해 새벽 2시 아내 때리고 자녀 위협한 30대 가장",
+          "url": "https://www.munhwa.com/article/11639913"
+        },
+        {
+          "outlet": "전북CBS 노컷뉴스",
+          "date": "2026. 12. 17.",
+          "title": "술 취해 흉기 들고 아내 폭행, 자녀 위협한 30대 체포",
+          "url": "https://jb.nocutnews.co.kr/news/6623459"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
       "id": "gwangju-ochi-dong-murder",
-      "title": "전남광주 북구 오치동 교제폭력·여성 지인 2인 살인 및 살인미수 페미사이드 사건",
+      "title": "전남광주통합특별시 북구 오치동 교제폭력·여성 지인 2인 살인 및 살인미수 페미사이드 사건",
       "incidentDate": "2026-12-13",
       "incidentDateText": "2026. 12. 13.(일)",
       "phase": "investigation",
       "phaseLabel": "수사중",
       "stageLabel": "구속 · 기소 대기",
-      "location": "전남광주 북구 오치동",
+      "location": "전남광주통합특별시 북구 오치동",
       "charges": "살인 · 살인미수",
       "disclosure": {
         "status": "없음",
@@ -32,7 +135,7 @@
         "age": "57"
       },
       "summary": [
-        "전남광주 북구 오치동 아파트에서 50대 애인 여성의 지인인 50대 여성 2명을 흉기로 살해하고 애인 여성에게 중상을 입힘",
+        "전남광주통합특별시 북구 오치동 아파트에서 50대 애인 여성의 지인인 50대 여성 2명을 흉기로 살해하고 애인 여성에게 중상을 입힘",
         "2023년부터 교제폭력 신고 8차례(애인 여성 피해 신고 5차례)·A등급 안전조치 이력, 구속영장 불청구 및 안전조치 종료 엿새 만에 발생"
       ],
       "timeline": [
@@ -98,14 +201,116 @@
       "verifiedText": "2026. 12. 22."
     },
     {
+      "id": "iksan-mother-assault-murder",
+      "title": "전북특별자치도 익산시 80대 모친 폭행 살해·친형 폭행 혐의 사건",
+      "incidentDate": "2026-12-12",
+      "incidentDateText": "2026. 12. 12.(토)",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "공소청 송치 · 기소 대기",
+      "location": "전북특별자치도 익산시",
+      "charges": "존속살해 · 특수상해",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "50대",
+        "note": "구속 상태 · 현장에서 체포"
+      },
+      "summary": [
+        "2026. 12. 12. 오전 8시 20분께 전북특별자치도 익산시의 자택에서 80대 어머니를 폭행해 숨지게 하고, 말리던 50대 친형을 의자 등으로 때려 다치게 한 혐의(존속살해·특수상해)",
+        "\"어머니가 약을 먹이려 해 화가 났다\"는 취지 진술 — 12. 14. 구속, 12. 18. 공소청 구속 송치, 기소 여부 미확인(2026. 12. 22. 기준)"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 체포",
+          "date": "2026-12-12",
+          "dateText": "2026. 12. 12.(토)",
+          "state": "done",
+          "note": "익산시 자택 · 친형 신고로 출동한 전북 익산경찰서가 현장에서 체포"
+        },
+        {
+          "label": "피의자 구속영장 신청",
+          "date": "2026-12-13",
+          "dateText": "2026. 12. 13.(일)",
+          "state": "done",
+          "note": "존속살해·특수상해 혐의"
+        },
+        {
+          "label": "피의자 구속",
+          "date": "2026-12-14",
+          "dateText": "2026. 12. 14.(월)",
+          "state": "done",
+          "note": "구속영장 발부"
+        },
+        {
+          "label": "피의자 송치",
+          "date": "2026-12-18",
+          "dateText": "2026. 12. 18.(금)",
+          "state": "done",
+          "note": "익산경찰서 → 공소청 구속 송치"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "2026. 12. 22. 기준 공개 보도로 확인된 기소 발표 없음"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 18.",
+          "title": "80대 어머니 폭행해 숨지게 한 50대 아들 구속 송치",
+          "url": "https://www.yna.co.kr/view/AKR20261218111300055"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 14.",
+          "title": "어머니 폭행해 숨지게 하고 형까지 때린 50대 구속",
+          "url": "https://www.newsis.com/view/NISX20261214_0003908615"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 13.",
+          "title": "경찰, 80대 어머니 폭행해 숨지게 한 50대 아들 구속영장",
+          "url": "https://www.yna.co.kr/view/AKR20261213023700055"
+        },
+        {
+          "outlet": "노컷뉴스",
+          "date": "2026. 12. 18.",
+          "title": "80대 모친 폭행해 숨지게 한 아들 송치…정신과 약 복용 문제로 다퉈",
+          "url": "https://www.nocutnews.co.kr/news/6624253"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
       "id": "daejeon-doan-robbery-murder",
-      "title": "대전 도안동 강도살인 범죄",
+      "title": "대전광역시 서구 도안동 강도살인 범죄",
       "incidentDate": "2026-12-01",
       "incidentDateText": "2026. 12. 1.(화)",
       "phase": "investigation",
       "phaseLabel": "수사중",
       "stageLabel": "공소청 송치 · 기소 대기",
-      "location": "대전 서구 도안동",
+      "location": "대전광역시 서구 도안동",
       "charges": "강도살인 · 특수체포감금",
       "disclosure": {
         "status": "공개",
@@ -187,7 +392,7 @@
     },
     {
       "id": "sejong-middle-school-retaliatory-murder",
-      "title": "세종 중학교 교직원 보복살인 페미사이드 사건",
+      "title": "세종특별자치시 소담동 중학교 교직원 보복살인 페미사이드 사건",
       "incidentDate": "2026-11-30",
       "incidentDateText": "2026. 11. 30.(월)",
       "phase": "investigation",
@@ -274,8 +479,103 @@
       "verifiedText": "2026. 12. 22."
     },
     {
+      "id": "gwangju-private-high-administrator-assault",
+      "title": "전남광주통합특별시 광산구 사립고 행정실장 교사 폭행·협박 혐의 사건",
+      "incidentDate": "2026-11-25",
+      "incidentDateText": "2026. 11. 25.(수)",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "불구속 입건 · 수사 중 · 송치 방침",
+      "location": "전남광주통합특별시 광산구",
+      "charges": "상해 · 협박 등 혐의 (스토킹 혐의 추가 신고)",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "50대",
+        "note": "불구속 입건"
+      },
+      "summary": [
+        "2026. 11. 25. 0시께 전남광주통합특별시 광산구의 한 도로에서 술에 취해 같은 사립고 기간제 교사(50대)를 30분 넘게 욕설·협박한 뒤 불러내 폭행한 혐의(상해·협박)로 12. 16. 불구속 입건",
+        "경찰은 폭행 장면이 담긴 CCTV를 확보해 조만간 공소청에 송치할 방침 · 피해 교사는 전치 4주 진단, 피의자는 이후 집 초인종을 반복해 누르는 등 스토킹 혐의로도 추가 신고돼 수사 중(보도 기준)"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 입건",
+          "date": "2026-12-16",
+          "dateText": "2026. 12. 16.(수)",
+          "state": "done",
+          "note": "광주 광산경찰서 · 상해·협박 혐의 불구속 입건"
+        },
+        {
+          "label": "피의자 송치",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "송치 예정",
+          "note": "경찰 \"CCTV 확보 후 조만간 송치 방침\" — 2026. 12. 22. 기준 송치 발표 없음"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "기소 후 법원의 기일 지정 예정"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 16.",
+          "title": "\"수시면접 일정 왜 몰라\" 교사 때린 사립학교 행정실장 입건",
+          "url": "https://www.yna.co.kr/view/AKR20261216149700054"
+        },
+        {
+          "outlet": "중앙일보",
+          "date": "2026. 12. 16.",
+          "title": "\"수시면접 일정도 모르냐\" 교사 때린 사립학교 행정실장 입건",
+          "url": "https://www.joongang.co.kr/article/25488200"
+        },
+        {
+          "outlet": "노컷뉴스",
+          "date": "2026. 12. 16.",
+          "title": "\"업무처리 미숙하다\"며 사립고교 행정실장이 교사 '폭행'",
+          "url": "https://www.nocutnews.co.kr/news/6622877"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 19.",
+          "title": "목 조르고 발길질에 전치 4주…사립고 '실권자' 행정실장의 횡포",
+          "url": "https://www.newsis.com/view/NISX20261218_0003914326"
+        },
+        {
+          "outlet": "머니투데이",
+          "date": "2026. 12. 18.",
+          "title": "\"수시 면접 못 봤다고\"…교사 목 조르고 니킥 날린 '학교의 왕'",
+          "url": "https://www.mt.co.kr/society/2026/12/18/2026121813251781870"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
       "id": "incheon-guwol-dong-stabbing",
-      "title": "인천 남동구 구월동 복합상가 흉기난동 살인미수 페미사이드 사건",
+      "title": "인천광역시 남동구 구월동 복합상가 흉기난동 살인미수 페미사이드 사건",
       "incidentDate": "2026-10-13",
       "incidentDateText": "2026. 10. 13.(화)",
       "phase": "trial",
@@ -363,6 +663,978 @@
           "date": "2026. 12. 15.",
           "title": "인천 흉기난동범 최충락 \"혐의 인정하지만 심신미약\"(종합)",
           "url": "https://www.newsis.com/view/NISX20261215_0003909970"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "jeonju-inhu-dong-wife-murder",
+      "title": "전북특별자치도 전주시 덕진구 인후동 별거 아내 흉기 살해 사건",
+      "incidentDate": "2026-10-13",
+      "incidentDateText": "2026. 10. 13.(화)",
+      "phase": "trial",
+      "phaseLabel": "재판중",
+      "stageLabel": "1심 결심 · 선고 예정(2027. 2. 3.)",
+      "location": "전북특별자치도 전주시 덕진구 인후동",
+      "charges": "살인 · 스토킹처벌법 위반 · 가정폭력처벌법 위반 등",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "71",
+        "note": "고령 · 체포 당시 음독 상태로 입원 치료"
+      },
+      "summary": [
+        "2026. 10. 13. 오후 전북특별자치도 전주시 덕진구 인후동의 한 아파트에서 별거 중이던 60대 아내를 흉기로 20여 차례 찔러 살해하고 도주",
+        "가정폭력·스토킹 신고 8차례, 스토킹 잠정조치 1~3호·고위험군 관리 대상이었던 가해자 — 이튿날 충남 서천에서 음독 상태로 긴급체포, 공소청 징역 30년·전자장치 20년·보호관찰 5년 구형"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 긴급체포",
+          "date": "2026-10-14",
+          "dateText": "2026. 10. 14.(수)",
+          "state": "done",
+          "note": "충남 서천에서 · 체포 당시 음독 상태"
+        },
+        {
+          "label": "피의자 구속",
+          "date": "2026-10-23",
+          "dateText": "2026. 10. 23.(금)",
+          "state": "done",
+          "note": "입원 중 미리 발부받은 구속영장을 퇴원 후 집행"
+        },
+        {
+          "label": "피의자 송치",
+          "date": "2026-10-26",
+          "dateText": "2026. 10. 26.(월)",
+          "state": "done",
+          "note": "전북 전주덕진경찰서 → 공소청 구속 송치"
+        },
+        {
+          "label": "피고인 구속기소",
+          "date": "2026-11-12",
+          "dateText": "2026. 11. 12.(목)",
+          "state": "done",
+          "note": "전주지방공소청 중대범죄기소부(장태형 부장검사)"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": "2026-12-07",
+          "dateText": "2026. 12. 7.(월)",
+          "state": "done",
+          "note": "전주지법 형사11부(이영은 부장판사) — 범행 인정, 아내 탓으로 돌리는 취지의 주장"
+        },
+        {
+          "label": "피고인 1심 결심 공판",
+          "date": "2026-12-14",
+          "dateText": "2026. 12. 14.(월)",
+          "state": "done",
+          "note": "공소청 징역 30년·전자장치 20년·보호관찰 5년 구형 · 피고인 최후진술"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2027-02-03",
+          "dateText": "2027. 2. 3.(수) 14:00",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "전주지법 형사11부 · 1심 선고"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 14.",
+          "title": "접근금지 명령에도 아내 찾아가 살해한 70대에 징역 30년 구형",
+          "url": "https://www.yna.co.kr/view/AKR20261214132200055"
+        },
+        {
+          "outlet": "노컷뉴스",
+          "date": "2026. 12. 14.",
+          "title": "이혼 소송 준비 아내 살해한 70대 남편에 징역 30년 구형",
+          "url": "https://www.nocutnews.co.kr/news/6621394"
+        },
+        {
+          "outlet": "파이낸셜뉴스",
+          "date": "2026. 11. 13.",
+          "title": "'스토킹 잠정조치' 중 아내 살해한 70대 남성 구속 기소",
+          "url": "https://www.fnnews.com/news/202611131053368967"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 10. 26.",
+          "title": "'스토킹 잠정조치'에도 아내 살해 도주 70대, 구속 송치",
+          "url": "https://www.newsis.com/view/NISX20261026_0003841243"
+        },
+        {
+          "outlet": "국민일보",
+          "date": "2026. 10. 15.",
+          "title": "스토킹 접근금지 중 아내 살해 혐의 70대⋯체포 당시 음독",
+          "url": "https://www.kmib.co.kr/article/20261015500139"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "gwangju-ex-partner-stalking-190",
+      "title": "전남광주통합특별시 190여 차례 전 연인 스토킹 사건",
+      "incidentDate": "2026-07",
+      "incidentDateText": "2026. 7. ~ 8.(약 한 달간)",
+      "phase": "sentenced",
+      "phaseLabel": "선고",
+      "stageLabel": "1심 선고 · 징역 2년",
+      "location": "전남광주통합특별시",
+      "charges": "스토킹처벌법 위반 · 특정범죄가중처벌법상 보복협박 등",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "36",
+        "note": "1심에서 징역 2년·스토킹 치료프로그램 40시간 이수 명령"
+      },
+      "summary": [
+        "2026년 7월부터 한 달간 헤어진 연인에게 1원씩 송금하고 메시지를 남기며 음식을 임의로 배달하는 등 약 190차례 스토킹",
+        "수면유도제 8상자를 보여주며 극단적 선택을 압박해 7차례 협박하고 고소 취하를 종용 — 법원의 접근·연락 금지 잠정조치 뒤에도 계속해 2026. 12. 15. 징역 2년·스토킹 치료프로그램 40시간 이수 명령"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 범행",
+          "date": null,
+          "dateText": "2026. 7. ~ 8.",
+          "state": "done",
+          "note": "약 한 달간 약 190차례 스토킹 · 법원 접근·연락 금지 잠정조치 중에도 계속"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "done",
+          "note": "공개 보도로 확인된 기소일 없음"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-12-15",
+          "dateText": "2026. 12. 15.(화)",
+          "state": "done",
+          "note": "광주지법 형사13부(이정호 부장판사) — 징역 2년 · 스토킹 치료프로그램 40시간 이수 명령 · 재범 위험 수준 '심각'"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 15.",
+          "title": "헤어진 연인에게 1원씩 송금 집착…'스토킹' 30대, 징역 2년",
+          "url": "https://www.yna.co.kr/view/AKR20261215133600054"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 15.",
+          "title": "전연인에 1원씩 송금하며 연락한 30대, 스토킹 혐의 실형",
+          "url": "https://www.newsis.com/view/NISX20261215_0003910119"
+        },
+        {
+          "outlet": "한국경제TV",
+          "date": "2026. 12. 15.",
+          "title": "\"1원씩 187번 송금에 음식 임의 배달\"…'관계 유지' 강요한 30대 남친",
+          "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612150196"
+        },
+        {
+          "outlet": "머니투데이",
+          "date": "2026. 12. 15.",
+          "title": "1원씩 송금하며 메시지…헤어진 연인 스토킹한 30대",
+          "url": "https://www.mt.co.kr/society/2026/12/15/2026121516571479674"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "chungnam-hongseong-stalking-murder",
+      "title": "충청남도 홍성군 홍성읍 오관리 전 연인 스토킹·현 연인 살해 사건",
+      "incidentDate": "2026-06-13",
+      "incidentDateText": "2026. 6. 13.(토)",
+      "phase": "sentenced",
+      "phaseLabel": "선고",
+      "stageLabel": "2심 선고(징역 30년)",
+      "location": "충청남도 홍성군 홍성읍 오관리",
+      "charges": "살인 · 살인예비 · 스토킹처벌법 위반 · 총포도검화약류안전관리법 위반",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "52"
+      },
+      "summary": [
+        "결별 후 약 8개월~1년간 전 연인을 스토킹(30여 회 주거지 접근 등)하다 충청남도 홍성군 오관리 상가에서 전 연인의 현 남자친구를 흉기로 살해한 계획범죄",
+        "범행 전 공기총 구매 시도 및 흉기 시험 등 살인예비 혐의가 함께 인정되어 1심에 이어 항소심에서도 징역 30년 선고"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 긴급체포",
+          "date": "2026-06-13",
+          "dateText": "2026. 6. 13.(토)",
+          "state": "done",
+          "note": "범행 약 2시간 뒤 홍성읍 주거지 인근 검거"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "done",
+          "note": "구속기소(세부 일자 미확인)"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-09-22",
+          "dateText": "2026. 9. 22.(화)",
+          "state": "done",
+          "note": "대전지법 홍성지원 제1형사부 · 징역 30년 및 스토킹 치료 40시간 선고"
+        },
+        {
+          "label": "피고인 2심 선고",
+          "date": "2026-12-15",
+          "dateText": "2026. 12. 15.(화)",
+          "state": "done",
+          "note": "대전고법 제3형사부 · 피고인 및 검사 항소 기각(징역 30년 유지)"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 9. 22.",
+          "title": "공기총까지 알아봐…전 여친 남친 살해 50대 '징역 30년'",
+          "url": "https://www.newsis.com/view/NISX20260922_0003800898"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 15.",
+          "title": "전 연인의 남자친구 스토킹하고 살해한 50대 항소심도 징역 30년",
+          "url": "https://www.yna.co.kr/view/AKR20261215141000063"
+        },
+        {
+          "outlet": "뉴스1",
+          "date": "2026. 12. 15.",
+          "title": "가검 갈아 전 연인 남친 살해 50대 항소심도 징역 30년",
+          "url": "https://www.fnnews.com/news/202612151505551601"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "seoul-gangdong-amsa-dating-murder",
+      "title": "서울특별시 강동구 암사동 교제살인 페미사이드 사건",
+      "incidentDate": "2026-06-01",
+      "incidentDateText": "2026. 6. 1.(월)",
+      "phase": "sentenced",
+      "phaseLabel": "선고",
+      "stageLabel": "1심 선고(무기징역)",
+      "location": "서울특별시 강동구 암사동",
+      "charges": "살인",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "왕모씨",
+        "descriptor": "한국남성",
+        "age": "25"
+      },
+      "summary": [
+        "서울특별시 강동구 암사동 피해자 주거지에서 이별을 통보한 20세 여성을 둔기와 흉기로 살해한 교제살인 페미사이드 사건",
+        "보완수사로 사전 범행 검색 등 계획범죄와 퇴거 불응 정황이 밝혀져 구속기소되었고 1심에서 무기징역·전자장치 20년 부착 선고"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 긴급체포",
+          "date": "2026-06-01",
+          "dateText": "2026. 6. 1.(월)",
+          "state": "done",
+          "note": "자수 후 긴급체포"
+        },
+        {
+          "label": "피의자 구속영장 발부",
+          "date": "2026-06-03",
+          "dateText": "2026. 6. 3.(수)",
+          "state": "done",
+          "note": "도주 우려"
+        },
+        {
+          "label": "피고인 구속기소",
+          "date": "2026-06-26",
+          "dateText": "2026. 6. 26.(금)",
+          "state": "done",
+          "note": "서울동부지검 형사3부 · 전자장치 부착명령 청구"
+        },
+        {
+          "label": "피고인 1심 결심 공판",
+          "date": "2026-11-11",
+          "dateText": "2026. 11. 11.(수)",
+          "state": "done",
+          "note": "공소청 무기징역 구형"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-12-11",
+          "dateText": "2026. 12. 11.(금)",
+          "state": "done",
+          "note": "서울동부지법 형사합의11부 · 무기징역 및 전자장치 20년 부착 선고"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "이데일리",
+          "date": "2026. 6. 26.",
+          "title": "\"강동구 교제살인, 철저한 계획 범죄\"…20대男 구속 기소",
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=04601846645485656"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 11.",
+          "title": "이별 통보에 '흉기 살해' 20대, 1심 무기징역…\"영구 격리해야\"",
+          "url": "https://www.newsis.com/view/NISX20261211_0003905069"
+        },
+        {
+          "outlet": "이데일리",
+          "date": "2026. 12. 11.",
+          "title": "'강동구 교제살인' 20대 남성 무기징역 선고…\"사회서 영구 격리해야\"",
+          "url": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02538726645677536"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "gwangju-wolgye-dong-rape-murder",
+      "title": "전남광주통합특별시 광산구 월계동 고등학생 강간등살인·살인미수 사건",
+      "incidentDate": "2026-05-05",
+      "incidentDateText": "2026. 5. 5.(화)",
+      "phase": "trial",
+      "phaseLabel": "재판중",
+      "stageLabel": "항소심 진행 · 2차 공판 예정(2027. 1. 19.)",
+      "location": "전남광주통합특별시 광산구 월계동",
+      "charges": "성폭력처벌법상 강간등살인 · 살인미수 · 강간등상해·감금 · 살인예비 · 스토킹처벌법 위반 · 불법촬영",
+      "disclosure": {
+        "status": "공개",
+        "date": "2026-05-14",
+        "dateText": "2026. 5. 14.(목)",
+        "decisionDate": "2026-05-08",
+        "note": "광주경찰청 신상정보공개심의위원회 의결(2026. 5. 8.) · 본인 비동의로 5일 유예 뒤 공개 · 광주경찰청 누리집 게시(약 30일간)"
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "장윤기",
+        "descriptor": "한국남성",
+        "age": "24",
+        "note": "2002년 11월생 · 범행 당시 23세"
+      },
+      "summary": [
+        "2026. 5. 5. 0시 10분께 전남광주통합특별시 광산구 월계동의 한 거리에서 귀가하던 고등학생 여성을 성폭력 목적으로 차량에 태우려다 흉기로 살해하고, 비명을 듣고 달려온 남학생에게도 흉기를 휘둘러 살해하려 함",
+        "범행 이틀 전 아르바이트 동료 여성에 대한 강간등상해·감금·스토킹과 사회복무요원 재직 시절 불법촬영 혐의 포함 — 1심 무기징역(2026. 9. 30.), 항소심에서 케이블타이 결박도구 여부·사형 구형 다투는 중"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 검거",
+          "date": "2026-05-05",
+          "dateText": "2026. 5. 5.(화)",
+          "state": "done",
+          "note": "범행 약 11시간 만에 주거지 부근에서 긴급체포"
+        },
+        {
+          "label": "피의자 구속",
+          "date": "2026-05-07",
+          "dateText": "2026. 5. 7.(목)",
+          "state": "done",
+          "note": "구속 전 피의자 심문(영장실질심사) 뒤 구속"
+        },
+        {
+          "label": "피의자 신상공개",
+          "date": "2026-05-14",
+          "dateText": "2026. 5. 14.(목)",
+          "state": "done",
+          "note": "광주경찰청 · 5. 8. 심의위 의결(본인 비동의로 5일 유예) · 광주에서 첫 신상공개"
+        },
+        {
+          "label": "피의자 송치",
+          "date": "2026-05-14",
+          "dateText": "2026. 5. 14.(목)",
+          "state": "done",
+          "note": "광주광산경찰서 → 검찰 구속 송치(살인·살인미수 혐의)"
+        },
+        {
+          "label": "피고인 구속기소",
+          "date": "2026-06-02",
+          "dateText": "2026. 6. 2.(화)",
+          "state": "done",
+          "note": "광주지검 형사3부(김진희 부장검사) — 성폭력처벌법상 강간등살인 등 혐의로 구속기소"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": "2026-06-22",
+          "dateText": "2026. 6. 22.(월)",
+          "state": "done",
+          "note": "광주지법 형사13부(이정호 부장판사)"
+        },
+        {
+          "label": "피고인 1심 결심 공판",
+          "date": "2026-08-31",
+          "dateText": "2026. 8. 31.(월)",
+          "state": "done",
+          "note": "공소청 사형 구형"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-09-30",
+          "dateText": "2026. 9. 30.(수)",
+          "state": "done",
+          "note": "광주지법 형사13부 — 무기징역 · 전자장치 30년 · 신상정보 공개·고지 10년 · 취업제한 10년"
+        },
+        {
+          "label": "피고인 2심 1차 공판",
+          "date": "2026-12-15",
+          "dateText": "2026. 12. 15.(화)",
+          "state": "done",
+          "note": "광주고법 형사2부(황진희 부장판사) 2026노2101 — 공소청 사실오인·양형부당(사형) 주장, 피고인 측 양형부당"
+        },
+        {
+          "label": "피고인 2심 2차 공판",
+          "date": "2027-01-19",
+          "dateText": "2027. 1. 19.(화) 16:00",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "광주고법 형사2부 · 케이블타이 실물 제시·증거조사 및 피고인 신문 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 15.",
+          "title": "장윤기 항소심 첫 공판…'케이블타이 범행 도구 여부' 쟁점",
+          "url": "https://www.newsis.com/view/NISX20261215_0003909489"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 6. 2.",
+          "title": "광주 여고생 흉기 살인범 장윤기, 강간 목적 살해 드러나",
+          "url": "https://www.yna.co.kr/view/AKR20260602091100054"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 15.",
+          "title": "\"기절시켰다면\"…납치 못하고 살해, 범행 곱씹은 장윤기",
+          "url": "https://www.yna.co.kr/view/AKR20261215033751054"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 9. 30.",
+          "title": "'여고생 살해' 장윤기 무기징역…법원 \"사회서 격리해야\"(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20260930123053054"
+        },
+        {
+          "outlet": "YTN",
+          "date": "2026. 5. 14.",
+          "title": "'여고생 살해' 23살 장윤기 신상 공개...검찰 구속 송치",
+          "url": "https://www.ytn.co.kr/_ln/0115_202605140841477009"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "chungbuk-cheongju-middle-school-deepfake",
+      "title": "충청북도 청주시 중학생 딥페이크 성착취물 제작·소지 혐의 사건",
+      "incidentDate": "2026-04-01",
+      "incidentDateText": "2026. 4. ~ 2026. 10.",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "불구속 입건 · 유포 여부 수사",
+      "location": "충청북도 청주시",
+      "charges": "성폭력처벌법 위반(허위영상물 등의 제작 · 소지) 혐의",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "A씨 등 4명",
+        "descriptor": "한국남성",
+        "age": "14세(10대)"
+      },
+      "summary": [
+        "충청북도 청주시에서 동급생 중학생 여성 7명의 얼굴을 합성한 딥페이크 성착취물을 제작·소지한 혐의로 4명이 불구속 입건됨(보도 기준)",
+        "경찰이 유포 여부 등에 대해 추가 수사를 진행 중이며, 특정 방지 위해 학교·세부 지역 정보는 제외함"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 불구속 입건 발표",
+          "date": "2026-12-08",
+          "dateText": "2026. 12. 8.(화)",
+          "state": "done",
+          "note": "경찰 유포 여부 추가 수사 중"
+        },
+        {
+          "label": "피의자 송치",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "송치 대기",
+          "note": ""
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": ""
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 8.",
+          "title": "청주 중학교서 딥페이크 성착취물 제작한 10대 4명 적발",
+          "url": "https://www.yna.co.kr/view/AKR20261208116200064"
+        },
+        {
+          "outlet": "동아일보",
+          "date": "2026. 12. 8.",
+          "title": "남중생이 같은 학교 여학생들 딥페이크 제작…최소 7명 피해",
+          "url": "https://www.donga.com/news/Society/article/all/20261208/135164304/2"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "gangwon-wonju-dating-assault-quasi-rape-death",
+      "title": "강원특별자치도 원주시 교제폭력·유사강간 사망 사건",
+      "incidentDate": "2026-01-23",
+      "incidentDateText": "2026. 1. 23.(금) ~ 24.(토)",
+      "phase": "trial",
+      "phaseLabel": "재판중",
+      "stageLabel": "2심 속행(다음 공판 2027. 1. 13.)",
+      "location": "강원특별자치도 원주시",
+      "charges": "강도살인 · 유사강간살인 (1심 강도치사·유사강간치사 인정)",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "30"
+      },
+      "summary": [
+        "강원특별자치도 원주시 주거지에서 40대 여성 연인을 이틀간 폭행하고 벌금 명목 갈취·유사강간한 뒤 실신 상태에서 약 1시간 방치해 숨지게 한 교제폭력 페미사이드 사건",
+        "1심은 살인의 고의를 부정해 강도치사·유사강간치사죄로 징역 13년을 선고했으며, 유가족이 형사공탁을 거부하며 항소심에서 엄벌 탄원 중"
+      ],
+      "timeline": [
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "done",
+          "note": "춘천지검 원주지청 보완수사 후 강도살인·유사강간살인 구속기소(세부 일자 미확인)"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-07-23",
+          "dateText": "2026. 7. 23.(목)",
+          "state": "done",
+          "note": "춘천지법 원주지원 형사1부 · 징역 13년 선고(살인 고의 불인정)"
+        },
+        {
+          "label": "피고인 2심 1차 공판",
+          "date": "2026-10-07",
+          "dateText": "2026. 10. 7.(수)",
+          "state": "done",
+          "note": "서울고법 춘천재판부 형사1부 · 신경외과 전문심리위원 지정"
+        },
+        {
+          "label": "피고인 2심 속행 공판",
+          "date": "2026-12-16",
+          "dateText": "2026. 12. 16.(수)",
+          "state": "done",
+          "note": "전문의 의견서 미수령으로 종결 연기 · 유가족 공탁 거부"
+        },
+        {
+          "label": "피고인 2심 다음 공판",
+          "date": "2027-01-13",
+          "dateText": "2027. 1. 13.(수)",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "서울고법 춘천재판부 형사1부"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 7. 23.",
+          "title": "마구 때리고 성폭행까지…여친 목숨 앗은 30대 징역 13년",
+          "url": "https://www.yna.co.kr/view/AKR20260723139200062"
+        },
+        {
+          "outlet": "뉴스1",
+          "date": "2026. 8. 4.",
+          "title": "\"1심, 살인→치사\"…원주 연상녀 성폭력 피해·사망 사건 2심으로",
+          "url": "https://www.fnnews.com/news/202608041617270507"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 16.",
+          "title": "여친 구타·성폭행 사망에도 살인 무죄…유족, 거듭 엄벌 탄원",
+          "url": "https://www.yna.co.kr/view/AKR20261216082900062"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "gyeonggi-bucheon-wonmi-goldshop-robbery-murder",
+      "title": "경기도 부천시 원미구 금은방 여성 업주 강도살인 페미사이드 사건",
+      "incidentDate": "2026-01-15",
+      "incidentDateText": "2026. 1. 15.(목)",
+      "phase": "sentenced",
+      "phaseLabel": "선고",
+      "stageLabel": "대법원 무기징역 확정",
+      "location": "경기도 부천시 원미구",
+      "charges": "강도살인 · 강도예비",
+      "disclosure": {
+        "status": "공개",
+        "date": null,
+        "dateText": "공개(2026. 1. 결정, 세부 일자 미확인)",
+        "note": "경기남부경찰청 신상정보공개심의위원회 결정"
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "김성호",
+        "descriptor": "한국남성",
+        "age": "43"
+      },
+      "summary": [
+        "경기도 부천시 원미구의 한 금은방에서 50대 여성 업주를 흉기로 살해하고 시가 약 2,000만 원 상당 귀금속과 현금 200만 원을 강탈한 계획범죄",
+        "1·2심 무기징역에 이어 대법원이 상고를 기각해 무기징역과 위치추적 전자장치 10년 부착 명령 확정"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 검거",
+          "date": "2026-01-15",
+          "dateText": "2026. 1. 15.(목)",
+          "state": "done",
+          "note": "범행 5시간여 만에 서울 종로구에서 검거"
+        },
+        {
+          "label": "피의자 신상공개",
+          "date": null,
+          "dateText": "미정",
+          "state": "done",
+          "note": "경기남부경찰청 신상공개 결정(2026. 1.)"
+        },
+        {
+          "label": "피고인 구속기소",
+          "date": "2026-01-29",
+          "dateText": "2026. 1. 29.(목)",
+          "state": "done",
+          "note": ""
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-03-25",
+          "dateText": "2026. 3. 25.(수)",
+          "state": "done",
+          "note": "인천지법 부천지원 형사1부 · 무기징역 선고"
+        },
+        {
+          "label": "피고인 2심 선고",
+          "date": "2026-08-25",
+          "dateText": "2026. 8. 25.(화)",
+          "state": "done",
+          "note": "서울고법 인천원외재판부 형사1부 · 무기징역 및 전자발찌 10년 선고"
+        },
+        {
+          "label": "피고인 대법원 확정",
+          "date": "2026-11-12",
+          "dateText": "2026. 11. 12.(목)",
+          "state": "done",
+          "note": "대법원 2부 상고기각(무기징역 확정 · 2026. 12. 9. 판결 공개)"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 3. 25.",
+          "title": "'금은방 업주 강도살인' 김성호에 무기징역 선고",
+          "url": "https://www.yna.co.kr/view/AKR20260325064600065"
+        },
+        {
+          "outlet": "한겨레",
+          "date": "2026. 8. 25.",
+          "title": "‘금은방 업주 강도살인’ 김성호, 2심서도 무기징역",
+          "url": "https://www.hani.co.kr/arti/area/capital/1274548.html"
+        },
+        {
+          "outlet": "한국일보",
+          "date": "2026. 12. 9.",
+          "title": "대법원, '부천 금은방 강도살인' 김성호 무기징역 확정",
+          "url": "https://www.hankookilbo.com/news/article/A2026120910380003779"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "jeju-siblings-rape-murder-attempt-arson",
+      "title": "제주특별자치도 동창 남매 강간등살인·살인미수·방화 사건",
+      "incidentDate": "2026-01-07",
+      "incidentDateText": "2026. 1. 7.(수)",
+      "phase": "sentenced",
+      "phaseLabel": "선고",
+      "stageLabel": "2심 선고(징역 25년 감형)",
+      "location": "제주특별자치도 (방화미수 서귀포시)",
+      "charges": "성폭력처벌법 위반(강간 등 살인) · 살인미수 · 현주건조물방화 · 특수협박",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": "1심에서 신상정보 10년 공개·고지 명령"
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "21"
+      },
+      "summary": [
+        "제주 동창 주거지에 침입해 동창을 둔기로 살해하려다 미수에 그치고, 중학생 여성 동생을 흉기로 위협해 강제추행·살해하려 한 뒤 집에 방화한 페미사이드 성폭력 사건",
+        "1심 징역 35년 선고 후 항소심에서 성장과정 등을 이유로 징역 25년·전자장치 15년 부착으로 감형"
+      ],
+      "timeline": [
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "done",
+          "note": "구속기소(세부 일자 미확인)"
+        },
+        {
+          "label": "피고인 1심 선고",
+          "date": "2026-07-23",
+          "dateText": "2026. 7. 23.(목)",
+          "state": "done",
+          "note": "제주지법 형사2부 · 징역 35년, 전자장치 20년 선고"
+        },
+        {
+          "label": "피고인 2심 선고",
+          "date": "2026-12-09",
+          "dateText": "2026. 12. 9.(수)",
+          "state": "done",
+          "note": "광주고법 제주 형사1부 · 원심 파기, 징역 25년 및 전자장치 15년 부착 선고"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 7. 23.",
+          "title": "동창 남매 살해하려 하고 불까지 지른 20대 징역 35년",
+          "url": "https://www.yna.co.kr/view/AKR20260723083600056"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 9.",
+          "title": "동창 남매 살해 미수·방화 20대 2심서 감형…징역 25년",
+          "url": "https://www.yna.co.kr/view/AKR20261209074400056"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "jeonnam-suncheon-middle-school-illegal-filming",
+      "title": "전남광주통합특별시 순천시 중학생 불법촬영·합성물 유포 혐의 사건",
+      "incidentDate": "2026-01-01",
+      "incidentDateText": "2026. 1. ~ 2026. 6.",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "불구속 입건 · 송치 예정",
+      "location": "전남광주통합특별시 순천시",
+      "charges": "성폭력처벌법 위반(카메라 등 이용촬영 · 허위영상물 등의 반포) 혐의",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "10대"
+      },
+      "summary": [
+        "전남광주통합특별시 순천시에서 같은 학교 중학생 여성 10명의 신체를 불법촬영하고 성적 합성 사진을 제작·유포한 혐의로 불구속 입건됨(보도 기준)",
+        "경찰이 관련 합성물 삭제·차단 조치를 진행했으며, 조사 마무리 후 공소청 송치 예정으로 알려짐"
+      ],
+      "timeline": [
+        {
+          "label": "경찰 진정 접수",
+          "date": "2026-07-01",
+          "dateText": "2026. 7.(세부 일자 미확인)",
+          "state": "done",
+          "note": "유포 사진 삭제·차단 조치"
+        },
+        {
+          "label": "피의자 불구속 입건 발표",
+          "date": "2026-12-16",
+          "dateText": "2026. 12. 16.(수)",
+          "state": "done",
+          "note": "전남경찰청 사이버수사대"
+        },
+        {
+          "label": "피의자 송치",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "송치 예정",
+          "note": "조사 마무리 후 공소청 송치 예정"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": ""
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 16.",
+          "title": "동급여중생 몰래찍어 합성사진 유포 중학생 입건",
+          "url": "https://www.yna.co.kr/view/AKR20261216185100054"
+        },
+        {
+          "outlet": "더팩트",
+          "date": "2026. 12. 17.",
+          "title": "순천서 동급생 불법촬영·합성사진 유포한 중학생 입건",
+          "url": "https://news.tf.co.kr/read/national/2402139.htm"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "yeosu-middle-school-deepfake",
+      "title": "전남광주통합특별시 여수시 중학생 딥페이크 불법 합성물 제작 혐의 사건",
+      "incidentDate": null,
+      "incidentDateText": "미정",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "불구속 입건 · 수사 중(포렌식)",
+      "location": "전남광주통합특별시 여수시",
+      "charges": "청소년성보호법 위반 등 혐의",
+      "disclosure": {
+        "status": "없음",
+        "date": null,
+        "dateText": "없음(비공개)",
+        "note": ""
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "A씨",
+        "descriptor": "한국남성",
+        "age": "중학교 2학년",
+        "note": "불구속 입건 · 피해 학생들과 분리 조치"
+      },
+      "summary": [
+        "2026. 12. 11. 전남광주통합특별시 여수경찰서가 또래 중학생 여성 9명의 사진을 인공지능(AI)으로 불법 합성한 혐의(청소년성보호법 위반 등)로 중학교 2학년 남학생을 불구속 입건",
+        "지난달 신고 접수 뒤 휴대전화 디지털 포렌식 결과를 토대로 추가 피해자·유포 여부 수사 중 · 범행 일시는 공개 보도로 확인되지 않아 미정"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 입건",
+          "date": "2026-12-11",
+          "dateText": "2026. 12. 11.(금)",
+          "state": "done",
+          "note": "전남광주통합특별시 여수경찰서 · 불구속 입건 · 2026. 12. 초 휴대전화 디지털 포렌식 의뢰"
+        },
+        {
+          "label": "피의자 송치",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "수사 중",
+          "note": "추가 피해자·유포 여부 확인 후 송치 예정 — 2026. 12. 22. 기준 발표 없음"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "기소 후 법원의 기일 지정 예정"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 11.",
+          "title": "AI로 또래 여학생 9명 사진 불법 합성…여수 중학생 입건",
+          "url": "https://www.newsis.com/view/NISX20261211_0003906123"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 11.",
+          "title": "여수서 AI로 불법 합성물 제작한 중학생 입건",
+          "url": "https://www.yna.co.kr/view/AKR20261211171500054"
+        },
+        {
+          "outlet": "중앙일보",
+          "date": "2026. 12. 11.",
+          "title": "여수서 AI로 여학생들 불법 합성물 제작한 중학생 입건",
+          "url": "https://www.joongang.co.kr/article/25486830"
+        },
+        {
+          "outlet": "여수MBC",
+          "date": "2026. 12. 11.",
+          "title": "여수)중학생이 SNS 사진으로 '딥페이크'…여중생 9명 피해",
+          "url": "https://ysmbc.co.kr/NewsArticle/1549938"
         }
       ],
       "verifiedAt": "2026-12-22",
