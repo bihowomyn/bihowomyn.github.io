@@ -167,8 +167,8 @@
     if (disclosure.status === "공개" && disclosure.dateText) {
       disclosureValue = disclosure.dateText;
       disclosureNote = disclosure.note || "";
-    } else if (disclosure.status === "비공개") {
-      disclosureValue = "비공개";
+    } else if (disclosure.status === "비공개" || disclosure.status === "없음") {
+      disclosureValue = "없음(비공개)";
       disclosureNote = disclosure.note || "";
     } else {
       disclosureValue = "확인 중";
