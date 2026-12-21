@@ -10,6 +10,94 @@
   },
   "cases": [
     {
+      "id": "gwangju-ochi-dong-murder",
+      "title": "전남광주 북구 오치동 교제폭력·여성 지인 2인 살인 및 살인미수 페미사이드 사건",
+      "incidentDate": "2026-12-13",
+      "incidentDateText": "2026. 12. 13.(일)",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "구속 · 기소 대기",
+      "location": "전남광주 북구 오치동",
+      "charges": "살인 · 살인미수",
+      "disclosure": {
+        "status": "비공개",
+        "date": null,
+        "dateText": "비공개",
+        "note": "피의자 신상공개 비공개"
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "최모",
+        "descriptor": "한국남성",
+        "age": "57"
+      },
+      "summary": [
+        "전남광주 북구 오치동 아파트에서 50대 애인 여성의 지인인 50대 여성 2명을 흉기로 살해하고 애인 여성에게 중상을 입힘",
+        "2023년부터 교제폭력 신고 8차례(여자친구 피해 신고 5차례)·A등급 안전조치 이력, 구속영장 불청구 및 안전조치 종료 엿새 만에 발생"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 검거",
+          "date": "2026-12-13",
+          "dateText": "2026. 12. 13.(일)",
+          "state": "done",
+          "note": "광주 북부경찰서"
+        },
+        {
+          "label": "피의자 구속영장 신청",
+          "date": "2026-12-14",
+          "dateText": "2026. 12. 14.(월)",
+          "state": "done",
+          "note": "살인·살인미수 혐의"
+        },
+        {
+          "label": "피의자 구속영장 발부",
+          "date": "2026-12-15",
+          "dateText": "2026. 12. 15.(화)",
+          "state": "done",
+          "note": "광주지방법원 · 도주 우려"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "2026. 12. 22. 기준 공개 보도로 확인된 기소 발표 없음"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "이데일리",
+          "date": "2026. 12. 15.",
+          "title": "교제폭력 신고만 8차례…여자친구 지인 2명 살해한 50대 구속",
+          "url": "https://www.edaily.co.kr/News/Read?newsId=04683846645678848"
+        },
+        {
+          "outlet": "노컷뉴스",
+          "date": "2026. 12. 15.",
+          "title": "자신의 아파트 술자리서 여성 2명 살해한 50대 구속",
+          "url": "https://www.nocutnews.co.kr/news/6622371"
+        },
+        {
+          "outlet": "KBS",
+          "date": "2026. 12. 15.",
+          "title": "안전조치 해제 엿새 만에 흉기 참극…50대 피의자 구속영장 신청",
+          "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8738962"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
       "id": "daejeon-doan-robbery-murder",
       "title": "대전 도안동 강도살인 범죄",
       "incidentDate": "2026-12-01",
@@ -92,6 +180,189 @@
           "date": "2026. 12. 10.",
           "title": "'동거인 흉기 협박' 집유 전력…강도살인 지성오 송치",
           "url": "https://www.newsis.com/view/NISX20261210_0003903870"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "sejong-middle-school-retaliatory-murder",
+      "title": "세종 중학교 교직원 보복살인 페미사이드 사건",
+      "incidentDate": "2026-11-30",
+      "incidentDateText": "2026. 11. 30.(월)",
+      "phase": "investigation",
+      "phaseLabel": "수사중",
+      "stageLabel": "공소청 송치 · 기소 대기",
+      "location": "세종특별자치시 소담동",
+      "charges": "특가법상 보복살인 · 살인미수 · 살인예비 · 건조물침입",
+      "disclosure": {
+        "status": "공개",
+        "date": "2026-12-04",
+        "dateText": "2026. 12. 4.(금)",
+        "note": "세종경찰청 신상정보공개심의위원회 의결 · 본인 이의 없음 · 세종경찰청 누리집 게시(2027. 1. 3.까지)"
+      },
+      "suspect": {
+        "role": "피의자",
+        "name": "김건학",
+        "descriptor": "한국남성",
+        "age": "35"
+      },
+      "summary": [
+        "동료 여성 스토킹으로 약식기소·파면(11.23.)되자 학교에 침입해 40대 여성 행정실 직원을 살해하고 50대 여성 보건교사에게 중상을 입힘",
+        "일주일 전 답사·택배원 복장·흉기 준비 계획범죄 정황, 보복살인·살인예비 혐의 추가 송치"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 구속영장 발부",
+          "date": "2026-12-02",
+          "dateText": "2026. 12. 02.(수)",
+          "state": "done",
+          "note": "대전지방법원"
+        },
+        {
+          "label": "피의자 신상공개",
+          "date": "2026-12-04",
+          "dateText": "2026. 12. 04.(금)",
+          "state": "done",
+          "note": "세종경찰청 (2027. 1. 3.까지 게시)"
+        },
+        {
+          "label": "피의자 송치",
+          "date": "2026-12-09",
+          "dateText": "2026. 12. 09.(수)",
+          "state": "done",
+          "note": "구속적부심 기각 · 보복살인·살인미수·살인예비 등 혐의 공소청 구속 송치"
+        },
+        {
+          "label": "피고인 기소",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "기소 대기",
+          "note": "2026. 12. 22. 기준 공개 보도로 확인된 기소 발표 없음"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": null,
+          "dateText": "미정",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "기소 후 법원의 기일 지정 예정"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 12. 4.",
+          "title": "세종시 중학교 흉기살인 피의자는 35세 김건학…경찰, 신상공개",
+          "url": "https://www.yna.co.kr/view/AKR20261204158700063"
+        },
+        {
+          "outlet": "중앙일보",
+          "date": "2026. 12. 9.",
+          "title": "“스토킹 고소·파면에 살해하려”…경찰, 김건학에 보복살인 혐의 추가해 송치",
+          "url": "https://www.joongang.co.kr/article/25485920"
+        },
+        {
+          "outlet": "디지털타임스",
+          "date": "2026. 12. 9.",
+          "title": "흉기난동 ‘남탓’ 김건학, 하루만 구속적부심 ‘기각’…‘보복살인’ 등 구속 송치",
+          "url": "https://www.dt.co.kr/article/12099756"
+        }
+      ],
+      "verifiedAt": "2026-12-22",
+      "verifiedText": "2026. 12. 22."
+    },
+    {
+      "id": "incheon-guwol-dong-stabbing",
+      "title": "인천 남동구 구월동 복합상가 흉기난동 살인미수 페미사이드 사건",
+      "incidentDate": "2026-10-13",
+      "incidentDateText": "2026. 10. 13.(화)",
+      "phase": "trial",
+      "phaseLabel": "재판중",
+      "stageLabel": "1심 진행 · 결심공판 예정",
+      "location": "인천광역시 남동구 구월동",
+      "charges": "살인미수 · 공공장소 흉기소지",
+      "disclosure": {
+        "status": "공개",
+        "date": "2026-10-16",
+        "dateText": "2026. 10. 16.(금)",
+        "note": "인천경찰청 신상정보공개심의위원회 만장일치 의결 · 본인 이의 없음 · 인천경찰청 누리집 게시(2026. 11. 16.까지)"
+      },
+      "suspect": {
+        "role": "피고인",
+        "name": "최충락",
+        "descriptor": "한국남성",
+        "age": "59",
+        "note": "전과 10범, 전자발찌 부착 중 범행"
+      },
+      "summary": [
+        "인천 구월동 복합상가에서 양손에 흉기를 고정해 이용객 10명을 살해하려 해 19세 여성 등 시민 7명에게 상해를 입힘",
+        "병원 진료 불만 표출 중 신체적 약자를 노린 이상동기 범죄로 전자발찌 부착명령과 함께 구속기소"
+      ],
+      "timeline": [
+        {
+          "label": "피의자 체포",
+          "date": "2026-10-13",
+          "dateText": "2026. 10. 13.(화)",
+          "state": "done",
+          "note": "현행범 체포"
+        },
+        {
+          "label": "피의자 구속",
+          "date": "2026-10-16",
+          "dateText": "2026. 10. 16.(금)",
+          "state": "done",
+          "note": "인천지방법원 구속영장 발부(도주 우려)"
+        },
+        {
+          "label": "피의자 신상공개",
+          "date": "2026-10-16",
+          "dateText": "2026. 10. 16.(금)",
+          "state": "done",
+          "note": "인천경찰청 (2026. 11. 16.까지 게시)"
+        },
+        {
+          "label": "피고인 구속기소",
+          "date": "2026-11-11",
+          "dateText": "2026. 11. 11.(수)",
+          "state": "done",
+          "note": "인천공소청 형사2부 · 전자발찌 부착명령 청구"
+        },
+        {
+          "label": "피고인 1심 1차 공판",
+          "date": "2026-12-15",
+          "dateText": "2026. 12. 15.(화)",
+          "state": "done",
+          "note": "인천지방법원 제15형사부 — 혐의 인정, 심신미약 주장"
+        },
+        {
+          "label": "피고인 1심 결심공판",
+          "date": "2027-01-19",
+          "dateText": "2027. 01. 19.(화) 14:00",
+          "state": "pending",
+          "stateText": "공판 예정",
+          "note": "인천지방법원 제15형사부"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 10. 16.",
+          "title": "'8명 부상' 인천 흉기난동범 신상정보 공개…59세 최충락(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20261016163151065"
+        },
+        {
+          "outlet": "연합뉴스",
+          "date": "2026. 11. 11.",
+          "title": "흉기 난동범 최충락 구속기소…\"약자 대상 이상동기 범죄\"(종합)",
+          "url": "https://www.yna.co.kr/view/AKR20261111131951065"
+        },
+        {
+          "outlet": "뉴시스",
+          "date": "2026. 12. 15.",
+          "title": "인천 흉기난동범 최충락 \"혐의 인정하지만 심신미약\"(종합)",
+          "url": "https://www.newsis.com/view/NISX20261215_0003909970"
         }
       ],
       "verifiedAt": "2026-12-22",

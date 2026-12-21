@@ -178,7 +178,7 @@
     var meta = el("dl", { class: "case-meta" },
       metaCell("사건일자", c.incidentDateText || c.incidentDate || "미정"),
       metaCell("피의자 신상공개", disclosureValue, disclosureNote),
-      metaCell(role + " 정보", personFrag)
+      metaCell(role + " 정보", personFrag, suspect.note || "")
     );
 
     /* 사건요약 */
