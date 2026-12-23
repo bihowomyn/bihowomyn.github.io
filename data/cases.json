@@ -10,7 +10,7 @@
     "officialEmail": "biho240816@gmail.com",
     "correctionEmail": "biho240816@gmail.com",
     "legalNotice": "공익적 사법감시 목적 · 공개 보도/판결 요약 기준 · 사실과 의견 분리 · 사실 정정·비공개 요청: biho240816@gmail.com",
-    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)', 실명 미공개 시 성씨·익명('김모씨', '최모씨', 'A씨')과 확인된 나이(피의자·피고인)를 함께 적는다. 피해자·생존자의 나이는 적지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 사건번호(#01~#39)는 사건일자 과거순이며, 화면에는 최신 사건부터 표시한다.",
+    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)', 실명 미공개 시 성씨·익명('김모씨', '최모씨', 'A씨')과 확인된 나이(피의자·피고인)를 함께 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 사건번호(#01~#39)는 사건일자 과거순이며, 화면에는 최신 사건부터 표시한다. 형사사건은 processStage(수사중·재판중·선고(확정 전·미확인)·확정 판결)와 incidentYear(발생 연도)로 분류한다.",
     "counts": {
       "total": 39,
       "criminal": 34,
@@ -18,9 +18,104 @@
       "civil": 3
     },
     "caseTypeLabels": {
-      "criminal": "형사절차 진행",
+      "criminal": "가해사건(형사)",
       "survivor": "젠더폭력 생존자 연대",
       "civil": "민사 · 연대"
+    },
+    "agePolicy": {
+      "summary": "피해자·생존자 나이 표기 3단계 차등 원칙",
+      "tiers": [
+        {
+          "tier": 1,
+          "name": "젠더폭력 생존자 연대",
+          "cases": [
+            10,
+            13
+          ],
+          "rule": "나이 비표기 유지 (survivor 사건은 suspect.age도 빈값)"
+        },
+        {
+          "tier": 2,
+          "name": "가해사건 중 성폭력·아동·청소년·신원 특정 우려 사건",
+          "cases": [
+            2,
+            5,
+            9,
+            12,
+            14,
+            19,
+            20,
+            22,
+            23,
+            24,
+            28,
+            36
+          ],
+          "rule": "나이 비표기 유지 (성폭력처벌법 제24조·청소년성보호법 제31조, 소규모 지역/지인 사건)"
+        },
+        {
+          "tier": 3,
+          "name": "가해사건 중 성인·비성폭력 공개 보도 사건",
+          "cases": [
+            6,
+            7,
+            8,
+            11,
+            15,
+            16,
+            17,
+            18,
+            21,
+            25,
+            26,
+            27,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            37,
+            38,
+            39
+          ],
+          "rule": "연령대 표기 복원 ('10대·20대·50대·60대·80대' 등, 정확한 세는 표기하지 않음)"
+        }
+      ]
+    },
+    "processStageLabels": {
+      "investigation": "수사중",
+      "trial": "재판중",
+      "sentenced": "선고(확정 전·미확인)",
+      "confirmed": "확정 판결"
+    },
+    "processStageCounts": {
+      "trial": 8,
+      "sentenced": 10,
+      "confirmed": 5,
+      "investigation": 11
+    },
+    "incidentYearLabels": {
+      "2026": "2026",
+      "2025": "2025",
+      "2024": "2024",
+      "pre2023": "~2023",
+      "unknown": "연도 미상"
+    },
+    "incidentYearOrder": [
+      "2026",
+      "2025",
+      "2024",
+      "pre2023",
+      "unknown"
+    ],
+    "incidentYearCounts": {
+      "pre2023": 7,
+      "2024": 6,
+      "2025": 5,
+      "2026": 20,
+      "unknown": 1
     }
   },
   "cases": [
@@ -127,7 +222,10 @@
       "caseType": "civil",
       "statusLabel": "소송 진행",
       "caseNumber": 1,
-      "caseNumberText": "#01"
+      "caseNumberText": "#01",
+      "processStage": null,
+      "processStageLabel": null,
+      "incidentYear": 1980
     },
     {
       "id": "gwangju-theater-sexual-violence-2025no120",
@@ -230,7 +328,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 2,
-      "caseNumberText": "#02"
+      "caseNumberText": "#02",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2012
     },
     {
       "id": "ahn-hee-jung-chungnam-civil-damages",
@@ -332,7 +433,10 @@
       "caseType": "civil",
       "statusLabel": "소송 진행",
       "caseNumber": 3,
-      "caseNumberText": "#03"
+      "caseNumberText": "#03",
+      "processStage": null,
+      "processStageLabel": null,
+      "incidentYear": 2018
     },
     {
       "id": "posco-donghu-harassment-unfair-dismissal",
@@ -427,7 +531,10 @@
       "caseType": "civil",
       "statusLabel": "소송 진행",
       "caseNumber": 4,
-      "caseNumberText": "#04"
+      "caseNumberText": "#04",
+      "processStage": null,
+      "processStageLabel": null,
+      "incidentYear": 2021
     },
     {
       "id": "gwangju-donggu-disability-association-harassment",
@@ -522,7 +629,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 5,
-      "caseNumberText": "#05"
+      "caseNumberText": "#05",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2022
     },
     {
       "id": "busan-classmate-assault-2024no105",
@@ -544,7 +654,7 @@
       "incidentDateText": "2023. 2. 6.(월) (비호 연대는 2024. 8.~)",
       "phase": "sentenced",
       "phaseLabel": "선고",
-      "stageLabel": "2심 징역 6년 · 대법원 상고기각(비호 기록)",
+      "stageLabel": "2심 징역 6년 · 비호 기록상 상고기각(보도 재확인 중)",
       "location": "부산광역시 (숙박업소)",
       "charges": "중상해 (항소심에서 상습특수중상해 주위적·중상해 예비적 공소사실 추가)",
       "disclosure": {
@@ -561,7 +671,7 @@
         "note": "1심 징역 6년 법정구속 · 2심 징역 6년"
       },
       "summary": [
-        "2023. 2. 6. 친구들과의 부산 여행 중 숙박업소에서 중학교 동창인 여성을 폭행하고 탁자 쪽으로 밀쳐 머리를 부딪히게 해 중상해(뇌손상 등)를 입힘 — 피해자는 의식 없는 중증 상태로 장기간 투병 중(보도 기준)",
+        "2023. 2. 6. 친구들과의 부산 여행 중 숙박업소에서 중학교 동창인 10대 여성을 폭행하고 탁자 쪽으로 밀쳐 머리를 부딪히게 해 중상해(뇌손상 등)를 입힘 — 피해자는 의식 없는 중증 상태로 장기간 투병 중(보도 기준)",
         "1심 징역 6년(2024. 5. 2. 전주지법 군산지원), 2심 항소 기각·징역 6년(2024. 12. 18. 광주고법 전주재판부) — 비호는 기자회견·2심 방청·피해자 어머니 면담으로 연대"
       ],
       "timeline": [
@@ -631,7 +741,11 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 6,
-      "caseNumberText": "#06"
+      "caseNumberText": "#06",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "processStageNote": "비호 기록상 상고기각(보도 재확인 중)",
+      "incidentYear": 2023
     },
     {
       "id": "jinju-convenience-store-misogyny-assault",
@@ -669,7 +783,7 @@
         "note": "1심·2심 징역 3년 · 심신미약 인정"
       },
       "summary": [
-        "2023. 11. 4. 경남 진주시 하대동 편의점에서 여성 아르바이트생의 머리가 짧다는 이유로 “페미니스트니까 맞아도 된다”며 폭행하고 이를 말리던 손님도 폭행 — 피해 여성은 청력 손상·이명 등 후유증",
+        "2023. 11. 4. 경남 진주시 하대동 편의점에서 20대 여성 아르바이트생의 머리가 짧다는 이유로 “페미니스트니까 맞아도 된다”며 폭행하고 이를 말리던 50대 손님도 폭행 — 피해 여성은 청력 손상·이명 등 후유증",
         "1심 징역 3년(심신미약 인정), 2심 징역 3년(2024. 10. 15. 창원지법 형사1부) — 항소심이 여성혐오를 ‘비난할 만한 범행동기’로 명시한 첫 판례"
       ],
       "timeline": [
@@ -727,7 +841,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 7,
-      "caseNumberText": "#07"
+      "caseNumberText": "#07",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2023
     },
     {
       "id": "geoje-dating-violence-death-2024no449",
@@ -766,7 +883,7 @@
         "note": "1심 징역 12년·스토킹 치료프로그램 40시간 · 2심·대법원 유지"
       },
       "summary": [
-        "2024. 4. 1. 오전 8시께 전 여자친구인 여성의 원룸에 술에 취해 무단 침입해 약 30분간 목을 조르고 머리·얼굴을 때려 중상해를 입힘 — 피해자는 입원 치료 중 같은 달 10일 숨짐",
+        "2024. 4. 1. 오전 8시께 전 여자친구인 20대 여성의 원룸에 술에 취해 무단 침입해 약 30분간 목을 조르고 머리·얼굴을 때려 중상해를 입힘 — 피해자는 입원 치료 중 같은 달 10일 숨짐",
         "1심 징역 12년(2024. 11. 14. 창원지법 통영지원), 2심 항소 기각(2025. 5. 21. 부산고법 창원재판부), 대법원 상고 기각·확정(2025. 9. 4.) — 여성단체는 살인 혐의 적용·교제폭력처벌법 제정 촉구"
       ],
       "timeline": [
@@ -836,7 +953,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 8,
-      "caseNumberText": "#08"
+      "caseNumberText": "#08",
+      "processStage": "confirmed",
+      "processStageLabel": "확정 판결",
+      "incidentYear": 2024
     },
     {
       "id": "jeonju-university-district-rape-murder-attempt",
@@ -931,7 +1051,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 9,
-      "caseNumberText": "#09"
+      "caseNumberText": "#09",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2024
     },
     {
       "id": "gunsan-intimate-partner-violence-self-defense",
@@ -1064,7 +1187,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "survivor",
       "caseNumber": 10,
-      "caseNumberText": "#10"
+      "caseNumberText": "#10",
+      "processStage": null,
+      "processStageLabel": null,
+      "incidentYear": 2024
     },
     {
       "id": "busan-yeonje-officetel-ex-partner-murder",
@@ -1098,7 +1224,7 @@
         "note": "징역 30년 확정 · 보호관찰 5년"
       },
       "summary": [
-        "2024. 9. 3. 전 여자친구인 여성의 오피스텔 앞에서 약 4시간 기다리다 배달 음식을 받으러 문을 연 틈에 들어가 재결합을 요구하며 흉기로 11차례 이상 찔러 살해",
+        "2024. 9. 3. 전 여자친구인 20대 여성의 오피스텔 앞에서 약 4시간 기다리다 배달 음식을 받으러 문을 연 틈에 들어가 재결합을 요구하며 흉기로 11차례 이상 찔러 살해",
         "1심 징역 25년·전자장치 10년(2025. 4. 부산지법), 2심 징역 30년·보호관찰 5년으로 상향(2025. 6. 부산고법), 대법원 상고 기각·확정(2025. 10. 14.) — 2026. 8. 19. 스토킹·폭행 범행으로 별도 징역 1년 2개월 선고"
       ],
       "timeline": [
@@ -1162,7 +1288,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 11,
-      "caseNumberText": "#11"
+      "caseNumberText": "#11",
+      "processStage": "confirmed",
+      "processStageLabel": "확정 판결",
+      "incidentYear": 2024
     },
     {
       "id": "suncheon-park-dae-seong-murder",
@@ -1274,7 +1403,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 12,
-      "caseNumberText": "#12"
+      "caseNumberText": "#12",
+      "processStage": "confirmed",
+      "processStageLabel": "확정 판결",
+      "incidentYear": 2024
     },
     {
       "id": "changwon-hidden-camera-victim-assault",
@@ -1377,7 +1509,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "survivor",
       "caseNumber": 13,
-      "caseNumberText": "#13"
+      "caseNumberText": "#13",
+      "processStage": null,
+      "processStageLabel": null,
+      "incidentYear": 2024
     },
     {
       "id": "seoul-yeongdeungpo-gosiwon-rape-murder",
@@ -1476,7 +1611,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 14,
-      "caseNumberText": "#14"
+      "caseNumberText": "#14",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2025
     },
     {
       "id": "seocheon-random-stabbing-murder",
@@ -1512,7 +1650,7 @@
         "note": "무기징역 · 보호관찰 5년"
       },
       "summary": [
-        "2025. 3. 2. 오후 9시 45분께 충남 서천군 사곡리 도로변에서 산책 중이던 여성을 흉기로 수십 차례 찔러 살해 — 피고인은 코인 투자 손실·대출 거절 뒤 분노를 표출, 한 달 전부터 “다 죽이겠다” 메모·흉기 준비",
+        "2025. 3. 2. 오후 9시 45분께 충남 서천군 사곡리 도로변에서 산책 중이던 40대 여성을 흉기로 수십 차례 찔러 살해 — 피고인은 코인 투자 손실·대출 거절 뒤 분노를 표출, 한 달 전부터 “다 죽이겠다” 메모·흉기 준비",
         "1심 무기징역·보호관찰 5년(2025. 7. 22. 대전지법 홍성지원 제1형사부), 2심 검찰 항소 기각·무기징역(2025. 11. 7. 대전고법 제1형사부) — 전자발찌 부착명령은 기각, 상고·확정 여부 미확인"
       ],
       "timeline": [
@@ -1521,7 +1659,7 @@
           "date": "2025-03-02",
           "dateText": "2025. 3. 2.(일)",
           "state": "done",
-          "note": "서천읍 사곡리 도로변 · 일면식 없는 여성 살해"
+          "note": "서천읍 사곡리 도로변 · 일면식 없는 40대 여성 살해"
         },
         {
           "label": "피의자 긴급체포·구속",
@@ -1589,7 +1727,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 15,
-      "caseNumberText": "#15"
+      "caseNumberText": "#15",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2025
     },
     {
       "id": "seoul-mia-dong-mart-stabbing",
@@ -1625,7 +1766,7 @@
         "note": "무기징역 확정 · 전자장치 30년"
       },
       "summary": [
-        "2025. 4. 22. 오후 6시 20분께 서울 강북구 미아동 미아역 인근 마트에서 진열된 흉기로 일면식 없는 여성 손님을 살해하고 여성 직원을 살해하려 함(미수) — 범행 전 소주를 마시고 CCTV를 향해 ‘일베’ 인증 동작",
+        "2025. 4. 22. 오후 6시 20분께 서울 강북구 미아동 미아역 인근 마트에서 진열된 흉기로 일면식 없는 60대 여성 손님을 살해하고 40대 여성 직원을 살해하려 함(미수) — 범행 전 소주를 마시고 CCTV를 향해 ‘일베’ 인증 동작",
         "1심 무기징역·전자장치 30년(2025. 8. 19. 서울북부지법 형사합의13부), 2심 항소 기각(2025. 11. 27. 서울고법 형사2부) — 상고 포기로 형 확정"
       ],
       "timeline": [
@@ -1702,7 +1843,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 16,
-      "caseNumberText": "#16"
+      "caseNumberText": "#16",
+      "processStage": "confirmed",
+      "processStageLabel": "확정 판결",
+      "incidentYear": 2025
     },
     {
       "id": "seoul-suyu-dong-restaurant-stabbing",
@@ -1736,7 +1880,7 @@
         "note": "1심 무기징역 → 2심 징역 45년 · 전자장치 15년"
       },
       "summary": [
-        "2025. 10. 26. 오후 2시께 서울 강북구 수유동 식당에서 현금 결제 시 주는 1,000원짜리 복권을 받지 못했다는 이유로 시비가 붙어 캠핑용 칼로 여성 업주를 살해하고 이를 말리던 남편에게 중상을 입힘",
+        "2025. 10. 26. 오후 2시께 서울 강북구 수유동 식당에서 현금 결제 시 주는 1,000원짜리 복권을 받지 못했다는 이유로 시비가 붙어 캠핑용 칼로 60대 여성 업주를 살해하고 이를 말리던 60대 남성 남편에게 중상을 입힘",
         "1심 무기징역·전자장치 15년(2026. 4. 9. 서울북부지법 형사합의14부), 2심 원심 파기·징역 45년·전자장치 15년(2026. 10. 29. 서울고법 형사13부) — 대법원 결과 미확인"
       ],
       "timeline": [
@@ -1794,7 +1938,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 17,
-      "caseNumberText": "#17"
+      "caseNumberText": "#17",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2025
     },
     {
       "id": "daegu-jijeo-dong-restaurant-attempted-murder",
@@ -1828,7 +1975,7 @@
         "note": "현행범 체포"
       },
       "summary": [
-        "2025. 12. 9. 오후 6시께 대구 동구 지저동 식당에서 일면식 없는 여성 종업원의 뒷목 등을 흉기로 찔러 중상(뒤통수 5cm 깊이 2~3곳)을 입힘 — 범행 직전 인근 마트에서 흉기를 훔치고 함께 있던 어머니에게 “화장실에 다녀오겠다”고 이탈",
+        "2025. 12. 9. 오후 6시께 대구 동구 지저동 식당에서 일면식 없는 20대 여성 종업원의 뒷목 등을 흉기로 찔러 중상(뒤통수 5cm 깊이 2~3곳)을 입힘 — 범행 직전 인근 마트에서 흉기를 훔치고 함께 있던 어머니에게 “화장실에 다녀오겠다”고 이탈",
         "대구 동부경찰서가 살인미수 혐의로 현행범 체포 — 2025. 12. 10. 구속영장 신청 방침 보도 이후 구속·송치·기소 여부 미확인(2026. 12. 23. 기준)"
       ],
       "timeline": [
@@ -1888,7 +2035,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 18,
-      "caseNumberText": "#18"
+      "caseNumberText": "#18",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2025
     },
     {
       "id": "jeonnam-suncheon-middle-school-illegal-filming",
@@ -1967,7 +2117,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 19,
-      "caseNumberText": "#19"
+      "caseNumberText": "#19",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "jeju-siblings-rape-murder-attempt-arson",
@@ -2311,7 +2464,10 @@
         "verifiedText": "2026. 12. 23.(수)"
       },
       "caseNumber": 20,
-      "caseNumberText": "#20"
+      "caseNumberText": "#20",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2026
     },
     {
       "id": "gyeonggi-bucheon-wonmi-goldshop-robbery-murder",
@@ -2336,7 +2492,7 @@
         "age": "43"
       },
       "summary": [
-        "경기도 부천시 원미구의 한 금은방에서 여성 업주를 흉기로 살해하고 시가 약 2,000만 원 상당 귀금속과 현금 200만 원을 강탈한 계획범죄",
+        "경기도 부천시 원미구의 한 금은방에서 50대 여성 업주를 흉기로 살해하고 시가 약 2,000만 원 상당 귀금속과 현금 200만 원을 강탈한 계획범죄",
         "1·2심 무기징역에 이어 대법원이 상고를 기각해 무기징역과 위치추적 전자장치 10년 부착 명령 확정"
       ],
       "timeline": [
@@ -2426,7 +2582,7 @@
             "dateText": "2026. 1. 15.(목) 12:07",
             "kind": "범행·검거",
             "status": "완료",
-            "note": "경기도 부천시 원미구(상동) 금은방. 여성 업주 살해·금품 강탈. 당일 17:34경 서울 종로구에서 검거(약 5시간여 만)",
+            "note": "경기도 부천시 원미구(상동) 금은방. 50대 여성 업주 살해·금품 강탈. 당일 17:34경 서울 종로구에서 검거(약 5시간여 만)",
             "sources": [
               "연합뉴스 2026.03.25.",
               "뉴시스 2026.12.09."
@@ -2480,7 +2636,7 @@
         "materialFacts": [
           {
             "label": "공소사실 요지",
-            "text": "2026. 1. 15. 12:07경 경기도 부천시 원미구(상동)의 한 금은방에서 여성 업주를 흉기로 찔러 살해하고, 귀금속 40여 점(시가 약 2,000만 원)과 현금 200만 원 등 합계 2,319만 1,000원 상당의 금품을 빼앗아 달아났다. 금품 규모는 순금 황금열쇠·아기반지 등 금 24.99돈, 은 18.9돈, 모조품, 현금 198만여 원 등 약 2,310만 원으로 보도되기도 한다.",
+            "text": "2026. 1. 15. 12:07경 경기도 부천시 원미구(상동)의 한 금은방에서 50대 여성 업주를 흉기로 찔러 살해하고, 귀금속 40여 점(시가 약 2,000만 원)과 현금 200만 원 등 합계 2,319만 1,000원 상당의 금품을 빼앗아 달아났다. 금품 규모는 순금 황금열쇠·아기반지 등 금 24.99돈, 은 18.9돈, 모조품, 현금 198만여 원 등 약 2,310만 원으로 보도되기도 한다.",
             "basis": "판결",
             "sources": [
               "연합뉴스 2026.03.25.",
@@ -2664,7 +2820,7 @@
           },
           {
             "label": "피해자",
-            "fact": "여성 업주가 혼자 운영하는 금은방이 표적이 됐다. 보도에 피해자의 성씨·나이·사진 등 식별 정보는 싣지 않는다.",
+            "fact": "50대 여성 업주가 혼자 운영하는 금은방이 표적이 됐다. 보도에 피해자의 성씨·나이·사진 등 식별 정보는 싣지 않는다.",
             "sources": [
               "연합뉴스 2026.03.25."
             ]
@@ -2756,7 +2912,10 @@
         "verifiedText": "2026. 12. 23."
       },
       "caseNumber": 21,
-      "caseNumberText": "#21"
+      "caseNumberText": "#21",
+      "processStage": "confirmed",
+      "processStageLabel": "확정 판결",
+      "incidentYear": 2026
     },
     {
       "id": "gangwon-wonju-dating-assault-quasi-rape-death",
@@ -3149,7 +3308,10 @@
         "verifiedText": "2026. 12. 23.(수)"
       },
       "caseNumber": 22,
-      "caseNumberText": "#22"
+      "caseNumberText": "#22",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2026
     },
     {
       "id": "chungbuk-cheongju-middle-school-deepfake",
@@ -3221,7 +3383,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 23,
-      "caseNumberText": "#23"
+      "caseNumberText": "#23",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "gwangju-wolgye-dong-rape-murder",
@@ -3838,7 +4003,10 @@
         "verifiedText": "2026. 12. 23."
       },
       "caseNumber": 24,
-      "caseNumberText": "#24"
+      "caseNumberText": "#24",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2026
     },
     {
       "id": "seoul-gangdong-amsa-dating-murder",
@@ -3863,7 +4031,7 @@
         "age": "25"
       },
       "summary": [
-        "서울특별시 강동구 암사동 피해자 주거지에서 이별을 통보한 여성을 둔기와 흉기로 살해한 교제살인 페미사이드 사건",
+        "서울특별시 강동구 암사동 피해자 주거지에서 이별을 통보한 20대 여성을 둔기와 흉기로 살해한 교제살인 페미사이드 사건",
         "보완수사로 사전 범행 검색 등 계획범죄와 퇴거 불응 정황이 밝혀져 구속기소되었고 1심에서 무기징역·전자장치 20년 부착 선고"
       ],
       "timeline": [
@@ -4001,7 +4169,7 @@
         "materialFacts": [
           {
             "label": "공소사실 요지",
-            "text": "2026. 6. 1. 새벽 3시 30분경 서울 강동구 암사동의 한 다세대주택(빌라)에서 이별을 통보한 여자친구를 폭행한 뒤 흉기로 살해했다. 프라이팬과 흉기, 전선 등을 사용한 것으로 보도됐다.",
+            "text": "2026. 6. 1. 새벽 3시 30분경 서울 강동구 암사동의 한 다세대주택(빌라)에서 이별을 통보한 여자친구(20대 여성)를 폭행한 뒤 흉기로 살해했다. 프라이팬과 흉기, 전선 등을 사용한 것으로 보도됐다.",
             "basis": "보도",
             "sources": [
               "한겨레 2026.12.11.",
@@ -4194,7 +4362,10 @@
         "verifiedText": "2026. 12. 23."
       },
       "caseNumber": 25,
-      "caseNumberText": "#25"
+      "caseNumberText": "#25",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2026
     },
     {
       "id": "chungnam-hongseong-stalking-murder",
@@ -4295,7 +4466,7 @@
             "dateText": "2025. 9. ~ 2026. 6.(보도 기준)",
             "kind": "스토킹",
             "status": "완료",
-            "note": "전 연인인 여성의 주거지에 약 8개월간 30회 가까이 접근하고 문자메시지를 보내는 등 스토킹(보도 기준)",
+            "note": "전 연인인 40대 여성의 주거지에 약 8개월간 30회 가까이 접근하고 문자메시지를 보내는 등 스토킹(보도 기준)",
             "sources": [
               "연합뉴스 2026.09.22.",
               "연합뉴스 2026.12.15."
@@ -4306,7 +4477,7 @@
             "dateText": "2026. 6. 13.(토) 오후 9:25(보도 기준)",
             "kind": "범행·긴급체포",
             "status": "완료",
-            "note": "충남 홍성군의 한 상가에서 전 연인의 현 남자친구인 남성을 흉기로 여러 차례 찔러 살해한 뒤 도주, 약 2시간 만에 홍성군 주거지 인근에서 긴급체포",
+            "note": "충남 홍성군의 한 상가에서 전 연인의 현 남자친구인 40대 남성을 흉기로 여러 차례 찔러 살해한 뒤 도주, 약 2시간 만에 홍성군 주거지 인근에서 긴급체포",
             "sources": [
               "연합뉴스 2026.09.22.",
               "연합뉴스 2026.12.15.",
@@ -4341,7 +4512,7 @@
         "materialFacts": [
           {
             "label": "공소사실 요지",
-            "text": "2026. 6. 13. 오후 9시 25분께(보도 기준) 충남 홍성군의 한 상가에서 전 연인의 현 남자친구인 남성을 미리 준비한 흉기로 여러 차례 찔러 살해한 혐의. 범행 전 전 연인을 살해하기 위해 공기총 구매를 시도하고 흉기를 구입·시험했으며, 2025년 9월부터 2026년 6월까지 전 연인과 그 연인의 주거지를 찾아가는 등 스토킹한 혐의도 함께 기소됐다.",
+            "text": "2026. 6. 13. 오후 9시 25분께(보도 기준) 충남 홍성군의 한 상가에서 전 연인의 현 남자친구인 40대 남성을 미리 준비한 흉기로 여러 차례 찔러 살해한 혐의. 범행 전 전 연인을 살해하기 위해 공기총 구매를 시도하고 흉기를 구입·시험했으며, 2025년 9월부터 2026년 6월까지 전 연인과 그 연인의 주거지를 찾아가는 등 스토킹한 혐의도 함께 기소됐다.",
             "basis": "보도",
             "sources": [
               "연합뉴스 2026.09.22.",
@@ -4536,7 +4707,10 @@
         "verifiedText": "2026. 12. 23.(수)"
       },
       "caseNumber": 26,
-      "caseNumberText": "#26"
+      "caseNumberText": "#26",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2026
     },
     {
       "id": "gwangju-ex-partner-stalking-190",
@@ -4813,7 +4987,10 @@
         "verifiedText": "2026. 12. 23."
       },
       "caseNumber": 27,
-      "caseNumberText": "#27"
+      "caseNumberText": "#27",
+      "processStage": "sentenced",
+      "processStageLabel": "선고(확정 전·미확인)",
+      "incidentYear": 2026
     },
     {
       "id": "gwangju-gokseong-vehicle-kidnap-detention",
@@ -4901,7 +5078,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 28,
-      "caseNumberText": "#28"
+      "caseNumberText": "#28",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2026
     },
     {
       "id": "incheon-guwol-dong-stabbing",
@@ -4927,7 +5107,7 @@
         "note": "전과 10범, 전자발찌 부착 중 범행"
       },
       "summary": [
-        "인천 구월동 복합상가에서 양손에 흉기를 고정해 이용객 10명을 살해하려 해 여성 등 시민 7명에게 상해를 입힘",
+        "인천 구월동 복합상가에서 양손에 흉기를 고정해 이용객 10명을 살해하려 해 10대 여성 등 시민 7명에게 상해를 입힘",
         "병원 진료 불만 표출 중 신체적 약자를 노린 이상동기 범죄로 전자발찌 부착명령과 함께 구속기소"
       ],
       "timeline": [
@@ -5083,7 +5263,7 @@
         "materialFacts": [
           {
             "label": "공소사실 요지",
-            "text": "2026. 10. 13. 13:48경 인천 남동구 구월동 대형 복합상가에서 양손에 테이프로 고정한 흉기를 들고 2~3층을 돌며 이용객 10명을 살해하려 했다. 7명이 다쳤고, 여성 1명이 심정지 상태로 이송돼 두 달 넘게 의식을 회복하지 못하고 있다(부상자는 보도에 따라 7명 또는 8명).",
+            "text": "2026. 10. 13. 13:48경 인천 남동구 구월동 대형 복합상가에서 양손에 테이프로 고정한 흉기를 들고 2~3층을 돌며 이용객 10명을 살해하려 했다. 7명이 다쳤고, 10대 여성 1명이 심정지 상태로 이송돼 두 달 넘게 의식을 회복하지 못하고 있다(부상자는 보도에 따라 7명 또는 8명).",
             "basis": "보도",
             "sources": [
               "연합뉴스 2026.12.15.",
@@ -5175,7 +5355,7 @@
           },
           {
             "label": "피해자 가족 방청·재판부 발언",
-            "fact": "1차 공판에 피해자 가족 3명이 방청했다. 재판부는 공판 전 '무고한 피해를 입은 여러분께 심심한 위로를 전한다', '재판부에 말씀하실 내용이 있으면 차후 말씀할 기회를 드리겠다'고 밝혔다. 의식을 회복하지 못한 여성 피해자의 가족은 '의식이 없는 상태로 1년 이상 지켜봐야 한다'고 하였고, 피해자 측 변호인은 '심정지 상태가 오래돼 뇌 손상이 상당하며, 생명에 지장은 없지만 의식이 돌아와도 인지 기능 회복을 알 수 없다'고 설명했다. 재판부가 피고인에게 피해자 상태를 들었는지 묻자 피고인은 '예'라고만 답했다.",
+            "fact": "1차 공판에 피해자 가족 3명이 방청했다. 재판부는 공판 전 '무고한 피해를 입은 여러분께 심심한 위로를 전한다', '재판부에 말씀하실 내용이 있으면 차후 말씀할 기회를 드리겠다'고 밝혔다. 의식을 회복하지 못한 10대 여성 피해자의 가족은 '의식이 없는 상태로 1년 이상 지켜봐야 한다'고 하였고, 피해자 측 변호인은 '심정지 상태가 오래돼 뇌 손상이 상당하며, 생명에 지장은 없지만 의식이 돌아와도 인지 기능 회복을 알 수 없다'고 설명했다. 재판부가 피고인에게 피해자 상태를 들었는지 묻자 피고인은 '예'라고만 답했다.",
             "sources": [
               "연합뉴스 2026.12.15.",
               "뉴시스 2026.12.15.",
@@ -5214,7 +5394,7 @@
           },
           {
             "label": "사법감시 관점 — '이상동기'와 성별 선택성",
-            "text": "경찰·공소청은 '자신보다 약해 보이는 사람'을 대상으로 삼은 이상동기 범죄로 규정했지만, 보도된 피해자 구성은 여성 다수다. '이상동기'라는 이름이 피해자의 성별·약자 선택성을 흐리지 않도록 기록에 함께 적어 둘 필요가 있다.",
+            "text": "경찰·공소청은 '자신보다 약해 보이는 사람'을 대상으로 삼은 이상동기 범죄로 규정했지만, 보도된 피해자 구성은 10대 여성·20대 여성·40대 여성 등 다수가 여성이다. '이상동기'라는 이름이 피해자의 성별·약자 선택성을 흐리지 않도록 기록에 함께 적어 둘 필요가 있다.",
             "type": "의견"
           },
           {
@@ -5257,7 +5437,7 @@
           {
             "outlet": "한국일보",
             "date": "2026. 12. 15.",
-            "title": "피해자 두 달째 의식불명인데… 인천흉기범, 첫 재판 심신미약 주장",
+            "title": "10대 피해자 두 달째 의식불명인데… 인천흉기범, 첫 재판 심신미약 주장",
             "url": "https://www.hankookilbo.com/news/article/A2026121515350000070"
           },
           {
@@ -5283,7 +5463,10 @@
         "verifiedText": "2026. 12. 23."
       },
       "caseNumber": 29,
-      "caseNumberText": "#29"
+      "caseNumberText": "#29",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2026
     },
     {
       "id": "jeonju-inhu-dong-wife-murder",
@@ -5309,7 +5492,7 @@
         "note": "고령 · 체포 당시 음독 상태로 입원 치료"
       },
       "summary": [
-        "2026. 10. 13. 오후 전북특별자치도 전주시 덕진구 인후동의 한 주거지에서 별거 중이던 아내를 흉기로 20여 차례 찔러 살해하고 도주",
+        "2026. 10. 13. 오후 전북특별자치도 전주시 덕진구 인후동의 한 주거지에서 별거 중이던 60대 아내를 흉기로 20여 차례 찔러 살해하고 도주",
         "가정폭력·스토킹 신고 8차례, 스토킹 잠정조치 1~3호·고위험군 관리 대상이었던 가해자 — 이튿날 충남 서천에서 음독 상태로 긴급체포, 공소청 징역 30년·전자장치 20년·보호관찰 5년 구형"
       ],
       "timeline": [
@@ -5425,7 +5608,7 @@
             "dateText": "2026. 10. 13.(화) 오후(보도 기준)",
             "kind": "범행",
             "status": "완료",
-            "note": "전북 전주시 덕진구 인후동의 한 주거지에서 별거 중이던 아내를 흉기로 20여 차례 찔러 살해하고 도주(범행 시각은 보도에 따라 달라 '오후'로 표기)",
+            "note": "전북 전주시 덕진구 인후동의 한 주거지에서 별거 중이던 60대 아내를 흉기로 20여 차례 찔러 살해하고 도주(범행 시각은 보도에 따라 달라 '오후'로 표기)",
             "sources": [
               "연합뉴스 2026.12.07.",
               "연합뉴스 2026.12.14.",
@@ -5512,7 +5695,7 @@
         "materialFacts": [
           {
             "label": "공소사실 요지",
-            "text": "2026. 10. 13. 오후(보도 기준) 전북 전주시 덕진구 인후동의 한 주거지에서 별거 중이던 아내를 흉기로 20여 차례 찔러 살해한 혐의로 구속기소됐다. 피해자는 가정폭력·스토킹 신고를 8차례 해왔고, 법원의 스토킹 잠정조치(서면 경고·접근금지·전기통신 연락금지)가 발령된 상태였다.",
+            "text": "2026. 10. 13. 오후(보도 기준) 전북 전주시 덕진구 인후동의 한 주거지에서 별거 중이던 60대 아내를 흉기로 20여 차례 찔러 살해한 혐의로 구속기소됐다. 피해자는 가정폭력·스토킹 신고를 8차례 해왔고, 법원의 스토킹 잠정조치(서면 경고·접근금지·전기통신 연락금지)가 발령된 상태였다.",
             "basis": "보도",
             "sources": [
               "연합뉴스 2026.12.14.",
@@ -5688,7 +5871,10 @@
         "verifiedText": "2026. 12. 23.(수)"
       },
       "caseNumber": 30,
-      "caseNumberText": "#30"
+      "caseNumberText": "#30",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2026
     },
     {
       "id": "goyang-wondang-station-staff-attempted-murder",
@@ -5722,7 +5908,7 @@
         "note": "코레일 역무원 · 구속 상태"
       },
       "summary": [
-        "2026. 10. 28. 낮 12시 25분~31분께 경기 고양시 원당역 역무실에서 선임 역무원인 여성의 목·얼굴 등을 흉기로 수십 차례 찔러 살해하려 함 — 피해자는 응급수술 후 의식 회복",
+        "2026. 10. 28. 낮 12시 25분~31분께 경기 고양시 원당역 역무실에서 선임 역무원인 30대 여성의 목·얼굴 등을 흉기로 수십 차례 찔러 살해하려 함 — 피해자는 응급수술 후 의식 회복",
         "평소 여성 선임의 정당한 업무 요청을 부당하게 여기고 인터넷으로 흉기 4개를 구매해 2개를 출근 가방에 소지하는 등 계획 범행 — 2026. 11. 24. 구속기소, 첫 공판 2027. 1. 13. 11:20 의정부지법 고양지원 형사1부"
       ],
       "timeline": [
@@ -5786,7 +5972,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 31,
-      "caseNumberText": "#31"
+      "caseNumberText": "#31",
+      "processStage": "trial",
+      "processStageLabel": "재판중",
+      "incidentYear": 2026
     },
     {
       "id": "busan-guseo-station-stabbing",
@@ -5798,7 +5987,7 @@
         "summary": "비호 방청·연대 기록은 확인되지 않았다.",
         "activities": []
       },
-      "title": "부산광역시 금정구 구서역 인근 여성 흉기 습격 사건",
+      "title": "부산광역시 금정구 구서역 인근 10대 여성 흉기 습격 사건",
       "incidentDate": "2026-11-13",
       "incidentDateText": "2026. 11. 13.(금)",
       "phase": "investigation",
@@ -5820,7 +6009,7 @@
         "note": "2026. 11. 15. 구속"
       },
       "summary": [
-        "2026. 11. 13. 오후 4시 34분께 부산 금정구 구서역 인근 길거리에서 일면식 없는 여성을 뒤따라가 미리 준비한 흉기로 찔러 상해(가슴 부위 경상)를 입힘",
+        "2026. 11. 13. 오후 4시 34분께 부산 금정구 구서역 인근 길거리에서 일면식 없는 10대 여성을 뒤따라가 미리 준비한 흉기로 찔러 상해(가슴 부위 경상)를 입힘",
         "경찰에서 “여성을 살해하려고 흉기를 미리 준비했다”는 취지로 진술(일부 보도 “교도소에 가려고”) — 2026. 11. 15. 구속, 송치·기소 여부 미확인"
       ],
       "timeline": [
@@ -5859,7 +6048,7 @@
         {
           "outlet": "연합뉴스",
           "date": "2026. 11. 16.",
-          "title": "모르는 여성 찌른 20대 구속…\"살해하려 흉기 미리 준비\"",
+          "title": "모르는 10대 여성 찌른 20대 구속…\"살해하려 흉기 미리 준비\"",
           "url": "https://www.yna.co.kr/view/AKR20261116074600051"
         },
         {
@@ -5879,7 +6068,10 @@
       "verifiedText": "2026. 12. 23.(수)",
       "caseType": "criminal",
       "caseNumber": 32,
-      "caseNumberText": "#32"
+      "caseNumberText": "#32",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "gwangju-private-high-administrator-assault",
@@ -5905,7 +6097,7 @@
         "note": "불구속 입건"
       },
       "summary": [
-        "2026. 11. 25. 0시께 전남광주통합특별시 광산구의 한 도로에서 술에 취해 같은 사립고 기간제 교사를 30분 넘게 욕설·협박한 뒤 불러내 폭행한 혐의(상해·협박)로 12. 16. 불구속 입건",
+        "2026. 11. 25. 0시께 전남광주통합특별시 광산구의 한 도로에서 술에 취해 같은 사립고 기간제 교사(50대)를 30분 넘게 욕설·협박한 뒤 불러내 폭행한 혐의(상해·협박)로 12. 16. 불구속 입건",
         "경찰은 폭행 장면이 담긴 CCTV를 확보해 조만간 공소청에 송치할 방침 · 피해 교사는 전치 4주 진단, 피의자는 이후 집 초인종을 반복해 누르는 등 스토킹 혐의로도 추가 신고돼 수사 중(보도 기준)"
       ],
       "timeline": [
@@ -5978,7 +6170,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 33,
-      "caseNumberText": "#33"
+      "caseNumberText": "#33",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "sejong-middle-school-retaliatory-murder",
@@ -6003,7 +6198,7 @@
         "age": "35"
       },
       "summary": [
-        "동료 여성 스토킹으로 약식기소·파면(11.23.)되자 학교에 침입해 여성 행정실 직원을 살해하고 여성 보건교사에게 중상을 입힘",
+        "동료 여성 스토킹으로 약식기소·파면(11.23.)되자 학교에 침입해 40대 여성 행정실 직원을 살해하고 50대 여성 보건교사에게 중상을 입힘",
         "일주일 전 답사·택배원 복장·흉기 준비 계획범죄 정황, 보복살인·살인예비 혐의 추가 송치"
       ],
       "timeline": [
@@ -6070,7 +6265,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 34,
-      "caseNumberText": "#34"
+      "caseNumberText": "#34",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "daejeon-doan-robbery-murder",
@@ -6096,7 +6294,7 @@
         "age": "32"
       },
       "summary": [
-        "SNS로 검색한 일면식 없는 여성 강도살인 혐의",
+        "SNS로 검색한 일면식 없는 30대 여성 강도살인 혐의",
         "집행유예 기간 재범"
       ],
       "timeline": [
@@ -6147,7 +6345,7 @@
         {
           "outlet": "연합뉴스",
           "date": "2026. 12. 10.",
-          "title": "대전서 여성 위협해 61만원 뺏고 살해한 지성오 구속 송치",
+          "title": "대전서 30대 여성 위협해 61만원 뺏고 살해한 지성오 구속 송치",
           "url": "https://www.yna.co.kr/view/AKR20261210111000063"
         },
         {
@@ -6162,7 +6360,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 35,
-      "caseNumberText": "#35"
+      "caseNumberText": "#35",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "yeosu-middle-school-deepfake",
@@ -6255,11 +6456,15 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 36,
-      "caseNumberText": "#36"
+      "caseNumberText": "#36",
+      "incidentDateNote": "보도·인지 시점 2026. 12. 11.(금) (여수경찰서 입건 발표)",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": null
     },
     {
       "id": "iksan-mother-assault-murder",
-      "title": "전북특별자치도 익산시 모친 폭행 살해·친형 폭행 혐의 사건",
+      "title": "전북특별자치도 익산시 80대 모친 폭행 살해·친형 폭행 혐의 사건",
       "incidentDate": "2026-12-12",
       "incidentDateText": "2026. 12. 12.(토)",
       "phase": "investigation",
@@ -6281,7 +6486,7 @@
         "note": "구속 상태 · 현장에서 체포"
       },
       "summary": [
-        "2026. 12. 12. 오전 8시 20분께 전북특별자치도 익산시의 자택에서 어머니를 폭행해 숨지게 하고, 말리던 친형을 의자 등으로 때려 다치게 한 혐의(존속살해·특수상해)",
+        "2026. 12. 12. 오전 8시 20분께 전북특별자치도 익산시의 자택에서 80대 어머니를 폭행해 숨지게 하고, 말리던 50대 친형을 의자 등으로 때려 다치게 한 혐의(존속살해·특수상해)",
         "\"어머니가 약을 먹이려 해 화가 났다\"는 취지 진술 — 12. 14. 구속, 12. 18. 공소청 구속 송치, 기소 여부 미확인(2026. 12. 22. 기준)"
       ],
       "timeline": [
@@ -6334,7 +6539,7 @@
         {
           "outlet": "연합뉴스",
           "date": "2026. 12. 18.",
-          "title": "어머니 폭행해 숨지게 한 50대 아들 구속 송치",
+          "title": "80대 어머니 폭행해 숨지게 한 50대 아들 구속 송치",
           "url": "https://www.yna.co.kr/view/AKR20261218111300055"
         },
         {
@@ -6346,13 +6551,13 @@
         {
           "outlet": "연합뉴스",
           "date": "2026. 12. 13.",
-          "title": "경찰, 어머니 폭행해 숨지게 한 50대 아들 구속영장",
+          "title": "경찰, 80대 어머니 폭행해 숨지게 한 50대 아들 구속영장",
           "url": "https://www.yna.co.kr/view/AKR20261213023700055"
         },
         {
           "outlet": "노컷뉴스",
           "date": "2026. 12. 18.",
-          "title": "모친 폭행해 숨지게 한 아들 송치…정신과 약 복용 문제로 다퉈",
+          "title": "80대 모친 폭행해 숨지게 한 아들 송치…정신과 약 복용 문제로 다퉈",
           "url": "https://www.nocutnews.co.kr/news/6624253"
         }
       ],
@@ -6361,7 +6566,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 37,
-      "caseNumberText": "#37"
+      "caseNumberText": "#37",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "gwangju-ochi-dong-murder",
@@ -6386,7 +6594,7 @@
         "age": "57"
       },
       "summary": [
-        "전남광주통합특별시 북구 오치동 주거지에서 애인 여성의 지인인 여성 2명을 흉기로 살해하고 애인 여성에게 중상을 입힘",
+        "전남광주통합특별시 북구 오치동 주거지에서 50대 애인 여성의 지인인 50대 여성 2명을 흉기로 살해하고 애인 여성에게 중상을 입힘",
         "2023년부터 교제폭력 신고 8차례(애인 여성 피해 신고 5차례)·A등급 안전조치 이력, 구속영장 불청구 및 안전조치 종료 엿새 만에 발생",
         "2026. 12. 22. 09:00 광주 북부경찰서가 살인·살인미수 혐의로 최모씨를 광주지방공소청에 구속 송치 — 경찰은 과거 신고에 대한 보복·신고 취소 목적의 증거가 없다며 특정범죄가중처벌법상 보복살인죄는 적용하지 않음"
       ],
@@ -6473,7 +6681,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 38,
-      "caseNumberText": "#38"
+      "caseNumberText": "#38",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     },
     {
       "id": "jeonju-deokjin-gu-wife-assault-threat",
@@ -6499,7 +6710,7 @@
         "note": "현행범 체포 · 불구속 조사 중"
       },
       "summary": [
-        "2026. 12. 17. 오전 2시께 전북특별자치도 전주시 덕진구의 한 주거지에서 술에 취해 흉기를 들고 아내를 때리고 자녀들을 위협한 혐의(특수협박·폭행 등)로 현행범 체포돼 조사 중",
+        "2026. 12. 17. 오전 2시께 전북특별자치도 전주시 덕진구의 한 주거지에서 술에 취해 흉기를 들고 30대 아내를 때리고 자녀들을 위협한 혐의(특수협박·폭행 등)로 현행범 체포돼 조사 중",
         "경찰은 흉기를 휘두르지 않았고 가족이 다치지 않은 것으로 파악 · 피의자는 \"술에 많이 취해 기억이 안 난다\"고 진술, 이전 가정폭력·아동학대 신고 이력 없음 — 구속·송치 여부 미확인(2026. 12. 22. 기준)"
       ],
       "timeline": [
@@ -6580,7 +6791,10 @@
       "caseType": "criminal",
       "badge": "형사절차 진행",
       "caseNumber": 39,
-      "caseNumberText": "#39"
+      "caseNumberText": "#39",
+      "processStage": "investigation",
+      "processStageLabel": "수사중",
+      "incidentYear": 2026
     }
   ]
 }

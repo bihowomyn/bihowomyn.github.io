@@ -1280,3 +1280,354 @@ i { font-style: normal; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
+
+
+/* ==========================================================================
+   2026-12-23 개편: 2단 요약 스트립 · 보는 법 안내 · 과정/연도 칩 · 연도 섹션 · 카드 간소화
+   ========================================================================== */
+.summary-strip {
+  margin-top: 28px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.strip-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.strip-row--top { border-bottom: 1px solid var(--line); }
+.strip-row--sub { background: #FBFAF5; align-items: center; padding: 6px 10px 6px 18px; gap: 4px; }
+.strip-sub-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--muted-2);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.strip-item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 15px 20px;
+  border-right: 1px solid var(--line);
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+  transition: background-color .16s ease, color .16s ease;
+}
+.strip-row--top .strip-item:last-child { border-right: 0; }
+.strip-row--sub .strip-item {
+  flex: 0 1 auto;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  margin: 0 2px;
+  gap: 5px;
+  background: var(--card);
+}
+.strip-item:hover { background: #F5F2E9; }
+.strip-item:focus-visible { outline-offset: -3px; }
+.strip-label { font-size: 13.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.strip-num {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.strip-row--sub .strip-num { font-family: var(--font-sans); font-size: 13.5px; font-weight: 800; }
+.strip-item--all .strip-num, .strip-item--all .strip-label { color: var(--violet-dark); }
+.strip-item--criminal .strip-num, .strip-item--criminal .strip-label { color: var(--type-criminal, var(--violet-dark)); }
+.strip-item--survivor .strip-num, .strip-item--survivor .strip-label { color: var(--type-survivor, #8A3D7A); }
+.strip-item--civil .strip-num, .strip-item--civil .strip-label { color: var(--type-civil, #2C6E49); }
+.strip-item--stage[data-strip-stage="investigation"] .strip-num { color: var(--phase-investigation); }
+.strip-item--stage[data-strip-stage="trial"] .strip-num { color: var(--phase-trial); }
+.strip-item--stage[data-strip-stage="sentenced"] .strip-num { color: var(--phase-sentenced); }
+.strip-item--stage[data-strip-stage="confirmed"] .strip-num { color: #2C6E49; }
+.strip-item.is-active { background: var(--navy-900); }
+.strip-item.is-active .strip-label,
+.strip-item.is-active .strip-num { color: #fff; }
+.strip-row--sub .strip-item.is-active { background: var(--navy-900); border-color: var(--navy-900); }
+.strip-row--sub .strip-item.is-active .strip-label,
+.strip-row--sub .strip-item.is-active .strip-num { color: #fff; }
+
+/* 처음 오신 분께 — 보는 법 */
+.guide-box {
+  margin-top: 16px;
+  background: #FBFAF5;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.guide-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.guide-summary::-webkit-details-marker { display: none; }
+.guide-summary:hover { background: #F5F2E9; }
+.guide-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--violet-soft);
+  color: var(--violet-dark);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+.guide-title { min-width: 0; }
+.guide-chevron { margin-left: auto; color: var(--muted-2); font-size: 13px; transition: transform .2s ease; }
+.guide-box[open] .guide-chevron { transform: rotate(180deg); }
+.guide-box[open] .guide-summary { border-bottom: 1px solid var(--line); }
+.guide-list { padding: 14px 20px 16px 38px; display: flex; flex-direction: column; gap: 9px; list-style: decimal; }
+.guide-list li { font-size: 13.5px; line-height: 1.72; color: var(--ink-2); }
+.guide-list strong { color: var(--ink); }
+.guide-list em { font-style: normal; font-weight: 700; color: var(--violet-dark); }
+.guide-list a { color: var(--violet-dark); border-bottom: 1px solid var(--violet); }
+
+/* 세부 칩 (과정·연도) */
+.subfilters { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.chip-row[hidden] { display: none; }
+.chip-row::before {
+  content: attr(aria-label);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--muted-2);
+  margin-right: 4px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+}
+.chip:hover { border-color: var(--violet); color: var(--violet-dark); }
+.chip-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.chip.is-active { background: var(--navy-900); border-color: var(--navy-900); color: #fff; }
+.chip.is-active .chip-count { background: rgba(255, 255, 255, .18); color: #fff; }
+#stage-chips .chip[data-stage="investigation"].is-active { background: var(--phase-investigation); border-color: var(--phase-investigation); }
+#stage-chips .chip[data-stage="trial"].is-active { background: var(--phase-trial); border-color: var(--phase-trial); }
+#stage-chips .chip[data-stage="sentenced"].is-active { background: var(--phase-sentenced); border-color: var(--phase-sentenced); }
+#stage-chips .chip[data-stage="confirmed"].is-active { background: #2C6E49; border-color: #2C6E49; }
+
+/* 연도 섹션 */
+.year-section { display: flex; flex-direction: column; gap: 12px; }
+.year-section + .year-section { margin-top: 14px; }
+.year-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 0 2px;
+  font-size: 15.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.year-heading::before {
+  content: "";
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  background: var(--violet);
+  transform: translateY(-2px);
+  display: inline-block;
+}
+.year-section--unknown .year-heading::before { background: var(--muted-2); }
+.year-heading-note { font-size: 12px; font-weight: 600; color: var(--muted-2); }
+.year-cards { display: flex; flex-direction: column; gap: 16px; }
+
+/* 간소화된 카드 */
+.case-card .case-title { margin-top: 0; }
+.card-badge-wrap {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.card-badge-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--phase-soft, var(--violet-soft));
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.cb-num {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: .04em;
+  color: var(--ink-2);
+}
+.cb-stage { font-weight: 800; color: var(--phase-color, var(--violet-dark)); }
+.cb-stage--investigation { color: var(--phase-investigation); }
+.cb-stage--trial { color: var(--phase-trial); }
+.cb-stage--sentenced { color: var(--phase-sentenced); }
+.cb-stage--confirmed { color: #2C6E49; }
+.cb-stage--survivor { color: var(--type-survivor, #8A3D7A); }
+.cb-stage--civil { color: var(--type-civil, #2C6E49); }
+.cb-sep { color: var(--line-2); }
+.cb-region, .cb-year { color: var(--muted); font-weight: 700; }
+.cb-type {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: var(--card);
+  color: var(--ink-2);
+  border: 1px solid var(--line-2);
+}
+.cb-type--survivor { color: var(--type-survivor, #8A3D7A); border-color: rgba(138, 61, 122, .35); }
+.cb-type--civil { color: var(--type-civil, #2C6E49); border-color: rgba(44, 110, 73, .35); }
+.cb-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.cb-note--date { background: var(--blue-soft); color: var(--blue); }
+
+.card-summary { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+.card-summary li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-summary li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: .62em;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--phase-color, var(--violet));
+}
+
+.next-hearing {
+  margin-top: 13px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: #FBF3E2;
+  border: 1px solid #EDD9AE;
+  font-size: 13px;
+  color: var(--amber);
+  font-weight: 700;
+}
+.nh-label { font-size: 11.5px; font-weight: 800; letter-spacing: .03em; }
+.nh-date {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-size: 16px;
+  color: #7A4C0A;
+  font-variant-numeric: tabular-nums;
+}
+.nh-kind { font-size: 12.5px; font-weight: 600; color: var(--amber); }
+
+.case-details {
+  margin-top: 16px;
+  border-top: 1px dashed var(--line-2);
+  padding-top: 12px;
+}
+.case-details-summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--violet-dark);
+  padding: 4px 2px;
+}
+.case-details-summary::-webkit-details-marker { display: none; }
+.case-details-summary:hover { text-decoration: underline; }
+.cd-sub { font-weight: 600; color: var(--muted); }
+.cd-chevron { margin-left: auto; color: var(--muted-2); font-size: 13px; transition: transform .2s ease; }
+.case-details[open] .cd-chevron { transform: rotate(180deg); }
+.case-details-body { padding-top: 14px; display: flex; flex-direction: column; gap: 16px; }
+.cd-stage { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+
+@media (max-width: 800px) {
+  .summary-strip { border-radius: 16px; }
+  .strip-row--top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip-row--top .strip-item { border-right: 0; border-bottom: 1px solid var(--line); }
+  .strip-row--top .strip-item:nth-child(odd) { border-right: 1px solid var(--line); }
+  .strip-row--top .strip-item:nth-child(n+3) { border-bottom: 0; }
+  .strip-item { padding: 12px 14px; }
+  .strip-num { font-size: 24px; }
+  .strip-row--sub { padding: 10px 12px; gap: 6px; }
+  .strip-sub-label { flex-basis: 100%; margin-bottom: 2px; }
+}
+
+@media (max-width: 600px) {
+  .case-card { padding: 20px 14px 16px 18px; }
+  .card-badge-line { font-size: 11.5px; padding: 5px 10px; gap: 4px 6px; }
+  .card-summary li { font-size: 13.5px; }
+  .next-hearing { font-size: 12px; padding: 7px 10px; }
+  .nh-date { font-size: 14.5px; }
+  .chip { height: 33px; padding: 0 10px; font-size: 12px; }
+  .chip-row::before { flex-basis: 100%; }
+  .year-heading { font-size: 14.5px; }
+  .guide-list { padding: 12px 14px 14px 32px; }
+  .guide-list li { font-size: 12.5px; }
+}

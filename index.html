@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261223">
+  <link rel="stylesheet" href="styles.css?v=20261223-2">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -148,28 +148,54 @@
           </p>
         </header>
 
-        <div class="stats" id="stats" aria-label="추적 사건 현황 요약">
-          <div class="stat stat--total">
-            <span class="stat-label">추적 사건</span>
-            <strong class="stat-num" data-stat="total">0</strong>
-            <span class="stat-unit">건</span>
+        <!-- 2단 요약 스트립 (클릭 시 해당 필터로 바로 이동) -->
+        <div class="summary-strip" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
+          <div class="strip-row strip-row--top" role="group" aria-label="상위 분류 합계">
+            <button class="strip-item strip-item--all" type="button" data-strip-type="all">
+              <span class="strip-label">전체</span><strong class="strip-num" data-count="all">0</strong>
+            </button>
+            <button class="strip-item strip-item--criminal" type="button" data-strip-type="criminal">
+              <span class="strip-label">가해사건</span><strong class="strip-num" data-count="criminal">0</strong>
+            </button>
+            <button class="strip-item strip-item--survivor" type="button" data-strip-type="survivor">
+              <span class="strip-label">생존자 연대</span><strong class="strip-num" data-count="survivor">0</strong>
+            </button>
+            <button class="strip-item strip-item--civil" type="button" data-strip-type="civil">
+              <span class="strip-label">민사 · 연대</span><strong class="strip-num" data-count="civil">0</strong>
+            </button>
           </div>
-          <div class="stat stat--criminal">
-            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>형사절차 진행</span>
-            <strong class="stat-num" data-stat="criminal">0</strong>
-            <span class="stat-unit">건</span>
-          </div>
-          <div class="stat stat--survivor">
-            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>생존자 연대</span>
-            <strong class="stat-num" data-stat="survivor">0</strong>
-            <span class="stat-unit">건</span>
-          </div>
-          <div class="stat stat--civil">
-            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>민사 · 연대</span>
-            <strong class="stat-num" data-stat="civil">0</strong>
-            <span class="stat-unit">건</span>
+          <div class="strip-row strip-row--sub" role="group" aria-label="가해사건(형사) 형사 과정별">
+            <span class="strip-sub-label" aria-hidden="true">가해사건(형사)</span>
+            <button class="strip-item strip-item--stage" type="button" data-strip-stage="investigation">
+              <span class="strip-label">수사중</span><strong class="strip-num" data-count="stage-investigation">0</strong>
+            </button>
+            <button class="strip-item strip-item--stage" type="button" data-strip-stage="trial">
+              <span class="strip-label">재판중</span><strong class="strip-num" data-count="stage-trial">0</strong>
+            </button>
+            <button class="strip-item strip-item--stage" type="button" data-strip-stage="sentenced">
+              <span class="strip-label">선고(확정 전·미확인)</span><strong class="strip-num" data-count="stage-sentenced">0</strong>
+            </button>
+            <button class="strip-item strip-item--stage" type="button" data-strip-stage="confirmed">
+              <span class="strip-label">확정 판결</span><strong class="strip-num" data-count="stage-confirmed">0</strong>
+            </button>
           </div>
         </div>
+
+        <!-- 처음 오신 분께 — 보는 법 (기본 접힘) -->
+        <details class="guide-box" id="how-to-read">
+          <summary class="guide-summary">
+            <span class="guide-badge">안내</span>
+            <span class="guide-title">처음 오신 분께 — 보는 법</span>
+            <span class="guide-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <ol class="guide-list">
+            <li><strong>수사 → 기소·재판 → 선고 → 확정</strong> — 수사는 경찰·공소청이 혐의를 확인하는 단계, 기소·재판은 공소청이 법원에 재판을 청구해 법정에서 다투는 단계, 선고는 법원이 형을 정하는 단계, 확정은 상고 기각·포기 등으로 판결이 굳어지는 단계입니다. 이 아카이브는 가해사건을 <em>수사중 · 재판중 · 선고(확정 전·미확인) · 확정 판결</em> 네 단계로 나눠 보여 줍니다.</li>
+            <li><strong>젠더폭력 생존자 연대</strong> — 생존자가 당사자인 사건은 따로 모아 익명(생존자 A씨)으로 적고 나이를 적지 않습니다. 생존자의 신원이 특정되지 않게 하기 위해서입니다. 가해사건도 성폭력·아동·청소년·소규모 지역/지인 사건은 피해자 나이를 적지 않고, 성인·비성폭력 공개 보도 사건만 ‘10대·20대·50대’ 같은 연령대로 적습니다.</li>
+            <li><strong>사건번호 #01 ~ #39</strong> — 사건이 처음 알려진 날짜(발생일)가 오래된 순서로 번호를 붙였고, 화면에는 최신 사건부터 보여 줍니다. 발생일이 확인되지 않은 사건은 맨 아래 ‘발생일 미상’에 따로 두고 보도·인지 시점을 함께 적습니다.</li>
+            <li><strong>무죄추정과 보도기준</strong> — 판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다. 공개된 수사기관 발표·언론 보도·공개 판결로 확인된 사실만 적고, 확인되지 않은 날짜·결과는 ‘미정’·‘미확인’으로 둡니다. 사실과 의견은 분리해 ‘의견’ 표시를 달았습니다.</li>
+            <li><strong>사실 정정 · 비공개 요청</strong> — <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a>으로 알려 주시면 확인 후 고치거나 비공개로 전환합니다.</li>
+          </ol>
+        </details>
 
         <div class="toolbar">
           <div class="search-wrap">
@@ -180,10 +206,15 @@
           </div>
           <div class="filters" role="group" aria-label="사건 분류 필터">
             <button class="filter is-active" type="button" data-type="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
-            <button class="filter" type="button" data-type="criminal" aria-pressed="false">형사절차 진행 <span class="filter-sub">수사·재판·선고</span> <span class="count" data-count="criminal">0</span></button>
-            <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="filter-sub">생존자 당사자 사건</span> <span class="count" data-count="survivor">0</span></button>
-            <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="filter-sub">소송 진행</span> <span class="count" data-count="civil">0</span></button>
+            <button class="filter" type="button" data-type="criminal" aria-pressed="false">가해사건(형사) <span class="count" data-count="criminal">0</span></button>
+            <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="count" data-count="survivor">0</span></button>
+            <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="count" data-count="civil">0</span></button>
           </div>
+        </div>
+
+        <div class="subfilters">
+          <div class="chip-row" id="stage-chips" role="group" aria-label="가해사건(형사) 형사 과정 필터" hidden></div>
+          <div class="chip-row" id="year-chips" role="group" aria-label="발생 연도 필터"></div>
         </div>
 
         <p class="result-line" id="result-line" role="status" aria-live="polite">사건을 불러오는 중…</p>
@@ -202,7 +233,9 @@
 
         <p class="archive-footnote">
           <span class="footnote-mark" aria-hidden="true">※</span>
-          사건은 <strong>형사절차 진행</strong>(수사·재판·선고) · <strong>젠더폭력 생존자 연대</strong>(생존자가 당사자인 사건) · <strong>민사 · 연대</strong>(소송 진행)로 구분합니다.
+          사건은 <strong>가해사건(형사)</strong> · <strong>젠더폭력 생존자 연대</strong>(생존자가 당사자인 사건) · <strong>민사 · 연대</strong>(소송 진행)로 나누고, 가해사건(형사)은 형사 과정(<strong>수사중 · 재판중 · 선고(확정 전·미확인) · 확정 판결</strong>)과 <strong>발생 연도</strong>(2026 · 2025 · 2024 · ~2023 · 연도 미상)로 다시 묶어 보여 줍니다.
+          발생일이 확인되지 않은 사건은 맨 아래 <em>발생일 미상</em> 섹션에 따로 두고 보도·인지 시점을 함께 적습니다.
+          피해자·생존자의 나이는 <strong>생존자 연대·성폭력·아동·청소년·소규모 지역/지인 사건</strong>에는 적지 않고, <strong>성인·비성폭력 공개 보도 사건</strong>만 <em>10대·20대·50대·60대·80대</em> 등 연령대로 적습니다(정확한 세는 적지 않음).
           기소 전에는 <em>피의자</em>, 기소 후에는 <em>피고인</em>으로 적고, 날짜는 공개 보도·판결로 확인된 것만 싣습니다.
           재판중·선고 사건 중 9건에는 카드 안 <strong>「재판 기록」</strong> 접기 섹션으로 법원·재판부, 주요 기일, 핵심 쟁점, 구형·양형, 사법감시 관점(의견)과 출처를 따로 정리했습니다.
           의견은 사실과 분리해 <em>의견</em> 표시를 달았으며, 사실 정정·비공개 요청은 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a>으로 받습니다.
@@ -263,6 +296,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261223" defer></script>
+  <script src="app.js?v=20261223-2" defer></script>
 </body>
 </html>

@@ -7,9 +7,28 @@
   "use strict";
 
   var TYPES = {
-    criminal: { label: "형사절차 진행" },
+    criminal: { label: "가해사건(형사)" },
     survivor: { label: "젠더폭력 생존자 연대" },
     civil: { label: "민사 · 연대" }
+  };
+
+  var STAGES = {
+    investigation: { label: "수사중" },
+    trial: { label: "재판중" },
+    sentenced: { label: "선고(확정 전·미확인)" },
+    confirmed: { label: "확정 판결" }
+  };
+  var STAGE_KEYS = ["investigation", "trial", "sentenced", "confirmed"];
+
+  var YEARS = ["2026", "2025", "2024", "pre2023", "unknown"];
+  var YEAR_LABELS = { "2026": "2026", "2025": "2025", "2024": "2024", "pre2023": "~2023", "unknown": "연도 미상" };
+
+  var SIDO_SHORT = {
+    "서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천",
+    "광주광역시": "광주", "대전광역시": "대전", "울산광역시": "울산", "세종특별자치시": "세종",
+    "경기도": "경기", "강원특별자치도": "강원", "충청북도": "충북", "충청남도": "충남",
+    "전북특별자치도": "전북", "전남광주통합특별시": "전남광주", "전라남도": "전남", "전남": "전남",
+    "경상북도": "경북", "경상남도": "경남", "제주특별자치도": "제주"
   };
 
   var CHECK_SVG =
@@ -17,7 +36,7 @@
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M5 12.6l4.2 4.2L19 7.2"/></svg>';
 
-  var state = { cases: [], type: "all", query: "" };
+  var state = { cases: [], type: "all", stage: "all", year: "all", query: "" };
 
   var els = {};
 
@@ -57,6 +76,67 @@
 
   function caseType(c) { return TYPES[c.caseType] ? c.caseType : "criminal"; }
 
+  function stageOf(c) {
+    if (caseType(c) !== "criminal") return null;
+    return STAGES[c.processStage] ? c.processStage : null;
+  }
+
+  function yearOf(c) {
+    if (c.incidentYear === null || c.incidentYear === undefined || c.incidentYear === "") return "unknown";
+    var y = Number(c.incidentYear);
+    if (!isFinite(y)) return "unknown";
+    if (y >= 2026) return "2026";
+    if (y === 2025) return "2025";
+    if (y === 2024) return "2024";
+    return "pre2023";
+  }
+
+  function yearSectionTitle(bucket, count) {
+    if (bucket === "unknown") return "발생일 미상 (" + count + "건)";
+    if (bucket === "pre2023") return "2023년 이전 발생 사건 (" + count + "건)";
+    return bucket + "년 발생 사건 (" + count + "건)";
+  }
+
+  function shortRegion(c) {
+    var loc = String(c.location || "").trim();
+    if (!loc) return "";
+    if (caseType(c) === "civil") {
+      var court = loc.split("/")[0].trim().split(/\s+/)[0];
+      return court.replace("지방법원", "지법").replace("고등법원", "고법");
+    }
+    var parts = loc.split(/\s+/);
+    var sido = SIDO_SHORT[parts[0]] || parts[0].replace(/(특별자치시|특별자치도|특별시|광역시|도)$/, "");
+    var second = parts.length > 1 ? parts[1].replace(/^\(/, "") : "";
+    if (second && /(시|군|구)$/.test(second)) return sido + " " + second;
+    return sido;
+  }
+
+  function todayKST() {
+    try {
+      return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+    } catch (e) {
+      var d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+  }
+
+  function compactDate(iso) {
+    return String(iso || "").slice(0, 10).replace(/-/g, ".");
+  }
+
+  function getNextHearing(c) {
+    var today = todayKST();
+    var tr = c.trialRecord || {};
+    if (tr.nextHearing && tr.nextHearing.date && tr.nextHearing.date >= today) {
+      return { date: tr.nextHearing.date, kind: tr.nextHearing.kind || "다음 기일" };
+    }
+    var upcoming = (c.timeline || []).filter(function (t) {
+      return t.state !== "done" && t.date && t.date >= today;
+    }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    if (upcoming.length) return { date: upcoming[0].date, kind: upcoming[0].label || "다음 기일" };
+    return null;
+  }
+
   /* ---------- 검색 인덱스 ---------- */
   function buildHaystack(c) {
     var s = c.suspect || {};
@@ -64,6 +144,8 @@
     var parts = [
       c.title, c.location, c.charges, c.stageLabel, c.phaseLabel,
       c.badge, c.caseNumberText,
+      c.processStageLabel, c.incidentYear ? String(c.incidentYear) : "연도 미상",
+      c.incidentDateText, c.incidentDateNote,
       s.role, s.name, s.descriptor, s.age,
       d.status, d.dateText, d.note,
       (c.summary || []).join(" "),
@@ -395,22 +477,57 @@
     var disclosure = c.disclosure || {};
     var num = c.caseNumber || (index + 1);
     var numText = c.caseNumberText || ("#" + pad2(num));
+    var st = stageOf(c);
+    var stageLabel;
+    if (type === "criminal") {
+      stageLabel = (st && STAGES[st].label) || c.processStageLabel || c.phaseLabel || "";
+    } else if (type === "survivor") {
+      stageLabel = c.phaseLabel || c.statusLabel || "생존자 연대";
+    } else {
+      stageLabel = c.statusLabel || c.phaseLabel || "소송 진행";
+    }
+    var yearBadge = c.incidentYear ? String(c.incidentYear) : "연도 미상";
 
-    /* 상단: 분류 배지 + 단계 설명 + 사건번호(과거순 번호) */
-    var topLeft = el("div", { class: "case-top-left" },
-      el("span", { class: "phase-badge" }, el("i", { "aria-hidden": "true" }), TYPES[type].label)
-    );
-    if (type === "civil") topLeft.appendChild(el("span", { class: "stage-tag", text: c.statusLabel || "소송 진행" }));
-    topLeft.appendChild(el("span", { class: "case-stage", text: c.stageLabel || "" }));
+    /* 한 줄 배지: [#번호 · 단계 · 지역 · 발생연도] */
+    var badgeChildren = [];
+    if (type !== "criminal") {
+      badgeChildren.push(el("span", { class: "cb-type cb-type--" + type, text: TYPES[type].label }));
+    }
+    badgeChildren.push(el("span", { class: "cb-num", text: numText }));
+    badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
+    badgeChildren.push(el("span", { class: "cb-stage cb-stage--" + (st || type), text: stageLabel }));
+    badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
+    badgeChildren.push(el("span", { class: "cb-region", text: shortRegion(c) || "지역 미확인" }));
+    badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
+    badgeChildren.push(el("span", { class: "cb-year", text: yearBadge }));
 
-    var top = el("div", { class: "case-top" },
-      topLeft,
-      el("span", { class: "case-index", text: numText })
-    );
+    var badgeWrap = el("div", { class: "card-badge-wrap" }, el("div", { class: "card-badge-line" }, badgeChildren));
+    if (c.processStageNote) {
+      badgeWrap.appendChild(el("span", { class: "cb-note cb-note--stage", text: c.processStageNote }));
+    }
+    if (!c.incidentDate && c.incidentDateNote) {
+      badgeWrap.appendChild(el("span", { class: "cb-note cb-note--date", text: c.incidentDateNote }));
+    }
 
     var title = el("h3", { class: "case-title", id: "case-title-" + pad2(num), text: c.title });
 
-    /* 신상공개 값 */
+    /* 핵심 2줄 요약 */
+    var summaryAll = c.summary || [];
+    var coreList = el("ul", { class: "card-summary" });
+    summaryAll.slice(0, 2).forEach(function (line) { coreList.appendChild(el("li", { text: line })); });
+
+    /* 다음 기일 — 예정된 기일이 있는 사건만 강조 */
+    var nh = getNextHearing(c);
+    var nextNode = null;
+    if (nh) {
+      nextNode = el("p", { class: "next-hearing" },
+        el("span", { class: "nh-label", text: "다음 기일" }),
+        el("time", { class: "nh-date", datetime: nh.date, text: compactDate(nh.date) }),
+        el("span", { class: "nh-kind", text: nh.kind })
+      );
+    }
+
+    /* 카드 안쪽 정보 (접힘) */
     var disclosureValue, disclosureNote;
     if (disclosure.status === "공개" && disclosure.dateText) {
       disclosureValue = disclosure.dateText;
@@ -425,13 +542,11 @@
 
     var meta;
     if (type === "civil") {
-      /* 민사: ‘피의자 신상공개’ 대신 ‘당사자 정보’만 표시 */
       meta = el("dl", { class: "case-meta meta-2" },
         metaCell("사건일자", c.incidentDateText || c.incidentDate || "미정"),
         metaCell("당사자 정보", buildPersonFrag(suspect), suspect.note || "")
       );
     } else if (type === "survivor") {
-      /* 생존자 연대: 카드 주체는 생존자, 법적 지위는 보조 표기 */
       meta = el("dl", { class: "case-meta meta-4" },
         metaCell("사건일자", c.incidentDateText || c.incidentDate || "미정"),
         metaCell("신상공개", disclosureValue, disclosureNote),
@@ -446,86 +561,196 @@
       );
     }
 
-    /* 사건요약 */
-    var summaryList = el("ul", { class: "summary-list" });
-    (c.summary || []).forEach(function (line) {
-      summaryList.appendChild(el("li", { text: line }));
-    });
-    var summaryBlock = el("section", { class: "case-block", "aria-label": "사건요약" },
-      el("h4", { class: "block-title", text: "사건요약" }),
-      summaryList
-    );
-
-    /* 형사절차 진행 (민사 사건은 소송 진행) */
     var progressLabel = type === "civil" ? "소송 진행" : "형사절차 진행";
     var timelineBlock = el("section", { class: "case-block", "aria-label": progressLabel },
       el("h4", { class: "block-title", text: progressLabel }),
       buildTimeline(c, progressLabel)
     );
 
-    /* 재판 기록 (접기, 기본 접힘) */
     var trialBlock = c.trialRecord ? buildTrialRecord(c) : null;
 
-    /* 하단: 출처 + 최종 확인 */
     var foot = el("footer", { class: "case-foot" },
       buildSources(c),
       el("span", { class: "verified", text: "최종 확인 " + (c.verifiedText || c.verifiedAt || "") })
     );
 
-    var card = el("article", {
-      class: "case-card phase--" + (c.phase || "investigation") + " type--" + type,
+    var detailsBody = el("div", { class: "case-details-body" }, meta);
+    if (c.stageLabel) {
+      detailsBody.appendChild(el("p", { class: "cd-stage", text: "진행 현황 · " + c.stageLabel }));
+    }
+    if (summaryAll.length > 2) {
+      var extraList = el("ul", { class: "summary-list" });
+      summaryAll.slice(2).forEach(function (line) { extraList.appendChild(el("li", { text: line })); });
+      detailsBody.appendChild(el("section", { class: "case-block", "aria-label": "사건요약 (이어서)" },
+        el("h4", { class: "block-title", text: "사건요약 (이어서)" }), extraList));
+    }
+    detailsBody.appendChild(timelineBlock);
+    if (trialBlock) detailsBody.appendChild(trialBlock);
+    detailsBody.appendChild(foot);
+
+    var details = el("details", { class: "case-details" },
+      el("summary", { class: "case-details-summary" },
+        el("span", { class: "cd-label", text: "자세히 보기" }),
+        el("span", { class: "cd-sub", text: "(타임라인·재판기록·출처)" }),
+        el("span", { class: "cd-chevron", "aria-hidden": "true", text: "▾" })
+      ),
+      detailsBody
+    );
+
+    return el("article", {
+      class: "case-card phase--" + (c.phase || "investigation") + " type--" + type + (st ? " stage--" + st : ""),
       "aria-labelledby": "case-title-" + pad2(num),
       style: "animation-delay:" + Math.min(index, 6) * 45 + "ms"
-    }, top, title, meta, summaryBlock, timelineBlock, trialBlock, foot);
-
-    return card;
+    }, title, badgeWrap, coreList, nextNode, details);
   }
 
   /* ---------- 렌더 ---------- */
-  function renderStats() {
-    var counts = { total: state.cases.length, criminal: 0, survivor: 0, civil: 0 };
-    state.cases.forEach(function (c) {
-      var t = caseType(c);
-      counts[t] += 1;
-    });
+  function countByType(cases) {
+    var counts = { all: cases.length, criminal: 0, survivor: 0, civil: 0 };
+    cases.forEach(function (c) { counts[caseType(c)] += 1; });
+    return counts;
+  }
+
+  function renderSummaryStrip() {
+    var counts = countByType(state.cases);
     Object.keys(counts).forEach(function (key) {
-      var statEl = $('[data-stat="' + key + '"]');
-      if (statEl) statEl.textContent = String(counts[key]);
-      var countEl = $('[data-count="' + key + '"]');
-      if (countEl) countEl.textContent = String(counts[key]);
+      $$('[data-count="' + key + '"]').forEach(function (n) { n.textContent = String(counts[key]); });
     });
-    var allCountEl = $('[data-count="all"]');
-    if (allCountEl) allCountEl.textContent = String(counts.total);
+    var stageCounts = { investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
+    state.cases.forEach(function (c) {
+      var st = stageOf(c);
+      if (st) stageCounts[st] += 1;
+    });
+    STAGE_KEYS.forEach(function (k) {
+      $$('[data-count="stage-' + k + '"]').forEach(function (n) { n.textContent = String(stageCounts[k]); });
+    });
+    $$("[data-strip-type]").forEach(function (btn) {
+      var active = btn.dataset.stripType === state.type && (state.type !== "criminal" || state.stage === "all");
+      btn.classList.toggle("is-active", active);
+    });
+    $$("[data-strip-stage]").forEach(function (btn) {
+      var active = state.type === "criminal" && btn.dataset.stripStage === state.stage;
+      btn.classList.toggle("is-active", active);
+    });
+  }
+
+  function buildChip(label, count, active, dataset) {
+    var btn = el("button", {
+      class: "chip" + (active ? " is-active" : ""),
+      type: "button",
+      "aria-pressed": active ? "true" : "false"
+    });
+    Object.keys(dataset).forEach(function (k) { btn.dataset[k] = dataset[k]; });
+    btn.appendChild(el("span", { class: "chip-label", text: label }));
+    if (count !== null && count !== undefined) {
+      btn.appendChild(el("span", { class: "chip-count", text: String(count) }));
+    }
+    return btn;
+  }
+
+  function renderChips() {
+    /* 세부 과정 칩 — 가해사건(형사) 선택 시에만 표시 */
+    var stageWrap = els.stageChips;
+    stageWrap.replaceChildren();
+    var showStage = state.type === "criminal";
+    stageWrap.hidden = !showStage;
+    if (showStage) {
+      var baseCriminal = state.cases.filter(function (c) {
+        return caseType(c) === "criminal" && (state.year === "all" || yearOf(c) === state.year);
+      });
+      var counts = { all: baseCriminal.length, investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
+      baseCriminal.forEach(function (c) { var st = stageOf(c); if (st) counts[st] += 1; });
+      stageWrap.appendChild(buildChip("전체", counts.all, state.stage === "all", { stage: "all" }));
+      STAGE_KEYS.forEach(function (k) {
+        stageWrap.appendChild(buildChip(STAGES[k].label, counts[k], state.stage === k, { stage: k }));
+      });
+    }
+
+    /* 발생 연도 칩 — 현재 분류·과정 범위의 건수 */
+    var yearWrap = els.yearChips;
+    yearWrap.replaceChildren();
+    var baseForYear = state.cases.filter(function (c) {
+      var typeOk = state.type === "all" || caseType(c) === state.type;
+      var stageOk = state.type !== "criminal" || state.stage === "all" || stageOf(c) === state.stage;
+      return typeOk && stageOk;
+    });
+    var yc = { "2026": 0, "2025": 0, "2024": 0, "pre2023": 0, "unknown": 0 };
+    baseForYear.forEach(function (c) { yc[yearOf(c)] += 1; });
+    yearWrap.appendChild(buildChip("전체 연도", baseForYear.length, state.year === "all", { year: "all" }));
+    YEARS.forEach(function (yb) {
+      yearWrap.appendChild(buildChip(YEAR_LABELS[yb], yc[yb], state.year === yb, { year: yb }));
+    });
   }
 
   function render() {
     var q = normalizeQuery(state.query);
     var filtered = state.cases.filter(function (c) {
-      var typeOk = state.type === "all" || caseType(c) === state.type;
-      return typeOk && matchesQuery(c, q);
+      if (state.type !== "all" && caseType(c) !== state.type) return false;
+      if (state.type === "criminal" && state.stage !== "all" && stageOf(c) !== state.stage) return false;
+      if (state.year !== "all" && yearOf(c) !== state.year) return false;
+      return matchesQuery(c, q);
     });
+
+    renderSummaryStrip();
+    renderChips();
 
     var list = els.list;
     list.replaceChildren();
-    filtered.forEach(function (c, i) { list.appendChild(buildCard(c, i)); });
+
+    /* 발생 연도별 섹션 (최신 → 과거순, 연도 미상은 맨 아래) */
+    var groups = {};
+    YEARS.forEach(function (yb) { groups[yb] = []; });
+    filtered.forEach(function (c) { groups[yearOf(c)].push(c); });
+
+    var cardIndex = 0;
+    YEARS.forEach(function (yb) {
+      var bucket = groups[yb];
+      if (!bucket.length) return;
+      var heading = el("h3", { class: "year-heading" },
+        el("span", { class: "year-heading-text", text: yearSectionTitle(yb, bucket.length) })
+      );
+      if (yb === "unknown") {
+        heading.appendChild(el("span", { class: "year-heading-note", text: "발생일은 확인되지 않아 보도·인지 시점을 함께 표시합니다" }));
+      }
+      var inner = el("div", { class: "year-cards" });
+      bucket.forEach(function (c) { inner.appendChild(buildCard(c, cardIndex)); cardIndex += 1; });
+      list.appendChild(el("section", { class: "year-section year-section--" + yb, "aria-label": yearSectionTitle(yb, bucket.length) }, heading, inner));
+    });
 
     els.empty.hidden = filtered.length > 0;
 
-    var line = filtered.length + "건";
-    if (state.type !== "all") line += " · " + TYPES[state.type].label;
-    if (q) line += " · 검색어 ‘" + state.query.trim() + "’";
-    line += " · 최신 사건순";
-    if (state.type === "all" && !q) line = "전체 " + line;
-    els.resultLine.textContent = line;
+    var bits = [filtered.length + "건"];
+    if (state.type !== "all") bits.push(TYPES[state.type].label);
+    if (state.type === "criminal" && state.stage !== "all") bits.push(STAGES[state.stage].label);
+    if (state.year !== "all") bits.push(YEAR_LABELS[state.year]);
+    if (q) bits.push("검색어 ‘" + state.query.trim() + "’");
+    els.resultLine.textContent = bits.join(" · ") + " · 최신 사건순";
+  }
+
+  function syncTypeButtons() {
+    $$(".filter").forEach(function (btn) {
+      var active = btn.dataset.type === state.type;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
   }
 
   function setType(type) {
     state.type = type;
-    $$(".filter").forEach(function (btn) {
-      var active = btn.dataset.type === type;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
+    if (type !== "criminal") state.stage = "all";
+    syncTypeButtons();
+    render();
+  }
+
+  function setStage(stage) {
+    state.type = "criminal";
+    state.stage = stage;
+    syncTypeButtons();
+    render();
+  }
+
+  function setYear(year) {
+    state.year = year;
     render();
   }
 
@@ -539,13 +764,55 @@
     els.searchInput.value = "";
     els.searchClear.hidden = true;
     state.query = "";
+    state.stage = "all";
+    state.year = "all";
     setType("all");
     els.searchInput.focus();
+  }
+
+  function scrollToArchiveList() {
+    if (els.resultLine && els.resultLine.scrollIntoView) {
+      els.resultLine.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   function bindEvents() {
     $$(".filter").forEach(function (btn) {
       btn.addEventListener("click", function () { setType(btn.dataset.type); });
+    });
+
+    $$("[data-strip-type]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var t = btn.dataset.stripType;
+        state.stage = "all";
+        if (t === "criminal") {
+          state.type = "criminal";
+          syncTypeButtons();
+          render();
+        } else {
+          setType(t);
+        }
+        scrollToArchiveList();
+      });
+    });
+
+    $$("[data-strip-stage]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setStage(btn.dataset.stripStage);
+        scrollToArchiveList();
+      });
+    });
+
+    els.stageChips.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-stage]") : null;
+      if (!btn) return;
+      setStage(btn.dataset.stage);
+    });
+
+    els.yearChips.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-year]") : null;
+      if (!btn) return;
+      setYear(btn.dataset.year);
     });
 
     els.searchInput.addEventListener("input", function () { setQuery(els.searchInput.value); });
@@ -584,6 +851,8 @@
     els.searchClear = $("#search-clear");
     els.resetFilters = $("#reset-filters");
     els.updatedDate = $("#updated-date");
+    els.stageChips = $("#stage-chips");
+    els.yearChips = $("#year-chips");
 
     bindEvents();
 
@@ -598,7 +867,12 @@
           var na = Number(a.caseNumber) || 0;
           var nb = Number(b.caseNumber) || 0;
           if (na && nb && na !== nb) return nb - na;
-          return String(b.incidentDate || "").localeCompare(String(a.incidentDate || ""));
+          var da = a.incidentDate || "";
+          var db = b.incidentDate || "";
+          if (da && db && da !== db) return db.localeCompare(da);
+          if (da && !db) return -1;
+          if (!da && db) return 1;
+          return 0;
         });
         cases.forEach(function (c) { c._hay = buildHaystack(c); });
         state.cases = cases;
@@ -608,7 +882,6 @@
           els.updatedDate.textContent = data.meta.updatedText || data.meta.updatedAt;
         }
 
-        renderStats();
         render();
         document.documentElement.dataset.archiveReady = "1";
       })
