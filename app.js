@@ -66,6 +66,11 @@
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M5 12.6l4.2 4.2L19 7.2"/></svg>';
 
+  var CHEVRON_SVG =
+    '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" ' +
+    'stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">' +
+    '<path d="M6 9l6 6 6-6"/></svg>';
+
   var state = {
     cases: [], type: "all", stage: "all", year: "all", region: "all", crimeType: "all", query: "",
     view: "cases",
@@ -859,7 +864,7 @@
       el("summary", { class: "case-details-summary" },
         el("span", { class: "cd-label", text: "자세히 보기" }),
         el("span", { class: "cd-sub", text: "(타임라인·재판기록·출처)" }),
-        el("span", { class: "cd-chevron", "aria-hidden": "true", text: "▾" })
+        el("span", { class: "cd-chevron", "aria-hidden": "true", html: CHEVRON_SVG })
       ),
       detailsBody
     );
@@ -1552,6 +1557,14 @@
     els.solResetInline = $("#sol-reset-inline");
 
     bindEvents();
+    /* details 토글 시 카드에 상태 클래스를 반영 (:has 미지원 브라우저 대체) */
+    document.addEventListener("toggle", function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains("case-details")) {
+        var card = t.closest(".case-card");
+        if (card) card.classList.toggle("is-details-open", t.open);
+      }
+    }, true);
     initToTop();
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();

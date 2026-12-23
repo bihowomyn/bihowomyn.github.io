@@ -1653,6 +1653,13 @@ i { font-style: normal; }
   border-radius: 50%;
   background: var(--phase-color, var(--violet));
 }
+/* 펼친 카드에서는 요약 불릿을 2줄 제한 없이 전체 표시 (접힌 카드는 2줄 유지) */
+.case-card:has(.case-details[open]) .card-summary li,
+.case-card.is-details-open .card-summary li {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
 
 .next-hearing {
   margin-top: 13px;
@@ -1697,7 +1704,20 @@ i { font-style: normal; }
 .case-details-summary::-webkit-details-marker { display: none; }
 .case-details-summary:hover { text-decoration: underline; }
 .cd-sub { font-weight: 600; color: var(--muted); }
-.cd-chevron { margin-left: auto; color: var(--muted-2); font-size: 13px; transition: transform .2s ease; }
+.cd-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: var(--muted-2);
+  font-size: 13px;
+  line-height: 1;
+  transition: transform .2s ease;
+}
+.cd-chevron svg { display: block; width: 16px; height: 16px; }
 .case-details[open] .cd-chevron { transform: rotate(180deg); }
 .case-details-body { padding-top: 14px; display: flex; flex-direction: column; gap: 16px; }
 .cd-stage { font-size: 12.5px; font-weight: 600; color: var(--muted); }
