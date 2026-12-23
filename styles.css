@@ -2469,28 +2469,27 @@ i { font-style: normal; }
    2026-12-23 (v9) 연대 기록 탭 · 경량 활동 카드 · 히어로 채널 1줄
    ========================================================================== */
 
-/* 히어로 하단 공식 채널 아이콘 리스트 — X · Instagram · MAIL (한 곳에만) */
-.hero-channels {
-  margin-top: 24px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.hero-channels li { display: inline-flex; }
-.hero-channel {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
+/* 상단 내비게이션 바 우측 — X · Instagram · 메일 (유일한 공식 채널·이메일 노출 위치) */
+.header-links { display: flex; align-items: center; gap: 8px; flex: none; }
+.header-mail {
+  font-size: 13px;
+  font-weight: 600;
   color: var(--text-primary);
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+  padding: 7px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
-.hero-channel svg { width: 20px; height: 20px; display: block; }
-.hero-channel:hover { background: var(--brand-tint); border-color: var(--brand-orange); color: var(--brand-deep-hover); transform: translateY(-1px); }
-.hero-channel:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+.header-mail:hover { background: var(--brand-tint); color: var(--brand-deep-hover); border-color: var(--brand-tint-border); }
+.header-links .hl-short { display: none; }
+
+@media (max-width: 600px) {
+  .header-links { gap: 4px; }
+  .header-links .hl-long { display: none; }
+  .header-links .hl-short { display: inline; }
+  .header-x, .header-ig, .header-mail { padding: 6px 8px; font-size: 11px; }
+}
 
 /* 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 */
 .view-tabs {
