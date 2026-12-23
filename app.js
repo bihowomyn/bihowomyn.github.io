@@ -1556,12 +1556,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261223-18", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261223-19", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261223-18", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261223-19", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
