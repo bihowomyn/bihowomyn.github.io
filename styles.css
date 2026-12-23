@@ -2224,3 +2224,38 @@ i { font-style: normal; }
   background-color: var(--brand-tint);
   box-shadow: 0 0 0 3px rgba(249,111,8,.32), var(--shadow-md);
 }
+
+/* ==========================================================================
+   2026-12-23 추가 지시 — 헤더 원형 로고 · 공식 명칭 통일(비호(庇護) : 비혼호남여성모임)
+   ========================================================================== */
+.brand-logo {
+  flex: none;
+  width: 42px; height: 42px;
+  padding: 2px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 8px rgba(35, 31, 29, .2);
+}
+.brand-logo--footer { width: 34px; height: 34px; }
+.hero-hanja { margin-left: 0; }
+.hero-colon { white-space: nowrap; }
+.brand-text { min-width: 0; }
+
+@media (max-width: 600px) {
+  .header-inner { gap: 6px; }
+  .brand { gap: 8px; }
+  .brand-logo { width: 35px; height: 35px; }
+  .brand-name {
+    font-size: 12.5px;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: normal;
+  }
+  .brand-sub { font-size: 9.5px; letter-spacing: 0; }
+  .header-links { gap: 4px; }
+  .header-x, .header-ig { padding: 6px 8px; font-size: 11px; }
+}
