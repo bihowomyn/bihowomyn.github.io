@@ -919,6 +919,8 @@
     baseForYear.forEach(function (c) { yc[yearOf(c)] += 1; });
     yearWrap.appendChild(buildChip("전체 연도", baseForYear.length, state.year === "all", { year: "all" }));
     YEARS.forEach(function (yb) {
+      /* 연도 미상 사건이 없으면 '연도 미상' 칩은 숨긴다 */
+      if (yb === "unknown" && !yc[yb] && state.year !== "unknown") return;
       yearWrap.appendChild(buildChip(YEAR_LABELS[yb], yc[yb], state.year === yb, { year: yb }));
     });
 
@@ -1225,7 +1227,7 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    fetch("data/cases.json?v=20261223-12", { cache: "no-store" })
+    fetch("data/cases.json?v=20261223-13", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
