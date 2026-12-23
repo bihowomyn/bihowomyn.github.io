@@ -118,8 +118,8 @@
     return frag;
   }
 
-  function buildTimeline(c) {
-    var ol = el("ol", { class: "timeline", "aria-label": c.title + " 형사절차 진행" });
+  function buildTimeline(c, progressLabel) {
+    var ol = el("ol", { class: "timeline", "aria-label": c.title + " " + (progressLabel || "형사절차 진행") });
     (c.timeline || []).forEach(function (step) {
       var isDone = step.state === "done";
       var marker = el("span", { class: "step-marker", "aria-hidden": "true", html: isDone ? CHECK_SVG : null });
@@ -456,10 +456,11 @@
       summaryList
     );
 
-    /* 형사절차 진행 */
-    var timelineBlock = el("section", { class: "case-block", "aria-label": "형사절차 진행" },
-      el("h4", { class: "block-title", text: "형사절차 진행" }),
-      buildTimeline(c)
+    /* 형사절차 진행 (민사 사건은 소송 진행) */
+    var progressLabel = type === "civil" ? "소송 진행" : "형사절차 진행";
+    var timelineBlock = el("section", { class: "case-block", "aria-label": progressLabel },
+      el("h4", { class: "block-title", text: progressLabel }),
+      buildTimeline(c, progressLabel)
     );
 
     /* 재판 기록 (접기, 기본 접힘) */
