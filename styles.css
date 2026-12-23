@@ -1984,3 +1984,12 @@ i { font-style: normal; }
 #year-chips .chip.is-active .chip-count,
 #region-chips .chip.is-active .chip-count,
 #crime-chips .chip.is-active .chip-count { background: rgba(35, 31, 29, .28); color: #fff; }
+
+/* 390px 헤더 겹침 방지 — 브랜드 축약 */
+@media (max-width: 600px) {
+  .header-inner { gap: 8px; }
+  .brand-name { font-size: 14px; letter-spacing: 0; }
+  .brand-hanja { display: none; }
+  .brand-sub { font-size: 10px; letter-spacing: .01em; }
+  .brand-mark { width: 34px; height: 34px; font-size: 18px; border-radius: 10px; }
+}
