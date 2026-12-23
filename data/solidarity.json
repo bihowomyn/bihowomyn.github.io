@@ -2,12 +2,12 @@
   "meta": {
     "site": "비혼호남여성모임 비호 (@biho_womyn)",
     "title": "비호 연대 기록",
-    "updatedAt": "2026-12-23",
-    "updatedText": "2026. 12. 23.(수)",
-    "count": 85,
+    "updatedAt": "2026-12-24",
+    "updatedText": "2026. 12. 24.(목)",
+    "count": 96,
     "periodStart": "2024-08",
     "scopeNote": "공개 기록 확인분 (2024.08~) · 중복 유형 포함",
-    "notes": "비호의 X(@biho_womyn)·인스타그램 공개 기록과 외부 보도로 확인된 활동만 싣는다. 확인되지 않은 내용은 넣지 않으며, 유형이 겹치는 활동은 여러 유형에 함께 센다. 날짜는 게시·진행일 기준이다. 2024.08~2026.12 인스타그램·X 공식 활동기록과 공개 발언문·탄원서·기자회견 기록에서 확인된 활동을 더했다.",
+    "notes": "비호의 X(@biho_womyn)·인스타그램 공개 기록과 외부 보도로 확인된 활동만 싣는다. 확인되지 않은 내용은 넣지 않으며, 유형이 겹치는 활동은 여러 유형에 함께 센다. 날짜는 게시·진행일 기준이다. 2024.08~2026.12 인스타그램·X 공식 활동기록과 공개 발언문·탄원서·기자회견 기록에서 확인된 활동을 더했다. 2026. 12. 24. 원문 대조를 거쳐 복합 기록 3건을 분리하고 게시일을 실제 진행일로 바로잡았으며, 사건별 연대 활동 누락분을 보완했다.",
     "officialX": "https://x.com/biho_womyn",
     "officialInstagram": "https://www.instagram.com/biho_womyn",
     "correctionEmail": "biho240816@gmail.com"
@@ -140,17 +140,32 @@
       }
     },
     {
-      "id": "s06",
+      "id": "s06a",
       "date": "2026-10-30",
       "dateText": "2026. 10. 30.(금)",
       "types": [
-        "visit",
+        "visit"
+      ],
+      "title": "군산 교제폭력 정당방위 생존자 면회",
+      "summary": "청주여자교도소 생존자 접견",
+      "relatedCases": [
+        10
+      ],
+      "link": {
+        "url": "https://x.com/biho_womyn/status/2116449509417066722",
+        "label": "X 원문"
+      }
+    },
+    {
+      "id": "s06b",
+      "date": "2026-10-30",
+      "dateText": "2026. 10. 30.(금)",
+      "types": [
         "hearing"
       ],
-      "title": "군산 교제폭력 정당방위 생존자 면회 · 5·18 국가손배 5차 변론 방청",
-      "summary": "청주여자교도소 생존자 접견 및 서울중앙지법 560호 방청",
+      "title": "5·18 국가손배 5차 변론 방청",
+      "summary": "서울중앙지법 560호 방청",
       "relatedCases": [
-        10,
         1
       ],
       "link": {
@@ -204,15 +219,14 @@
       "link": null
     },
     {
-      "id": "s09",
+      "id": "s09a",
       "date": "2026-09-16",
       "dateText": "2026. 9. 16.(수)",
       "types": [
-        "hearing",
-        "press"
+        "hearing"
       ],
-      "title": "동구장애인협회 직장 내 성희롱 2심 방청 · 성매매추방주간(광주) 기자회견",
-      "summary": "2심 재판 방청 및 광주지역 공동행동 기자회견·캠페인 참여",
+      "title": "동구장애인협회 직장 내 성희롱 2심 방청",
+      "summary": "광주지법 2심 재판 방청",
       "relatedCases": [
         5
       ],
@@ -222,17 +236,44 @@
       }
     },
     {
-      "id": "s10",
+      "id": "s09b",
+      "date": "2026-09-16",
+      "dateText": "2026. 9. 16.(수)",
+      "types": [
+        "press"
+      ],
+      "title": "성매매추방주간(광주) 공동행동 기자회견",
+      "summary": "광주지역 공동행동 기자회견·캠페인 참여",
+      "relatedCases": [],
+      "link": {
+        "url": "https://x.com/biho_womyn/status/2100200947620454694",
+        "label": "X 원문"
+      }
+    },
+    {
+      "id": "s10a",
       "date": "2026-08-31",
       "dateText": "2026. 8. 31.(월)",
       "types": [
-        "visit",
+        "visit"
+      ],
+      "title": "故 성수남 선생님 빈소 조문",
+      "summary": "5·18 성폭력 피해자 모임 ‘열매’ 활동가 빈소 조문",
+      "relatedCases": [
+        1
+      ],
+      "link": null
+    },
+    {
+      "id": "s10b",
+      "date": "2026-08-31",
+      "dateText": "2026. 8. 31.(월)",
+      "types": [
         "hearing"
       ],
-      "title": "故 성수남 선생님 빈소 조문 · 장윤기 1심 결심 공판 방청",
-      "summary": "빈소 조문 및 결심 공판(최후변론·공소청 사형 구형) 방청 기록",
+      "title": "장윤기 1심 결심 공판 방청",
+      "summary": "최후변론 및 공소청 사형 구형 방청 기록",
       "relatedCases": [
-        1,
         24
       ],
       "link": null
@@ -308,12 +349,30 @@
         "press"
       ],
       "title": "광주 연극계 성폭력 사건 대법원 원심파기 촉구 기자회견",
-      "summary": "기자회견 참석·연대 안내",
+      "summary": "대법원 원심파기 촉구 기자회견(7. 23. 대법원 앞) 참석·연대 안내 · 연대탄원서 모집(7. 20.~22.)",
       "relatedCases": [
         2
       ],
       "link": {
         "url": "https://x.com/biho_womyn/status/2079011107600204207",
+        "label": "X 원문"
+      }
+    },
+    {
+      "id": "s13",
+      "date": "2026-07-13",
+      "dateText": "2026. 7. 13.(월)",
+      "types": [
+        "hearing"
+      ],
+      "title": "장윤기 1심 2차 공판 (7. 13. 광주지법 201호)",
+      "summary": "방청연대 요청(게시 7. 12.) — 7. 13.(월) 오전 10시 광주지방법원 201호",
+      "relatedCases": [
+        24
+      ],
+      "status": "종료",
+      "link": {
+        "url": "https://x.com/biho_womyn/status/2076256255983915343",
         "label": "X 원문"
       }
     },
@@ -325,31 +384,12 @@
         "press"
       ],
       "title": "장윤기 사건 진상규명 기자회견",
-      "summary": "1심 2차 공판(7. 13.) 관련 진상규명 기자회견",
+      "summary": "1심 2차 공판(7. 13.) 당일 진상규명·수사 전면 재검토 촉구 기자회견(피해자 추모모임)",
       "relatedCases": [
         24
       ],
       "status": null,
       "link": null
-    },
-    {
-      "id": "s13",
-      "date": "2026-07-12",
-      "dateText": "2026. 7. 12.(일)",
-      "types": [
-        "hearing",
-        "press"
-      ],
-      "title": "장윤기 1심 2차 공판 (7. 13. 광주지법 201호)",
-      "summary": "방청연대 요청 및 기자회견 안내",
-      "relatedCases": [
-        24
-      ],
-      "status": "종료",
-      "link": {
-        "url": "https://x.com/biho_womyn/status/2076256255983915343",
-        "label": "X 원문"
-      }
     },
     {
       "id": "s26",
@@ -430,6 +470,21 @@
       "link": null
     },
     {
+      "id": "s88",
+      "date": "2026-05-13",
+      "dateText": "2026. 5. 13.(수)",
+      "types": [
+        "hearing"
+      ],
+      "title": "동구 장애인협회 사건 방청연대 재모집",
+      "summary": "광주동구장애인협회 직장 내 성희롱·명예훼손 사건 방청연대 재모집(피해자 증언·구형 예정)",
+      "relatedCases": [
+        5
+      ],
+      "status": null,
+      "link": null
+    },
+    {
       "id": "s30",
       "date": "2026-05-08",
       "dateText": "2026. 5. 8.(금)",
@@ -460,6 +515,24 @@
       "link": null
     },
     {
+      "id": "s15",
+      "date": "2026-04-24",
+      "dateText": "2026. 4. 24.(금)",
+      "types": [
+        "hearing"
+      ],
+      "title": "광주지법 204호 연대 사건 방청연대 (4. 24.)",
+      "summary": "방청연대 모집(게시 4. 13.) — 4. 24.(금) 오전 11시 광주지방법원 204호",
+      "relatedCases": [
+        5
+      ],
+      "status": "종료",
+      "link": {
+        "url": "https://x.com/biho_womyn/status/2043554107362074797",
+        "label": "X 원문"
+      }
+    },
+    {
       "id": "s32",
       "date": "2026-04-23",
       "dateText": "2026. 4. 23.(목)",
@@ -473,24 +546,6 @@
       ],
       "status": null,
       "link": null
-    },
-    {
-      "id": "s15",
-      "date": "2026-04-13",
-      "dateText": "2026. 4. 13.(월)",
-      "types": [
-        "hearing"
-      ],
-      "title": "4/24 광주지법 204호 연대 사건 방청연대 모집",
-      "summary": "방청연대 모집 안내 — 4. 24.(금) 오전 11시 광주지방법원 204호",
-      "relatedCases": [
-        5
-      ],
-      "status": "종료",
-      "link": {
-        "url": "https://x.com/biho_womyn/status/2043554107362074797",
-        "label": "X 원문"
-      }
     },
     {
       "id": "s33",
@@ -567,14 +622,14 @@
     },
     {
       "id": "s16",
-      "date": "2025-11-04",
-      "dateText": "2025. 11. 4.(화)",
+      "date": "2025-11-07",
+      "dateText": "2025. 11. 7.(금)",
       "types": [
         "press",
         "hearing"
       ],
       "title": "5·18 성폭력 국가손배소송 1심 1차 공판 (11. 7.)",
-      "summary": "서울중앙지법 앞 기자회견 참석신청·방청 안내",
+      "summary": "서울중앙지법 앞 기자회견 참석신청·방청 안내(게시 11. 4.) — 11. 7.(금) 1심 1차 변론",
       "relatedCases": [
         1
       ],
@@ -586,14 +641,14 @@
     },
     {
       "id": "s17",
-      "date": "2025-10-15",
-      "dateText": "2025. 10. 15.(수)",
+      "date": "2025-10-16",
+      "dateText": "2025. 10. 16.(목)",
       "types": [
         "press",
         "hearing"
       ],
       "title": "광주 연극계 성폭력 사건 2심 (10. 16.)",
-      "summary": "광주지법 앞 기자회견·광주고법 201호 방청 안내",
+      "summary": "2심 기자회견·방청 연대 요청(게시 10. 15.) — 10. 16.(목) 광주지법 앞 기자회견·광주고법 201호 방청",
       "relatedCases": [
         2
       ],
@@ -660,6 +715,21 @@
       "link": null
     },
     {
+      "id": "s87",
+      "date": "2025-07-15",
+      "dateText": "2025. 7. 15.(화)",
+      "types": [
+        "visit"
+      ],
+      "title": "박대성 사건 대법원 상고 추적",
+      "summary": "대법원 상고심 경과 모니터링 — 2025. 8. 14. 무기징역 확정",
+      "relatedCases": [
+        12
+      ],
+      "status": null,
+      "link": null
+    },
+    {
       "id": "s42",
       "date": "2025-06-27",
       "dateText": "2025. 6. 27.(금)",
@@ -691,6 +761,22 @@
         "url": "https://x.com/biho_womyn/status/1927609640868577772",
         "label": "X 원문"
       }
+    },
+    {
+      "id": "s93",
+      "date": "2025-05-17",
+      "dateText": "2025. 5. 17.(토)",
+      "types": [
+        "rally"
+      ],
+      "title": "미아역·서천 여성혐오 살인사건 규탄 연대",
+      "summary": "미아역 여성혐오 살인사건 규탄 시위(5. 17.) 참석·서천 여성혐오 살인사건 연대",
+      "relatedCases": [
+        15,
+        16
+      ],
+      "status": null,
+      "link": null
     },
     {
       "id": "s43",
@@ -866,9 +952,24 @@
         "petition"
       ],
       "title": "안희정·충남도 성폭력 민사 2심 방청·탄원서 접수",
-      "summary": "서울고법 407호 방청 · 탄원서 3,796건(개인 3,655·단체 54) 직접 접수",
+      "summary": "2025. 1. 12.~21. 탄원서 연대서명 모집(3,796건) · 1. 22. 서울고법 407호 방청·서울고법 종합접수실 직접 접수(개인 3,655·단체 54)",
       "relatedCases": [
         3
+      ],
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "s92",
+      "date": "2025-01-22",
+      "dateText": "2025. 1. 22.(수)",
+      "types": [
+        "press"
+      ],
+      "title": "거제 교제살인 사건 2심 방청·기자회견 연대 요청",
+      "summary": "2심 첫 공판(1. 22. 창원지법 315호) 방청연대·기자회견 참석 요청",
+      "relatedCases": [
+        8
       ],
       "status": null,
       "link": null
@@ -955,6 +1056,21 @@
       ],
       "title": "부산 동창생 폭행 사건 2심 선고 방청연대",
       "summary": "광주고법 전주재판부 · 2심 선고 방청(징역 6년)",
+      "relatedCases": [
+        6
+      ],
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "s89",
+      "date": "2024-12-18",
+      "dateText": "2024. 12. 18.(수)",
+      "types": [
+        "visit"
+      ],
+      "title": "피해자 어머니 면담·연결",
+      "summary": "2심 선고 방청 당일 피해자 어머니 면담·연결",
       "relatedCases": [
         6
       ],
@@ -1168,7 +1284,7 @@
         "hearing"
       ],
       "title": "진주 편의점 폭행 사건 2심 선고 방청연대",
-      "summary": "창원지법 · 여성혐오 범죄동기 인정 선고 방청",
+      "summary": "창원지법 · 여성혐오 범죄동기 인정 선고 방청 및 기자회견",
       "relatedCases": [
         7
       ],
@@ -1262,6 +1378,21 @@
       "link": null
     },
     {
+      "id": "s86",
+      "date": "2024-09-30",
+      "dateText": "2024. 9. 30.(월)",
+      "types": [
+        "visit"
+      ],
+      "title": "박대성 사건 추모 메시지 전달",
+      "summary": "온라인 추모관·추모장소에 시민 추모 메시지 전달",
+      "relatedCases": [
+        12
+      ],
+      "status": null,
+      "link": null
+    },
+    {
       "id": "s81",
       "date": "2024-09-21",
       "dateText": "2024. 9. 21.(토)",
@@ -1282,9 +1413,24 @@
         "petition"
       ],
       "title": "진주 편의점 폭행 사건 엄벌 탄원서 작성",
-      "summary": "1심 엄벌 탄원서 작성 참여",
+      "summary": "2024. 8.~9. 18. 1심 엄벌 탄원서 작성 참여",
       "relatedCases": [
         7
+      ],
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "s90",
+      "date": "2024-09-13",
+      "dateText": "2024. 9. 13.(금)",
+      "types": [
+        "press"
+      ],
+      "title": "부산 동창생 폭행 사건 자유발언문 게시",
+      "summary": "전주지법 앞 기자회견 후속 자유발언문 공개",
+      "relatedCases": [
+        6
       ],
       "status": null,
       "link": null
@@ -1330,6 +1476,21 @@
       "summary": "창원지법 · 1심 방청연대",
       "relatedCases": [
         7
+      ],
+      "status": null,
+      "link": null
+    },
+    {
+      "id": "s91",
+      "date": "2024-08-01",
+      "dateText": "2024. 8.",
+      "types": [
+        "petition"
+      ],
+      "title": "부산 동창생 폭행 사건 엄벌 탄원서 작성",
+      "summary": "1심 엄벌 탄원서 작성 참여",
+      "relatedCases": [
+        6
       ],
       "status": null,
       "link": null
