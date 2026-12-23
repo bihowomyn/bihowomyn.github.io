@@ -2221,8 +2221,8 @@ i { font-style: normal; }
 /* 기일 보드에서 이동한 카드 하이라이트 */
 .case-card { transition: background-color .35s ease, box-shadow .35s ease; }
 .case-card.is-flash {
-  background-color: var(--brand-tint);
-  box-shadow: 0 0 0 3px rgba(249,111,8,.32), var(--shadow-md);
+  background-color: #FFE9D6;
+  box-shadow: 0 0 0 4px rgba(249,111,8,.38), var(--shadow-md);
 }
 
 /* ==========================================================================
