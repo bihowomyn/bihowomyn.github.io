@@ -1,7 +1,7 @@
 {
   "meta": {
     "site": "비혼호남여성모임 비호 (@biho_womyn)",
-    "archive": "비호(庇護) · 페미사이드 사법감시 아카이브",
+    "archive": "비호(庇護) · 사법감시 아카이브",
     "updatedAt": "2026-12-23",
     "updatedText": "2026. 12. 23.(수)",
     "updateWindow": "매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트",
@@ -10,7 +10,7 @@
     "officialEmail": "biho240816@gmail.com",
     "correctionEmail": "biho240816@gmail.com",
     "legalNotice": "공익적 사법감시 목적 · 공개 보도/판결 요약 기준 · 사실과 의견 분리 · 사실 정정·비공개 요청: biho240816@gmail.com",
-    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)', 실명 미공개 시 성씨·익명('김모씨', '최모씨', 'A씨')과 확인된 나이(피의자·피고인)를 함께 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 사건번호(#01~#39)는 사건일자 과거순이며, 화면에는 최신 사건부터 표시한다. 형사사건은 processStage(수사중·재판중·선고(확정 전·미확인)·확정 판결)와 incidentYear(발생 연도)로 분류한다.",
+    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)', 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 8건만 실명을 유지한다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 사건번호(#01~#39)는 사건일자 과거순이며, 화면에는 최신 사건부터 표시한다. 형사사건은 processStage(수사중·재판중·선고(확정 전·미확인)·확정 판결)와 incidentYear(발생 연도)로 분류한다. 지역(region)은 사건 발생지 기준으로 수도권(서울·경기·인천)·호남(광주·전남·전북)·영남(부산·경남·대구)·충청·강원·제주 4개로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 범죄유형(crimeTypes)은 6개 유형의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다.",
     "counts": {
       "total": 39,
       "criminal": 34,
@@ -116,7 +116,51 @@
       "2025": 5,
       "2026": 20,
       "unknown": 1
-    }
+    },
+    "regionBasis": "사건 발생지 기준",
+    "regionOrder": [
+      "수도권",
+      "호남",
+      "영남",
+      "충청·강원·제주"
+    ],
+    "regionLabels": {
+      "수도권": "수도권(서울·경기·인천)",
+      "호남": "호남(광주·전남·전북)",
+      "영남": "영남(부산·경남·대구)",
+      "충청·강원·제주": "충청·강원·제주"
+    },
+    "regionCounts": {
+      "호남": 17,
+      "충청·강원·제주": 8,
+      "영남": 7,
+      "수도권": 7
+    },
+    "crimeTypeOrder": [
+      "가정폭력",
+      "교제폭력",
+      "스토킹",
+      "성폭력·디지털성폭력",
+      "무차별·여성혐오 폭력",
+      "국가·직장 성폭력(민사)"
+    ],
+    "crimeTypeLabels": {
+      "가정폭력": "가정폭력",
+      "교제폭력": "교제폭력",
+      "스토킹": "스토킹",
+      "성폭력·디지털성폭력": "성폭력·디지털성폭력",
+      "무차별·여성혐오 폭력": "무차별·여성혐오 폭력",
+      "국가·직장 성폭력(민사)": "국가·직장 성폭력(민사)"
+    },
+    "crimeTypeCounts": {
+      "가정폭력": 3,
+      "교제폭력": 7,
+      "스토킹": 8,
+      "성폭력·디지털성폭력": 15,
+      "무차별·여성혐오 폭력": 15,
+      "국가·직장 성폭력(민사)": 3
+    },
+    "crimeTypeNote": "※ 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 39건보다 큽니다."
   },
   "cases": [
     {
@@ -225,7 +269,13 @@
       "caseNumberText": "#01",
       "processStage": null,
       "processStageLabel": null,
-      "incidentYear": 1980
+      "incidentYear": 1980,
+      "region": "호남",
+      "regionNote": "재판지: 서울",
+      "crimeTypes": [
+        "성폭력·디지털성폭력",
+        "국가·직장 성폭력(민사)"
+      ]
     },
     {
       "id": "gwangju-theater-sexual-violence-2025no120",
@@ -243,7 +293,7 @@
           "2026. 7. 20.~23. 대법원 원심파기 촉구 기자회견·연대탄원서"
         ]
       },
-      "title": "광주 연극계 성폭력 사건 (극단 대표 양모씨, 광주고법 2025노120)",
+      "title": "광주 연극계 성폭력 사건 (극단 대표 A씨, 광주고법 2025노120)",
       "incidentDate": "2012",
       "incidentDateText": "2012. ~ 2013.(수년간) · 2022. 6. 29. 공론화",
       "phase": "trial",
@@ -259,7 +309,7 @@
       },
       "suspect": {
         "role": "피고인",
-        "name": "양모씨",
+        "name": "A씨",
         "descriptor": "한국남성",
         "age": "56(2심 선고 당시)",
         "note": "광주 지역 극단 대표·연출가 · 불구속 기소"
@@ -331,7 +381,11 @@
       "caseNumberText": "#02",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2012
+      "incidentYear": 2012,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "ahn-hee-jung-chungnam-civil-damages",
@@ -436,7 +490,13 @@
       "caseNumberText": "#03",
       "processStage": null,
       "processStageLabel": null,
-      "incidentYear": 2018
+      "incidentYear": 2018,
+      "region": "충청·강원·제주",
+      "regionNote": "재판지: 서울",
+      "crimeTypes": [
+        "성폭력·디지털성폭력",
+        "국가·직장 성폭력(민사)"
+      ]
     },
     {
       "id": "posco-donghu-harassment-unfair-dismissal",
@@ -534,7 +594,12 @@
       "caseNumberText": "#04",
       "processStage": null,
       "processStageLabel": null,
-      "incidentYear": 2021
+      "incidentYear": 2021,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력",
+        "국가·직장 성폭력(민사)"
+      ]
     },
     {
       "id": "gwangju-donggu-disability-association-harassment",
@@ -632,7 +697,11 @@
       "caseNumberText": "#05",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2022
+      "incidentYear": 2022,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "busan-classmate-assault-2024no105",
@@ -745,7 +814,11 @@
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
       "processStageNote": "비호 기록상 상고기각(보도 재확인 중)",
-      "incidentYear": 2023
+      "incidentYear": 2023,
+      "region": "영남",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "jinju-convenience-store-misogyny-assault",
@@ -844,7 +917,11 @@
       "caseNumberText": "#07",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2023
+      "incidentYear": 2023,
+      "region": "영남",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "geoje-dating-violence-death-2024no449",
@@ -956,7 +1033,12 @@
       "caseNumberText": "#08",
       "processStage": "confirmed",
       "processStageLabel": "확정 판결",
-      "incidentYear": 2024
+      "incidentYear": 2024,
+      "region": "영남",
+      "crimeTypes": [
+        "교제폭력",
+        "스토킹"
+      ]
     },
     {
       "id": "jeonju-university-district-rape-murder-attempt",
@@ -1054,7 +1136,12 @@
       "caseNumberText": "#09",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2024
+      "incidentYear": 2024,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력",
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "gunsan-intimate-partner-violence-self-defense",
@@ -1190,7 +1277,11 @@
       "caseNumberText": "#10",
       "processStage": null,
       "processStageLabel": null,
-      "incidentYear": 2024
+      "incidentYear": 2024,
+      "region": "호남",
+      "crimeTypes": [
+        "교제폭력"
+      ]
     },
     {
       "id": "busan-yeonje-officetel-ex-partner-murder",
@@ -1291,7 +1382,12 @@
       "caseNumberText": "#11",
       "processStage": "confirmed",
       "processStageLabel": "확정 판결",
-      "incidentYear": 2024
+      "incidentYear": 2024,
+      "region": "영남",
+      "crimeTypes": [
+        "교제폭력",
+        "스토킹"
+      ]
     },
     {
       "id": "suncheon-park-dae-seong-murder",
@@ -1406,7 +1502,11 @@
       "caseNumberText": "#12",
       "processStage": "confirmed",
       "processStageLabel": "확정 판결",
-      "incidentYear": 2024
+      "incidentYear": 2024,
+      "region": "호남",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "changwon-hidden-camera-victim-assault",
@@ -1427,7 +1527,7 @@
       "incidentDateText": "2024. 12. 8.(일)",
       "phase": "trial",
       "phaseLabel": "재판중",
-      "stageLabel": "1심 벌금 30만원 · 2심 진행(다음 기일 2026. 12. 8.)",
+      "stageLabel": "1심 벌금 30만원 · 2심 진행(2026. 12. 8. 공판 기일 이후 결과 미확인)",
       "location": "경상남도 창원시 성산구",
       "charges": "폭행 (불법촬영 피해자 A씨)",
       "disclosure": {
@@ -1445,7 +1545,7 @@
       },
       "summary": [
         "2024. 12. 8. 오전 5시 40분께 경남 창원시 성산구 빌딩 1층 여자 화장실에서 자신을 몰래 촬영한 20대 남성 B씨를 발견 — B씨는 2023년 카메라등이용촬영 등으로 징역 1년 2개월·집행유예 3년을 받은 상태에서 재촬영",
-        "B씨가 “A씨가 15~17회 얼굴을 때렸다”고 주장해 피해자 A씨가 폭행 혐의로 기소돼 1심 벌금 30만원(2026. 5. 27. 창원지법 2026고단6) — A씨는 항소해 폭행 사실을 부인, 2심 2026. 9. 10.·10. 27. 공판, 다음 기일 2026. 12. 8. 피고인 신문 예정"
+        "B씨가 “A씨가 15~17회 얼굴을 때렸다”고 주장해 피해자 A씨가 폭행 혐의로 기소돼 1심 벌금 30만원(2026. 5. 27. 창원지법 2026고단6) — A씨는 항소해 폭행 사실을 부인, 2심 2026. 9. 10.·10. 27. 공판 진행, 2026. 12. 8. 공판(피고인 신문 예정) 기일 이후 결과 미확인(2026. 12. 23. 기준)"
       ],
       "timeline": [
         {
@@ -1512,7 +1612,11 @@
       "caseNumberText": "#13",
       "processStage": null,
       "processStageLabel": null,
-      "incidentYear": 2024
+      "incidentYear": 2024,
+      "region": "영남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "seoul-yeongdeungpo-gosiwon-rape-murder",
@@ -1540,7 +1644,7 @@
       },
       "suspect": {
         "role": "피고인",
-        "name": "이모씨",
+        "name": "A씨",
         "descriptor": "한국남성",
         "age": "44",
         "note": "무기징역 · 전자장치 20년 · 신상정보 공개·고지 10년"
@@ -1614,7 +1718,11 @@
       "caseNumberText": "#14",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2025
+      "incidentYear": 2025,
+      "region": "수도권",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "seocheon-random-stabbing-murder",
@@ -1730,7 +1838,11 @@
       "caseNumberText": "#15",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2025
+      "incidentYear": 2025,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "seoul-mia-dong-mart-stabbing",
@@ -1846,7 +1958,11 @@
       "caseNumberText": "#16",
       "processStage": "confirmed",
       "processStageLabel": "확정 판결",
-      "incidentYear": 2025
+      "incidentYear": 2025,
+      "region": "수도권",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "seoul-suyu-dong-restaurant-stabbing",
@@ -1874,7 +1990,7 @@
       },
       "suspect": {
         "role": "피고인",
-        "name": "김모씨",
+        "name": "A씨",
         "descriptor": "한국남성",
         "age": "59(1심 선고 당시)",
         "note": "1심 무기징역 → 2심 징역 45년 · 전자장치 15년"
@@ -1941,7 +2057,11 @@
       "caseNumberText": "#17",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2025
+      "incidentYear": 2025,
+      "region": "수도권",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "daegu-jijeo-dong-restaurant-attempted-murder",
@@ -2038,7 +2158,11 @@
       "caseNumberText": "#18",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2025
+      "incidentYear": 2025,
+      "region": "영남",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "jeonnam-suncheon-middle-school-illegal-filming",
@@ -2120,7 +2244,11 @@
       "caseNumberText": "#19",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "jeju-siblings-rape-murder-attempt-arson",
@@ -2467,7 +2595,11 @@
       "caseNumberText": "#20",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "gyeonggi-bucheon-wonmi-goldshop-robbery-murder",
@@ -2915,7 +3047,11 @@
       "caseNumberText": "#21",
       "processStage": "confirmed",
       "processStageLabel": "확정 판결",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "수도권",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "gangwon-wonju-dating-assault-quasi-rape-death",
@@ -3311,7 +3447,12 @@
       "caseNumberText": "#22",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "교제폭력",
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "chungbuk-cheongju-middle-school-deepfake",
@@ -3386,7 +3527,11 @@
       "caseNumberText": "#23",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "gwangju-wolgye-dong-rape-murder",
@@ -4006,7 +4151,13 @@
       "caseNumberText": "#24",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "스토킹",
+        "성폭력·디지털성폭력",
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "seoul-gangdong-amsa-dating-murder",
@@ -4026,7 +4177,7 @@
       },
       "suspect": {
         "role": "피고인",
-        "name": "왕모씨",
+        "name": "A씨",
         "descriptor": "한국남성",
         "age": "25"
       },
@@ -4250,7 +4401,7 @@
         "recordPoints": [
           {
             "label": "1심 선고 결과",
-            "fact": "서울동부지법 형사합의11부(고충정 부장판사)가 살인 혐의로 구속기소된 왕모씨(25)에게 무기징역과 위치추적 전자장치 20년 부착을 선고하고 보호관찰 청구를 기각했다. 공소청 구형(무기징역)을 그대로 받아들였다.",
+            "fact": "서울동부지법 형사합의11부(고충정 부장판사)가 살인 혐의로 구속기소된 A씨(25)에게 무기징역과 위치추적 전자장치 20년 부착을 선고하고 보호관찰 청구를 기각했다. 공소청 구형(무기징역)을 그대로 받아들였다.",
             "sources": [
               "뉴스핌 2026.12.11.",
               "머니투데이 2026.12.11."
@@ -4365,7 +4516,11 @@
       "caseNumberText": "#25",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "수도권",
+      "crimeTypes": [
+        "교제폭력"
+      ]
     },
     {
       "id": "chungnam-hongseong-stalking-murder",
@@ -4710,7 +4865,12 @@
       "caseNumberText": "#26",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "교제폭력",
+        "스토킹"
+      ]
     },
     {
       "id": "gwangju-ex-partner-stalking-190",
@@ -4990,7 +5150,11 @@
       "caseNumberText": "#27",
       "processStage": "sentenced",
       "processStageLabel": "선고(확정 전·미확인)",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "스토킹"
+      ]
     },
     {
       "id": "gwangju-gokseong-vehicle-kidnap-detention",
@@ -5009,7 +5173,7 @@
       "incidentDateText": "2026. 8. 22.(토)",
       "phase": "trial",
       "phaseLabel": "재판중",
-      "stageLabel": "1심 진행 · 다음 공판 2026. 12. 18. 14:40",
+      "stageLabel": "1심 진행 · 3차 공판(2026. 12. 18. 14:40) 기일 이후 결과 미확인",
       "location": "전남광주통합특별시 (곡성군 건물)",
       "charges": "성폭력처벌법 위반(강간등상해) 등",
       "disclosure": {
@@ -5027,7 +5191,7 @@
       },
       "summary": [
         "2026. 8. 22. 자신의 차량에서 피해 여성의 목을 잡고 휘발유 묻은 수건으로 코·입을 막으려 하다 저항하자 얼굴을 때리고 미리 준비한 케이블타이로 양손을 묶어 곡성의 건물로 데려가 약 16시간 동안 감금·상해(2주 치료)를 입힘",
-        "공소청은 강간 목적 범행으로 판단했으나 피고인 측은 “강간 목적이 없었다”며 부인 — 1심 2026. 10. 21. 첫 공판, 2026. 11. 18. 2차 공판 방청(비호), 다음 공판 2026. 12. 18. 14:40"
+        "공소청은 강간 목적 범행으로 판단했으나 피고인 측은 “강간 목적이 없었다”며 부인 — 1심 2026. 10. 21. 첫 공판, 2026. 11. 18. 2차 공판 방청(비호), 2026. 12. 18. 14:40 3차 공판 기일(결과 미확인, 2026. 12. 23. 기준)"
       ],
       "timeline": [
         {
@@ -5081,7 +5245,11 @@
       "caseNumberText": "#28",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "incheon-guwol-dong-stabbing",
@@ -5466,7 +5634,11 @@
       "caseNumberText": "#29",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "수도권",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "jeonju-inhu-dong-wife-murder",
@@ -5874,7 +6046,12 @@
       "caseNumberText": "#30",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "가정폭력",
+        "스토킹"
+      ]
     },
     {
       "id": "goyang-wondang-station-staff-attempted-murder",
@@ -5975,7 +6152,11 @@
       "caseNumberText": "#31",
       "processStage": "trial",
       "processStageLabel": "재판중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "수도권",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "busan-guseo-station-stabbing",
@@ -6071,7 +6252,11 @@
       "caseNumberText": "#32",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "영남",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "gwangju-private-high-administrator-assault",
@@ -6173,7 +6358,11 @@
       "caseNumberText": "#33",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "스토킹"
+      ]
     },
     {
       "id": "sejong-middle-school-retaliatory-murder",
@@ -6268,7 +6457,12 @@
       "caseNumberText": "#34",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "스토킹",
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "daejeon-doan-robbery-murder",
@@ -6363,7 +6557,11 @@
       "caseNumberText": "#35",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "충청·강원·제주",
+      "crimeTypes": [
+        "무차별·여성혐오 폭력"
+      ]
     },
     {
       "id": "yeosu-middle-school-deepfake",
@@ -6460,7 +6658,11 @@
       "incidentDateNote": "보도·인지 시점 2026. 12. 11.(금) (여수경찰서 입건 발표)",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": null
+      "incidentYear": null,
+      "region": "호남",
+      "crimeTypes": [
+        "성폭력·디지털성폭력"
+      ]
     },
     {
       "id": "iksan-mother-assault-murder",
@@ -6569,7 +6771,11 @@
       "caseNumberText": "#37",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "가정폭력"
+      ]
     },
     {
       "id": "gwangju-ochi-dong-murder",
@@ -6589,14 +6795,14 @@
       },
       "suspect": {
         "role": "피의자",
-        "name": "최모씨",
+        "name": "A씨",
         "descriptor": "한국남성",
         "age": "57"
       },
       "summary": [
         "전남광주통합특별시 북구 오치동 주거지에서 50대 애인 여성의 지인인 50대 여성 2명을 흉기로 살해하고 애인 여성에게 중상을 입힘",
         "2023년부터 교제폭력 신고 8차례(애인 여성 피해 신고 5차례)·A등급 안전조치 이력, 구속영장 불청구 및 안전조치 종료 엿새 만에 발생",
-        "2026. 12. 22. 09:00 광주 북부경찰서가 살인·살인미수 혐의로 최모씨를 광주지방공소청에 구속 송치 — 경찰은 과거 신고에 대한 보복·신고 취소 목적의 증거가 없다며 특정범죄가중처벌법상 보복살인죄는 적용하지 않음"
+        "2026. 12. 22. 09:00 광주 북부경찰서가 살인·살인미수 혐의로 A씨를 광주지방공소청에 구속 송치 — 경찰은 과거 신고에 대한 보복·신고 취소 목적의 증거가 없다며 특정범죄가중처벌법상 보복살인죄는 적용하지 않음"
       ],
       "timeline": [
         {
@@ -6684,7 +6890,11 @@
       "caseNumberText": "#38",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "교제폭력"
+      ]
     },
     {
       "id": "jeonju-deokjin-gu-wife-assault-threat",
@@ -6794,7 +7004,11 @@
       "caseNumberText": "#39",
       "processStage": "investigation",
       "processStageLabel": "수사중",
-      "incidentYear": 2026
+      "incidentYear": 2026,
+      "region": "호남",
+      "crimeTypes": [
+        "가정폭력"
+      ]
     }
   ]
 }

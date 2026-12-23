@@ -1,5 +1,5 @@
 /* ==========================================================================
-   비호(庇護) · 페미사이드 사법감시 아카이브
+   비호(庇護) · 사법감시 아카이브
    data/cases.json 을 읽어 현황·검색·분류 필터·사건 카드·재판 기록을 렌더링합니다.
    새 사건은 data/cases.json 의 cases 배열에 추가하면 자동으로 표시됩니다.
    ========================================================================== */
@@ -23,6 +23,25 @@
   var YEARS = ["2026", "2025", "2024", "pre2023", "unknown"];
   var YEAR_LABELS = { "2026": "2026", "2025": "2025", "2024": "2024", "pre2023": "~2023", "unknown": "연도 미상" };
 
+  /* 지역(사건 발생지 기준) — cases.json 의 region 필드와 일치 */
+  var REGIONS = ["수도권", "호남", "영남", "충청·강원·제주"];
+  var REGION_LABELS = {
+    "수도권": "수도권(서울·경기·인천)",
+    "호남": "호남(광주·전남·전북)",
+    "영남": "영남(부산·경남·대구)",
+    "충청·강원·제주": "충청·강원·제주"
+  };
+
+  /* 범죄유형 — 복수 태그 배열(cases.json 의 crimeTypes) */
+  var CRIME_TYPES = [
+    "가정폭력",
+    "교제폭력",
+    "스토킹",
+    "성폭력·디지털성폭력",
+    "무차별·여성혐오 폭력",
+    "국가·직장 성폭력(민사)"
+  ];
+
   var SIDO_SHORT = {
     "서울특별시": "서울", "부산광역시": "부산", "대구광역시": "대구", "인천광역시": "인천",
     "광주광역시": "광주", "대전광역시": "대전", "울산광역시": "울산", "세종특별자치시": "세종",
@@ -36,7 +55,7 @@
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<path d="M5 12.6l4.2 4.2L19 7.2"/></svg>';
 
-  var state = { cases: [], type: "all", stage: "all", year: "all", query: "" };
+  var state = { cases: [], type: "all", stage: "all", year: "all", region: "all", crimeType: "all", query: "" };
 
   var els = {};
 
@@ -91,6 +110,14 @@
     return "pre2023";
   }
 
+  function regionOf(c) {
+    return REGIONS.indexOf(c.region) !== -1 ? c.region : "";
+  }
+
+  function crimeTypesOf(c) {
+    return Array.isArray(c.crimeTypes) ? c.crimeTypes : [];
+  }
+
   function yearSectionTitle(bucket, count) {
     if (bucket === "unknown") return "발생일 미상 (" + count + "건)";
     if (bucket === "pre2023") return "2023년 이전 발생 사건 (" + count + "건)";
@@ -137,12 +164,22 @@
     return null;
   }
 
+  /* "절차는 기억하되 사건에는 진행된 것만" — 완료된 단계와 확정된 다음 기일만 남깁니다. */
+  function visibleTimeline(c) {
+    var today = todayKST();
+    return (c.timeline || []).filter(function (step) {
+      if (step.state === "done") return true;
+      return !!(step.date && step.date >= today);
+    });
+  }
+
   /* ---------- 검색 인덱스 ---------- */
   function buildHaystack(c) {
     var s = c.suspect || {};
     var d = c.disclosure || {};
     var parts = [
       c.title, c.location, c.charges, c.stageLabel, c.phaseLabel,
+      c.region, c.regionNote, (c.crimeTypes || []).join(" "),
       c.badge, c.caseNumberText,
       c.processStageLabel, c.incidentYear ? String(c.incidentYear) : "연도 미상",
       c.incidentDateText, c.incidentDateNote,
@@ -202,7 +239,7 @@
 
   function buildTimeline(c, progressLabel) {
     var ol = el("ol", { class: "timeline", "aria-label": c.title + " " + (progressLabel || "형사절차 진행") });
-    (c.timeline || []).forEach(function (step) {
+    visibleTimeline(c).forEach(function (step) {
       var isDone = step.state === "done";
       var marker = el("span", { class: "step-marker", "aria-hidden": "true", html: isDone ? CHECK_SVG : null });
 
@@ -497,7 +534,7 @@
     badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
     badgeChildren.push(el("span", { class: "cb-stage cb-stage--" + (st || type), text: stageLabel }));
     badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
-    badgeChildren.push(el("span", { class: "cb-region", text: shortRegion(c) || "지역 미확인" }));
+    badgeChildren.push(el("span", { class: "cb-region", text: regionOf(c) || shortRegion(c) || "지역 미확인" }));
     badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
     badgeChildren.push(el("span", { class: "cb-year", text: yearBadge }));
 
@@ -575,6 +612,19 @@
     );
 
     var detailsBody = el("div", { class: "case-details-body" }, meta);
+    var regionText = regionOf(c) || shortRegion(c) || "미확인";
+    var regionLine = el("p", { class: "cd-region" },
+      el("span", { class: "cd-region-label", text: "발생 지역" }),
+      el("strong", { text: regionText }),
+      c.regionNote ? el("span", { class: "cd-region-note", text: c.regionNote }) : null
+    );
+    detailsBody.appendChild(regionLine);
+    if (crimeTypesOf(c).length) {
+      detailsBody.appendChild(el("p", { class: "cd-crimes" },
+        el("span", { class: "cd-region-label", text: "범죄유형" }),
+        el("span", { class: "cd-crime-list", text: crimeTypesOf(c).join(" · ") })
+      ));
+    }
     if (c.stageLabel) {
       detailsBody.appendChild(el("p", { class: "cd-stage", text: "진행 현황 · " + c.stageLabel }));
     }
@@ -601,7 +651,7 @@
       class: "case-card phase--" + (c.phase || "investigation") + " type--" + type + (st ? " stage--" + st : ""),
       "aria-labelledby": "case-title-" + pad2(num),
       style: "animation-delay:" + Math.min(index, 6) * 45 + "ms"
-    }, title, badgeWrap, coreList, nextNode, details);
+    }, badgeWrap, title, nextNode, coreList, details);
   }
 
   /* ---------- 렌더 ---------- */
@@ -648,16 +698,26 @@
     return btn;
   }
 
+  function matchesFilters(c, q, skip) {
+    if (skip !== "type" && state.type !== "all" && caseType(c) !== state.type) return false;
+    if (skip !== "stage" && state.type === "criminal" && state.stage !== "all" && stageOf(c) !== state.stage) return false;
+    if (skip !== "year" && state.year !== "all" && yearOf(c) !== state.year) return false;
+    if (skip !== "region" && state.region !== "all" && regionOf(c) !== state.region) return false;
+    if (skip !== "crimeType" && state.crimeType !== "all" && crimeTypesOf(c).indexOf(state.crimeType) === -1) return false;
+    if (q && !matchesQuery(c, q)) return false;
+    return true;
+  }
+
   function renderChips() {
+    var q = normalizeQuery(state.query);
+
     /* 세부 과정 칩 — 가해사건(형사) 선택 시에만 표시 */
     var stageWrap = els.stageChips;
     stageWrap.replaceChildren();
     var showStage = state.type === "criminal";
     stageWrap.hidden = !showStage;
     if (showStage) {
-      var baseCriminal = state.cases.filter(function (c) {
-        return caseType(c) === "criminal" && (state.year === "all" || yearOf(c) === state.year);
-      });
+      var baseCriminal = state.cases.filter(function (c) { return matchesFilters(c, q, "stage"); });
       var counts = { all: baseCriminal.length, investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
       baseCriminal.forEach(function (c) { var st = stageOf(c); if (st) counts[st] += 1; });
       stageWrap.appendChild(buildChip("전체", counts.all, state.stage === "all", { stage: "all" }));
@@ -666,33 +726,52 @@
       });
     }
 
-    /* 발생 연도 칩 — 현재 분류·과정 범위의 건수 */
+    /* 발생 연도 칩 — 다른 필터를 모두 적용한 범위의 건수 */
     var yearWrap = els.yearChips;
     yearWrap.replaceChildren();
-    var baseForYear = state.cases.filter(function (c) {
-      var typeOk = state.type === "all" || caseType(c) === state.type;
-      var stageOk = state.type !== "criminal" || state.stage === "all" || stageOf(c) === state.stage;
-      return typeOk && stageOk;
-    });
+    var baseForYear = state.cases.filter(function (c) { return matchesFilters(c, q, "year"); });
     var yc = { "2026": 0, "2025": 0, "2024": 0, "pre2023": 0, "unknown": 0 };
     baseForYear.forEach(function (c) { yc[yearOf(c)] += 1; });
     yearWrap.appendChild(buildChip("전체 연도", baseForYear.length, state.year === "all", { year: "all" }));
     YEARS.forEach(function (yb) {
       yearWrap.appendChild(buildChip(YEAR_LABELS[yb], yc[yb], state.year === yb, { year: yb }));
     });
+
+    /* 지역 칩 — 사건 발생지 기준 */
+    var regionWrap = els.regionChips;
+    regionWrap.replaceChildren();
+    var baseForRegion = state.cases.filter(function (c) { return matchesFilters(c, q, "region"); });
+    var rc = {};
+    REGIONS.forEach(function (r) { rc[r] = 0; });
+    baseForRegion.forEach(function (c) { var r = regionOf(c); if (r) rc[r] += 1; });
+    regionWrap.appendChild(buildChip("전체 지역", baseForRegion.length, state.region === "all", { region: "all" }));
+    REGIONS.forEach(function (r) {
+      regionWrap.appendChild(buildChip(REGION_LABELS[r], rc[r], state.region === r, { region: r }));
+    });
+
+    /* 범죄유형 칩 — 복수 태그(한 사건이 여러 칩에 동시에 포함될 수 있음) */
+    var crimeWrap = els.crimeChips;
+    crimeWrap.replaceChildren();
+    var baseForCrime = state.cases.filter(function (c) { return matchesFilters(c, q, "crimeType"); });
+    CRIME_TYPES.forEach(function (t) {
+      var cnt = baseForCrime.filter(function (c) { return crimeTypesOf(c).indexOf(t) !== -1; }).length;
+      var active = state.crimeType === t;
+      var chip = buildChip(t, cnt, active, { crime: t });
+      if (active) chip.setAttribute("title", "다시 누르면 전체 유형으로 돌아갑니다");
+      crimeWrap.appendChild(chip);
+    });
   }
 
   function render() {
     var q = normalizeQuery(state.query);
-    var filtered = state.cases.filter(function (c) {
-      if (state.type !== "all" && caseType(c) !== state.type) return false;
-      if (state.type === "criminal" && state.stage !== "all" && stageOf(c) !== state.stage) return false;
-      if (state.year !== "all" && yearOf(c) !== state.year) return false;
-      return matchesQuery(c, q);
-    });
+    var filtered = state.cases.filter(function (c) { return matchesFilters(c, q, null); });
 
     renderSummaryStrip();
     renderChips();
+
+    var resetActive = state.type !== "all" || state.stage !== "all" || state.year !== "all" ||
+      state.region !== "all" || state.crimeType !== "all" || !!q;
+    if (els.resetInline) els.resetInline.hidden = !resetActive;
 
     var list = els.list;
     list.replaceChildren();
@@ -723,6 +802,8 @@
     if (state.type !== "all") bits.push(TYPES[state.type].label);
     if (state.type === "criminal" && state.stage !== "all") bits.push(STAGES[state.stage].label);
     if (state.year !== "all") bits.push(YEAR_LABELS[state.year]);
+    if (state.region !== "all") bits.push(REGION_LABELS[state.region]);
+    if (state.crimeType !== "all") bits.push(state.crimeType);
     if (q) bits.push("검색어 ‘" + state.query.trim() + "’");
     els.resultLine.textContent = bits.join(" · ") + " · 최신 사건순";
   }
@@ -754,6 +835,16 @@
     render();
   }
 
+  function setRegion(region) {
+    state.region = region;
+    render();
+  }
+
+  function setCrimeType(crime) {
+    state.crimeType = (state.crimeType === crime) ? "all" : crime;
+    render();
+  }
+
   function setQuery(value) {
     state.query = value;
     els.searchClear.hidden = !value;
@@ -766,6 +857,8 @@
     state.query = "";
     state.stage = "all";
     state.year = "all";
+    state.region = "all";
+    state.crimeType = "all";
     setType("all");
     els.searchInput.focus();
   }
@@ -815,6 +908,20 @@
       setYear(btn.dataset.year);
     });
 
+    els.regionChips.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-region]") : null;
+      if (!btn) return;
+      setRegion(btn.dataset.region);
+    });
+
+    els.crimeChips.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-crime]") : null;
+      if (!btn) return;
+      setCrimeType(btn.dataset.crime);
+    });
+
+    if (els.resetInline) els.resetInline.addEventListener("click", resetAll);
+
     els.searchInput.addEventListener("input", function () { setQuery(els.searchInput.value); });
 
     els.searchInput.addEventListener("keydown", function (ev) {
@@ -853,10 +960,13 @@
     els.updatedDate = $("#updated-date");
     els.stageChips = $("#stage-chips");
     els.yearChips = $("#year-chips");
+    els.regionChips = $("#region-chips");
+    els.crimeChips = $("#crime-chips");
+    els.resetInline = $("#reset-filters-inline");
 
     bindEvents();
 
-    fetch("data/cases.json", { cache: "no-store" })
+    fetch("data/cases.json?v=20261223-4", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
