@@ -2374,6 +2374,8 @@ i { font-style: normal; }
 
 @media (max-width: 600px) {
   .notice-inner { font-size: 11.5px; line-height: 1.6; padding: 9px 0 10px; gap: 4px; }
+  .notice-meta .notice-dot { display: none; }
+  .notice-meta { gap: 1px 8px; }
   .notice-report-line { flex-basis: 100%; }
   .notice-report-links { white-space: normal; }
   .notice-details-body { padding: 9px 10px; }

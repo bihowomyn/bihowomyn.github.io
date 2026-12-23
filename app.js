@@ -1225,7 +1225,7 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    fetch("data/cases.json?v=20261223-11", { cache: "no-store" })
+    fetch("data/cases.json?v=20261223-12", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
