@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261223-13">
+  <link rel="stylesheet" href="styles.css?v=20261223-14">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -99,13 +99,11 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#archive">사건 아카이브 보기</a>
-            <a class="btn btn-ghost" href="https://x.com/biho_womyn" target="_blank" rel="noopener">X @biho_womyn ↗</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">Instagram @biho_womyn ↗</a>
           </div>
-          <ul class="hero-contact" aria-label="공식 연락처">
-            <li><span class="contact-label">X</span><a href="https://x.com/biho_womyn" target="_blank" rel="noopener">비호(庇護) : 비혼호남여성모임 (@biho_womyn)</a></li>
-            <li><span class="contact-label">IG</span><a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">인스타그램 @biho_womyn</a></li>
-            <li><span class="contact-label">MAIL</span><a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></li>
+          <ul class="hero-channels" aria-label="공식 채널">
+            <li><a href="https://x.com/biho_womyn" target="_blank" rel="noopener">X @biho_womyn ↗</a></li>
+            <li><a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">Instagram @biho_womyn ↗</a></li>
+            <li><a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></li>
           </ul>
         </div>
 
@@ -164,13 +162,11 @@
       <div class="container">
         <header class="section-head">
           <div class="section-head-copy">
-            <p class="kicker">TRACKING ARCHIVE</p>
-            <h2 id="archive-title">가해자 사건별 추적 아카이브</h2>
+            <p class="kicker">TRACKING ARCHIVE · SOLIDARITY RECORD</p>
+            <h2 id="archive-title">비호 사법감시 아카이브</h2>
             <p class="section-desc">
               젠더폭력과 페미사이드 사건은 발생 직후의 보도 이후 수사·기소·재판·선고에 이르는 긴 형사절차 속에서 쉽게 잊히곤 합니다.
-              비호 아카이브는 가해자와 사건별 형사절차를 사실에 근거해 끝까지 추적·기록함으로써, 사건의 망각을 막고 사법부의 책임 있는 판단을 요구하는 공익적 기록 공간입니다.
-              확인되지 않은 날짜는 추측하지 않고 <em>미정</em>으로 남기며, 판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다.
-              사건 번호는 사건일자 과거순 <em>#01 ~ #39</em>이며, 화면에는 최신 사건부터 표시합니다.
+              비호 아카이브는 가해자와 사건별 형사절차를 끝까지 추적·기록하고, 비호가 이어 온 재판 방청·기자회견·탄원·집회·면회의 연대 활동을 사건 번호로 이어 함께 남기는 공익적 기록 공간입니다.
             </p>
           </div>
           <p class="updated">
@@ -178,6 +174,18 @@
             <span>매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트 · 최종 확인 <time id="updated-date" datetime="2026-12-23">2026. 12. 23.(수)</time></span>
           </p>
         </header>
+
+        <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 -->
+        <div class="view-tabs" role="tablist" aria-label="아카이브 보기 전환">
+          <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
+            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">39</span>
+          </button>
+          <button class="view-tab" type="button" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-solidarity" data-view="solidarity" tabindex="-1">
+            <span class="view-tab-label">연대 기록</span><span class="view-tab-count" data-tab-count="solidarity">19</span>
+          </button>
+        </div>
+
+        <div class="view-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
 
         <!-- 처음 오신 분께 — 보는 법 (기본 접힘) -->
         <details class="guide-box" id="how-to-read">
@@ -338,15 +346,49 @@
 
         <p class="archive-footnote">
           <span class="footnote-mark" aria-hidden="true">※</span>
-          사건은 <strong>가해사건(형사)</strong> · <strong>젠더폭력 생존자 연대</strong>(생존자가 당사자인 사건) · <strong>민사 · 연대</strong>(소송 진행)로 나누고, 가해사건(형사)은 형사 과정(<strong>수사중 · 재판중 · 선고(확정 전·미확인) · 확정 판결</strong>)과 <strong>발생 연도</strong>(2026 · 2025 · 2024 · ~2023)로 다시 묶어 보여 줍니다.
-          발생일이 확인되지 않은 사건은 보도·인지 시점의 연도 섹션에 넣고, 카드에 <em>발생일 미상</em>과 보도·인지 시점을 함께 적습니다.
-          지역 칩(사건 발생지 기준: 수도권 · 호남 · 영남 · 충청·강원·제주)과 범죄유형 칩(가정폭력 · 교제폭력 · 스토킹 · 성폭력·디지털성폭력 · 무차별·여성혐오 폭력 · 국가·직장 성폭력(민사), 복수 태그)으로도 걸러 볼 수 있습니다.
-          사건 카드의 타임라인에는 실제로 진행된 단계와 확정된 다음 기일만 표시합니다.
-          피해자·생존자의 나이는 <strong>생존자 연대·성폭력·아동·청소년·소규모 지역/지인 사건</strong>에는 적지 않고, <strong>성인·비성폭력 공개 보도 사건</strong>만 <em>10대·20대·50대·60대·80대</em> 등 연령대로 적습니다(정확한 세는 적지 않음).
-          기소 전에는 <em>피의자</em>, 기소 후에는 <em>피고인</em>으로 적고, 날짜는 공개 보도·판결로 확인된 것만 싣습니다.
-          재판중·선고 사건 중 9건에는 카드 안 <strong>「재판 기록」</strong> 접기 섹션으로 법원·재판부, 주요 기일, 핵심 쟁점, 구형·양형, 사법감시 관점(의견)과 출처를 따로 정리했습니다.
-          의견은 사실과 분리해 <em>의견</em> 표시를 달았으며, 사실 정정·비공개 요청은 <a href="#report-guide">상단 제보·정정 안내</a>에서 받습니다.
+          분류·표기 원칙과 용어는 위 <a href="#how-to-read" class="footnote-jump">'처음 오신 분께'</a>에서 확인할 수 있습니다.
         </p>
+
+        </div><!-- /panel-cases -->
+
+        <!-- 연대 기록 뷰 -->
+        <div class="view-panel view-panel--solidarity" id="panel-solidarity" role="tabpanel" aria-labelledby="tab-solidarity" hidden>
+          <p class="sol-lead">
+            비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록(X·인스타그램·외부 보도)으로 확인된 범위에서 모았습니다.
+            유형이 겹치는 활동은 여러 유형에 함께 셉니다.
+          </p>
+
+          <div class="sol-summary" id="sol-summary" aria-label="연대 활동 유형별 요약 · 클릭하면 해당 유형으로 이동"></div>
+          <p class="sol-summary-note">공개 기록 확인분 (2024.08~) · 중복 유형 포함</p>
+
+          <div class="subfilters sol-filters">
+            <div class="chip-row" id="sol-year-chips" data-label="연도" role="group" aria-label="연대 활동 연도 필터"></div>
+            <div class="chip-row" id="sol-type-chips" data-label="유형" role="group" aria-label="연대 활동 유형 필터"></div>
+            <div class="chip-row" id="sol-case-chips" data-label="선택한 사건" role="group" aria-label="선택한 사건 필터" hidden></div>
+          </div>
+
+          <div class="result-row">
+            <p class="result-line" id="sol-result-line" role="status" aria-live="polite">연대 기록을 불러오는 중…</p>
+            <button class="reset-filters-inline" id="sol-reset-inline" type="button" hidden>↺ 필터 초기화</button>
+          </div>
+
+          <div class="sol-list" id="sol-list"></div>
+
+          <div class="empty-state" id="sol-empty" hidden>
+            <p class="empty-title">조건에 맞는 연대 활동이 없습니다.</p>
+            <p class="empty-desc">다른 연도나 유형을 선택해 보세요.</p>
+            <button class="btn btn-outline" type="button" id="sol-reset">검색·필터 초기화</button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">이 목록은 JavaScript로 <code>data/solidarity.json</code>의 활동을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p>
+          </noscript>
+
+          <p class="archive-footnote">
+            <span class="footnote-mark" aria-hidden="true">※</span>
+            연대 기록은 비호의 X·인스타그램 공개 기록과 외부 보도로 확인된 활동만 싣고, 확인되지 않은 내용은 넣지 않습니다. 날짜는 게시·진행일 기준이며, 원문 링크가 확인되지 않은 항목은 그대로 표시했습니다.
+          </p>
+        </div><!-- /panel-solidarity -->
       </div>
     </section>
 
@@ -367,6 +409,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261223-13" defer></script>
+  <script src="app.js?v=20261223-14" defer></script>
 </body>
 </html>
