@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261223-2">
+  <link rel="stylesheet" href="styles.css?v=20261223-3">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -213,8 +213,8 @@
         </div>
 
         <div class="subfilters">
-          <div class="chip-row" id="stage-chips" role="group" aria-label="가해사건(형사) 형사 과정 필터" hidden></div>
-          <div class="chip-row" id="year-chips" role="group" aria-label="발생 연도 필터"></div>
+          <div class="chip-row" id="stage-chips" data-label="형사 과정" role="group" aria-label="가해사건(형사) 형사 과정 필터" hidden></div>
+          <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
         </div>
 
         <p class="result-line" id="result-line" role="status" aria-live="polite">사건을 불러오는 중…</p>
@@ -296,6 +296,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261223-2" defer></script>
+  <script src="app.js?v=20261223-3" defer></script>
 </body>
 </html>
