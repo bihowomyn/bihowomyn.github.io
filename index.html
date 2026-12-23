@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261223-10">
+  <link rel="stylesheet" href="styles.css?v=20261223-11">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -35,7 +35,7 @@
         <a href="#about">소개</a>
         <a href="#activities">활동</a>
         <a href="#archive">사건 아카이브</a>
-        <a href="#contact">연대·문의</a>
+        <a href="#notice">연대·문의</a>
       </nav>
       <div class="header-links">
         <a class="header-x" href="https://x.com/biho_womyn" target="_blank" rel="noopener" aria-label="X 공식 계정 @biho_womyn (새 창)">X ↗</a>
@@ -45,15 +45,43 @@
   </header>
 
   <main id="top">
-    <!-- 업데이트 기준 시간 · 법적 고지 -->
-    <div class="notice-bar" role="note" aria-label="업데이트 시간 및 법적 고지">
+    <!-- 상단 통합 안내: 업데이트 · 기록 원칙 · 제보·정정·비공개·연대 문의 -->
+    <section class="notice-bar" id="notice" role="note" aria-label="업데이트·기록 원칙·제보 안내">
       <div class="container notice-inner">
-        <span class="notice-item"><strong>업데이트</strong> 매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트</span>
-        <span class="notice-item"><strong>최종 갱신</strong> <time datetime="2026-12-23">2026. 12. 23.(수)</time></span>
-        <span class="notice-item notice-legal">공익적 사법감시 목적 · 공개 보도/판결 요약 기준 · 사실과 의견 분리</span>
-        <a class="notice-jump" href="#report-guide">제보·정정 안내 ↓</a>
+        <div class="notice-row notice-meta">
+          <span class="notice-item"><strong>업데이트</strong> 매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트</span>
+          <span class="notice-dot" aria-hidden="true">·</span>
+          <span class="notice-item"><strong>최종 갱신</strong> <time datetime="2026-12-23">2026. 12. 23.(수)</time></span>
+        </div>
+        <p class="notice-row notice-principle">
+          <strong class="notice-key">기록 원칙</strong>
+          <span>공익적 사법감시 목적 · 공개 발표·보도·판결 요약 기준 · 사실과 의견 분리 · 확정 전 무죄추정 · 피해자 신상 비공개</span>
+        </p>
+        <div class="notice-row notice-report">
+          <p class="notice-report-line">
+            <strong class="notice-key">제보·정정·비공개·연대 문의</strong>
+            <span>DM·멘션 대신 이메일(<a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a>)로 보내 주세요 <span class="notice-muted">(비공개 개인정보 제외)</span></span>
+          </p>
+          <p class="notice-report-links">
+            <a href="https://x.com/biho_womyn" target="_blank" rel="noopener">X @biho_womyn</a>
+            <span class="notice-dot" aria-hidden="true">·</span>
+            <a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">Instagram @biho_womyn</a>
+          </p>
+          <details class="notice-details" id="report-guide">
+            <summary>제보 시 포함 항목 보기</summary>
+            <div class="notice-details-body">
+              <ul class="notice-checklist" aria-label="보낼 때 포함해 주실 내용">
+                <li><span class="rc-mark" aria-hidden="true">①</span>사건명/일시</li>
+                <li><span class="rc-mark" aria-hidden="true">②</span>관할 법원/수사기관</li>
+                <li><span class="rc-mark" aria-hidden="true">③</span>공개 보도 링크</li>
+                <li><span class="rc-mark" aria-hidden="true">④</span>요청 내용(제보/정정/비공개)</li>
+              </ul>
+              <p class="notice-caution">피해자 실명·신분증 등 비공개 개인정보는 제외하고 보내 주세요.</p>
+            </div>
+          </details>
+        </div>
       </div>
-    </div>
+    </section>
     <!-- 소개 -->
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="container hero-inner">
@@ -190,7 +218,7 @@
               <li><strong>젠더폭력 생존자 연대</strong> — 생존자가 당사자인 사건은 따로 모아 익명(생존자 A씨)으로 적고 나이를 적지 않습니다. 생존자의 신원이 특정되지 않게 하기 위해서입니다. 가해사건도 성폭력·아동·청소년·소규모 지역/지인 사건은 피해자 나이를 적지 않고, 성인·비성폭력 공개 보도 사건만 ‘10대·20대·50대’ 같은 연령대로 적습니다.</li>
               <li><strong>사건번호 #01 ~ #39</strong> — 사건이 처음 알려진 날짜(발생일)가 오래된 순서로 번호를 붙였고, 화면에는 최신 사건부터 보여 줍니다. 발생일이 확인되지 않은 사건은 맨 아래 ‘발생일 미상’에 따로 두고 보도·인지 시점을 함께 적습니다.</li>
               <li><strong>무죄추정과 보도기준</strong> — 판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다. 공개된 수사기관 발표·언론 보도·공개 판결로 확인된 사실만 적고, 확인되지 않은 날짜·결과는 ‘미정’·‘미확인’으로 둡니다. 사실과 의견은 분리해 ‘의견’ 표시를 달았습니다.</li>
-              <li><strong>사실 정정 · 비공개 요청</strong> — <a href="#report-guide">하단 제보·정정 안내</a>를 따라 이메일로 알려 주시면 확인 후 고치거나 비공개로 전환합니다.</li>
+              <li><strong>사실 정정 · 비공개 요청</strong> — <a href="#report-guide">상단 제보·정정 안내</a>를 따라 이메일로 알려 주시면 확인 후 고치거나 비공개로 전환합니다.</li>
             </ol>
             <div class="guide-terms">
               <h3 class="guide-terms-title">형사절차가 처음이라면 — 한 줄 용어</h3>
@@ -249,6 +277,13 @@
             </button>
           </div>
         </div>
+
+        <!-- ✊ 연대 행동 카드: 실제로 진행·검증된 연대만 표시 (다가오는 기일 보드 바로 위) -->
+        <section class="solidarity-band" id="solidarity" aria-labelledby="solidarity-title">
+          <h3 class="solidarity-title" id="solidarity-title"><span class="solidarity-icon" aria-hidden="true">✊</span>연대 행동</h3>
+          <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
+          <p class="solidarity-guide">예정 공판 방청 연대는 아래 <a href="#upcoming-hearings">'다가오는 재판·선고 기일' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
+        </section>
 
         <!-- 다가오는 재판·선고 기일 미니 보드 (data/cases.json 자동 렌더링) -->
         <section class="hearing-board" id="upcoming-hearings" aria-labelledby="hearing-board-title" hidden>
@@ -310,61 +345,11 @@
           피해자·생존자의 나이는 <strong>생존자 연대·성폭력·아동·청소년·소규모 지역/지인 사건</strong>에는 적지 않고, <strong>성인·비성폭력 공개 보도 사건</strong>만 <em>10대·20대·50대·60대·80대</em> 등 연령대로 적습니다(정확한 세는 적지 않음).
           기소 전에는 <em>피의자</em>, 기소 후에는 <em>피고인</em>으로 적고, 날짜는 공개 보도·판결로 확인된 것만 싣습니다.
           재판중·선고 사건 중 9건에는 카드 안 <strong>「재판 기록」</strong> 접기 섹션으로 법원·재판부, 주요 기일, 핵심 쟁점, 구형·양형, 사법감시 관점(의견)과 출처를 따로 정리했습니다.
-          의견은 사실과 분리해 <em>의견</em> 표시를 달았으며, 사실 정정·비공개 요청은 <a href="#report-guide">하단 제보·정정 안내</a>에서 받습니다.
+          의견은 사실과 분리해 <em>의견</em> 표시를 달았으며, 사실 정정·비공개 요청은 <a href="#report-guide">상단 제보·정정 안내</a>에서 받습니다.
         </p>
       </div>
     </section>
 
-    <!-- 연대·문의 (제보·정정 안내 통합) -->
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-inner">
-        <div class="contact-copy">
-          <p class="kicker kicker--light">연대 · 문의</p>
-          <h2 id="contact-title">기록은 연대로 이어집니다</h2>
-          <p>재판 방청 동행, 엄벌탄원 동참, 공모·연대 제안은 비호(庇護) : 비혼호남여성모임 공식 계정이나 이메일로 보내 주세요.</p>
-          <p class="contact-legal">매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트 · 최종 갱신 2026. 12. 23.(수)<br>공익적 사법감시 목적 · 공개 보도/판결 요약 기준 · 사실과 의견 분리</p>
-        </div>
-        <div class="contact-links">
-          <a class="contact-card" href="https://x.com/biho_womyn" target="_blank" rel="noopener">
-            <span class="contact-card-label">X (트위터)</span>
-            <strong>비호(庇護) : 비혼호남여성모임 (@biho_womyn)</strong>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="contact-card" href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">
-            <span class="contact-card-label">인스타그램</span>
-            <strong>@biho_womyn</strong>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="contact-card" href="mailto:biho240816@gmail.com">
-            <span class="contact-card-label">이메일 · 제보·정정·비공개</span>
-            <strong>biho240816@gmail.com</strong>
-            <span class="contact-card-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="container contact-panels">
-        <!-- 연대 행동 카드: 실제로 진행·검증된 연대만 표시 -->
-        <section class="contact-panel solidarity-panel" id="solidarity" aria-labelledby="solidarity-title">
-          <h3 class="contact-panel-title" id="solidarity-title"><span class="contact-panel-icon" aria-hidden="true">✊</span>연대 행동</h3>
-          <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
-          <p class="solidarity-guide">예정 공판 방청 연대는 상단 <a href="#upcoming-hearings">'다가오는 재판·선고 기일' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
-        </section>
-
-        <!-- 제보·정정·비공개 안내 박스 -->
-        <section class="contact-panel report-panel" id="report-guide" aria-labelledby="report-guide-title">
-          <h3 class="contact-panel-title" id="report-guide-title"><span class="contact-panel-icon" aria-hidden="true">✉</span>제보 · 정정 · 비공개 문의</h3>
-          <p>사건 제보 · 사실 정정 · 비공개 요청은 DM·멘션 대신 이메일(<a class="report-mail" href="mailto:biho240816@gmail.com">biho240816@gmail.com</a>)로 보내 주세요.</p>
-          <ul class="report-checklist" aria-label="보낼 때 포함해 주실 내용">
-            <li><span class="rc-mark" aria-hidden="true">①</span>사건명/일시</li>
-            <li><span class="rc-mark" aria-hidden="true">②</span>관할 법원/수사기관</li>
-            <li><span class="rc-mark" aria-hidden="true">③</span>공개 보도 링크</li>
-            <li><span class="rc-mark" aria-hidden="true">④</span>요청 내용(제보/정정/비공개)</li>
-          </ul>
-          <p class="report-caution">피해자 실명·신분증 등 비공개 개인정보는 제외하고 보내 주세요.</p>
-        </section>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -376,20 +361,12 @@
           <p>호남에 사는 여성주의자 모임 · 성인지 관점 사법감시 · 피해생존자 연대</p>
         </div>
       </div>
-      <p class="footer-note">
-        본 아카이브는 공익적 사법감시 목적의 기록으로, 공개된 수사기관 발표·언론 보도·판결 요약을 바탕으로 정리합니다.
-        사실과 의견을 분리해 적으며, 신상 공개는 수사 단계의 결정일 뿐 유죄 확정을 뜻하지 않습니다.
-        판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다. 피해자의 신상은 공개하지 않습니다.
-      </p>
-      <p class="footer-legal">
-        <span><strong>업데이트</strong> 매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트</span>
-        <span><strong>최종 갱신</strong> 2026. 12. 23.(수)</span>
-        <span><a href="#report-guide">제보·정정 안내 ↑</a></span>
-      </p>
-      <p class="footer-copy">© 2026 비호(庇護) : 비혼호남여성모임 · X <a href="https://x.com/biho_womyn" target="_blank" rel="noopener">@biho_womyn</a> · Instagram <a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">@biho_womyn</a> · <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
+      <p class="footer-copy">© 2026 비호(庇護) : 비혼호남여성모임</p>
     </div>
   </footer>
 
-  <script src="app.js?v=20261223-10" defer></script>
+  <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
+
+  <script src="app.js?v=20261223-11" defer></script>
 </body>
 </html>

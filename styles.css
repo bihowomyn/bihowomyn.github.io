@@ -2246,3 +2246,219 @@ i { font-style: normal; }
   .header-links { gap: 4px; }
   .header-x, .header-ig { padding: 6px 8px; font-size: 11px; }
 }
+
+/* ==========================================================================
+   2026-12-23 (v8) 상단 통합 안내 바 · 연대 행동 카드 · 초슬림 푸터 · 맨 위로 버튼
+   ========================================================================== */
+
+/* 상단 통합 요약 바 — 업데이트 · 기록 원칙 · 제보·정정·비공개·연대 문의 */
+.notice-bar {
+  background: var(--surface-warm);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+.notice-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 0 12px;
+  font-size: 12.5px;
+  line-height: 1.62;
+}
+.notice-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 10px;
+  margin: 0;
+}
+.notice-meta { align-items: center; }
+.notice-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+}
+.notice-item strong { color: var(--text-primary); font-weight: 800; letter-spacing: .02em; }
+.notice-dot { color: var(--text-muted); }
+.notice-key {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-tint-border);
+  color: var(--brand-deep-hover);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+.notice-principle .notice-key { margin-right: 2px; }
+.notice-report-line { flex: 1 1 420px; min-width: 0; margin: 0; }
+.notice-report-line > span { color: var(--text-secondary); }
+.notice-report-line a {
+  color: var(--brand-deep-hover);
+  font-weight: 800;
+  border-bottom: 1px solid var(--brand-tint-border);
+}
+.notice-report-line a:hover { border-color: var(--brand-orange); }
+.notice-muted { color: var(--text-muted); }
+.notice-report-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin: 0;
+  white-space: nowrap;
+}
+.notice-report-links a {
+  color: var(--brand-deep-hover);
+  font-weight: 700;
+  border-bottom: 1px solid transparent;
+}
+.notice-report-links a:hover { border-bottom-color: var(--brand-orange); }
+
+/* 제보 시 포함 항목 — 기본 접힘 */
+.notice-details { flex-basis: 100%; margin-top: 1px; }
+.notice-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  list-style: none;
+  cursor: pointer;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--brand-tint-border);
+  background: var(--brand-tint);
+  color: var(--brand-deep-hover);
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.notice-details summary::-webkit-details-marker { display: none; }
+.notice-details summary::after { content: "▾"; font-size: 9px; line-height: 1; transition: transform .16s ease; }
+.notice-details[open] summary::after { transform: rotate(180deg); }
+.notice-details summary:hover { background: #FFE3CE; border-color: var(--brand-orange); }
+.notice-details summary:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+.notice-details-body {
+  margin-top: 7px;
+  padding: 10px 12px;
+  max-width: 820px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.notice-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.notice-checklist li { display: inline-flex; align-items: baseline; gap: 5px; }
+.notice-caution {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--brand-tint);
+  border: 1px solid var(--brand-tint-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .notice-inner { font-size: 11.5px; line-height: 1.6; padding: 9px 0 10px; gap: 4px; }
+  .notice-report-line { flex-basis: 100%; }
+  .notice-report-links { white-space: normal; }
+  .notice-details-body { padding: 9px 10px; }
+  .notice-checklist { flex-direction: column; gap: 3px; }
+  .notice-key { font-size: 10.5px; padding: 1px 7px; }
+}
+
+/* ✊ 연대 행동 카드 — 다가오는 재판·선고 기일 보드 바로 위 */
+.solidarity-band {
+  margin-top: 22px;
+  padding: 14px 20px 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--brand-orange);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.solidarity-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.solidarity-icon { font-size: 15px; line-height: 1; }
+.solidarity-empty { margin: 0; font-size: 13.5px; line-height: 1.65; font-weight: 700; color: var(--text-primary); }
+.solidarity-guide { margin: 4px 0 0; font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
+.solidarity-guide a { color: var(--brand-deep-hover); font-weight: 700; border-bottom: 1px solid var(--brand-tint-border); }
+.solidarity-guide a:hover { border-color: var(--brand-orange); }
+.solidarity-guide strong { color: var(--text-primary); font-weight: 700; }
+.solidarity-band + .hearing-board { margin-top: 12px; }
+
+@media (max-width: 700px) {
+  .solidarity-band { margin-top: 16px; padding: 12px 14px 13px; border-radius: 16px; }
+  .solidarity-band + .hearing-board { margin-top: 10px; }
+  .solidarity-title { font-size: 14px; }
+  .solidarity-empty { font-size: 13px; }
+  .solidarity-guide { font-size: 12.5px; }
+}
+
+/* 초슬림 푸터 — 로고 + 명칭 + 한 줄 소개 + 저작권 */
+.site-footer { padding: 26px 0 88px; }
+.footer-inner {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.footer-brand { gap: 11px; }
+.footer-brand strong { font-size: 15px; }
+.footer-brand p { font-size: 12px; margin-top: 0; }
+.footer-copy { font-size: 12px; color: var(--text-muted); letter-spacing: .01em; }
+
+@media (max-width: 600px) {
+  .site-footer { padding: 22px 0 96px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .footer-brand p { font-size: 11.5px; }
+}
+
+/* 맨 위로 버튼 — 우측 하단 고정 (푸터 글자를 가리지 않도록 여백 확보) */
+.to-top {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--brand-tint-border);
+  background: var(--surface);
+  color: var(--brand-deep);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 4px 14px rgba(35, 31, 29, .18);
+  cursor: pointer;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { background: var(--brand-tint); border-color: var(--brand-orange); }
+.to-top:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }

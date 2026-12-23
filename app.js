@@ -1180,6 +1180,29 @@
     els.resetFilters.hidden = true;
   }
 
+  /* 상단 제보·정정 안내(#report-guide <details>)로 해시 이동 시 접힌 항목을 펼칩니다. */
+  function openReportGuideFromHash() {
+    if (location.hash !== "#report-guide") return;
+    var box = $("#report-guide");
+    if (box && box.tagName === "DETAILS" && !box.open) box.open = true;
+  }
+
+  /* 맨 위로 버튼 — 우측 하단 고정, 스크롤을 내리면 표시 */
+  function initToTop() {
+    var btn = $("#to-top");
+    if (!btn) return;
+    function sync() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+      btn.hidden = y <= 600;
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    btn.addEventListener("click", function () {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+      catch (e) { window.scrollTo(0, 0); }
+    });
+    sync();
+  }
+
   function init() {
     els.list = $("#case-list");
     els.empty = $("#empty-state");
@@ -1198,8 +1221,11 @@
     els.hearingBoardCount = $("#hearing-board-count");
 
     bindEvents();
+    initToTop();
+    window.addEventListener("hashchange", openReportGuideFromHash);
+    openReportGuideFromHash();
 
-    fetch("data/cases.json?v=20261223-10", { cache: "no-store" })
+    fetch("data/cases.json?v=20261223-11", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
