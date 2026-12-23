@@ -1199,7 +1199,7 @@
 
     bindEvents();
 
-    fetch("data/cases.json?v=20261223-9", { cache: "no-store" })
+    fetch("data/cases.json?v=20261223-10", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
