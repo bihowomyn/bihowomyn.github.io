@@ -2469,26 +2469,27 @@ i { font-style: normal; }
    2026-12-23 (v9) 연대 기록 탭 · 경량 활동 카드 · 히어로 채널 1줄
    ========================================================================== */
 
-/* 상단 내비게이션 바 우측 — X · Instagram · 메일 (유일한 공식 채널·이메일 노출 위치) */
+/* 상단 내비게이션 바 우측 — SVG 아이콘 버튼 3개 (X · Instagram · 이메일, 유일한 공식 채널·이메일 노출 위치) */
 .header-links { display: flex; align-items: center; gap: 8px; flex: none; }
-.header-mail {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-  padding: 7px 13px;
+.header-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  white-space: nowrap;
-  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+  background: var(--surface);
+  color: var(--text-primary);
+  transition: background-color .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
 }
-.header-mail:hover { background: var(--brand-tint); color: var(--brand-deep-hover); border-color: var(--brand-tint-border); }
-.header-links .hl-short { display: none; }
+.header-icon svg { width: 18px; height: 18px; display: block; }
+.header-icon:hover { background: var(--brand-tint); color: var(--brand-deep-hover); border-color: var(--brand-tint-border); transform: translateY(-1px); }
+.header-icon:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
 
 @media (max-width: 600px) {
   .header-links { gap: 4px; }
-  .header-links .hl-long { display: none; }
-  .header-links .hl-short { display: inline; }
-  .header-x, .header-ig, .header-mail { padding: 6px 8px; font-size: 11px; }
+  .header-icon { width: 34px; height: 34px; }
+  .header-icon svg { width: 16px; height: 16px; }
 }
 
 /* 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 */
