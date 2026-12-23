@@ -2779,6 +2779,7 @@ i { font-style: normal; }
   .sol-strip-item:nth-child(2n) { border-right: 0; }
   .sol-strip-item:nth-child(n+4) { border-bottom: 1px solid var(--border); }
   .sol-strip-item:last-child { border-bottom: 0; border-right: 1px solid var(--border); }
+  .sol-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
   .sol-strip-label { font-size: 11.5px; white-space: normal; }
   .sol-strip-num { font-size: 22px; }
   .sol-summary-note { font-size: 11.5px; }
