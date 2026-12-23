@@ -164,6 +164,142 @@
     return null;
   }
 
+  /* ---------- 다가오는 재판·선고 기일 미니 보드 ---------- */
+  var BOARD_WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function shortenCourt(name) {
+    return String(name || "")
+      .replace(/고등법원/g, "고법")
+      .replace(/지방법원/g, "지법")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function boardCourtName(c, note) {
+    var tr = c.trialRecord || {};
+    var name = (tr.court && tr.court.courtName) || "";
+    if (!name && caseType(c) === "civil" && c.location) {
+      name = String(c.location).split("/")[0].trim();
+    }
+    if (!name && note) name = String(note).split("·")[0].trim();
+    return shortenCourt(name);
+  }
+
+  function boardKindLabel(kind, c) {
+    var s = String(kind || "");
+    var label = "기일";
+    if (/선고/.test(s)) label = "선고";
+    else if (/공판/.test(s)) label = "공판";
+    else if (/변론/.test(s)) label = "변론";
+    else if (/심문/.test(s)) label = "심문";
+    else if (s) label = s.split(/\s+/).slice(-1)[0].slice(0, 4);
+    if (caseType(c) === "civil" && label === "선고") label = "민사 선고";
+    return label;
+  }
+
+  function boardCaseTitle(c) {
+    var t = String(c.title || "").trim();
+    var parts = t.split(/\s+/);
+    while (parts.length > 2 && /(특별시|광역시|특별자치시|특별자치도|도|시|군|구|읍|면|동)$/.test(parts[0]) && !/[‘’'"]/.test(parts[0])) {
+      parts.shift();
+    }
+    t = parts.join(" ").replace(/\s*사건$/, "");
+    if (t.length > 22) {
+      var quoted = t.match(/‘([^’]+)’\s*(.+)$/);
+      if (quoted) {
+        var lead = (t.match(/^(\d[^\s]*)\s/) || [])[1];
+        t = (lead ? lead + " " : "") + "‘" + quoted[1] + "’ " + quoted[2].replace("손해배상", "배상");
+      }
+    }
+    return t;
+  }
+
+  function boardDateText(iso) {
+    var p = String(iso || "").split("-");
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || !m || !d) return String(iso || "");
+    var wd = BOARD_WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+    return y + ". " + m + ". " + d + ".(" + wd + ")";
+  }
+
+  function boardTimeFrom(dateText) {
+    var m = String(dateText || "").match(/(\d{1,2}:\d{2})/);
+    return m ? m[1] : "";
+  }
+
+  function upcomingHearingOf(c) {
+    var today = todayKST();
+    var tr = c.trialRecord || {};
+    var nh = tr.nextHearing;
+    if (nh && nh.date && nh.date >= today) {
+      return {
+        date: nh.date,
+        dateText: nh.dateText || "",
+        kind: nh.kind || "다음 기일",
+        court: boardCourtName(c, nh.place || nh.note || "")
+      };
+    }
+    var upcoming = (c.timeline || []).filter(function (t) {
+      return t.state !== "done" && t.date && t.date >= today;
+    }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+    if (upcoming.length) {
+      var t = upcoming[0];
+      return {
+        date: t.date,
+        dateText: t.dateText || "",
+        kind: t.label || "다음 기일",
+        court: boardCourtName(c, t.note || "")
+      };
+    }
+    return null;
+  }
+
+  function renderHearingBoard() {
+    if (!els.hearingBoard || !els.hearingBoardList) return;
+    var items = [];
+    state.cases.forEach(function (c) {
+      var h = upcomingHearingOf(c);
+      if (h) items.push({ c: c, h: h });
+    });
+    items.sort(function (a, b) {
+      var byDate = a.h.date.localeCompare(b.h.date);
+      if (byDate !== 0) return byDate;
+      return (Number(a.c.caseNumber) || 0) - (Number(b.c.caseNumber) || 0);
+    });
+    els.hearingBoardList.replaceChildren();
+    if (!items.length) {
+      els.hearingBoard.hidden = true;
+      return;
+    }
+    items.forEach(function (item) {
+      var c = item.c, h = item.h;
+      var num = c.caseNumber || 0;
+      var numText = c.caseNumberText || ("#" + pad2(num));
+      var kindLabel = boardKindLabel(h.kind, c);
+      var kindClass = /선고/.test(kindLabel) ? "is-sentencing" : "is-hearing";
+      var time = boardTimeFrom(h.dateText);
+      var btn = el("button", {
+        type: "button",
+        class: "hb-item",
+        "data-case-number": String(num),
+        "aria-label": boardDateText(h.date) + " " + kindLabel + " " + numText + " — " + c.title + " 카드로 이동"
+      },
+        el("span", { class: "hb-date" },
+          el("time", { datetime: h.date, text: boardDateText(h.date) }),
+          time ? el("span", { class: "hb-time", text: time }) : null
+        ),
+        el("span", { class: "hb-kind " + kindClass, text: kindLabel }),
+        el("span", { class: "hb-num", text: numText }),
+        el("span", { class: "hb-name", text: boardCaseTitle(c) }),
+        el("span", { class: "hb-court", text: h.court || "법원 미확인" }),
+        el("span", { class: "hb-arrow", "aria-hidden": "true", text: "→" })
+      );
+      els.hearingBoardList.appendChild(el("li", { class: "hb-row" }, btn));
+    });
+    els.hearingBoard.hidden = false;
+    if (els.hearingBoardCount) els.hearingBoardCount.textContent = items.length + "건 · 날짜순";
+  }
+
   /* "절차는 기억하되 사건에는 진행된 것만" — 완료된 단계와 확정된 다음 기일만 남깁니다. */
   function visibleTimeline(c) {
     var today = todayKST();
@@ -285,14 +421,60 @@
   }
 
   /* ---------- 재판 기록(trialRecord) ---------- */
-  function srcLine(sources) {
+  function srcKey(outlet, dateStr) {
+    var d = String(dateStr || "").match(/(\d{4})[.\-\s]+\s*(\d{1,2})[.\-\s]+\s*(\d{1,2})/);
+    if (!d) return null;
+    var o = String(outlet || "").replace(/\(.*?\)/g, "").replace(/\s+/g, "");
+    if (!o) return null;
+    return o + "|" + d[1] + pad2(Number(d[2])) + pad2(Number(d[3]));
+  }
+
+  function parseSrcText(s) {
+    var m = String(s || "").match(/^(.*?)\s*((?:19|20)\d{2}[.\-\s]+\d{1,2}[.\-\s]+\d{1,2}\.?)\s*$/);
+    if (!m) return null;
+    return { outlet: m[1], date: m[2] };
+  }
+
+  function buildSourceIndex(sources) {
+    var idx = {};
+    (sources || []).forEach(function (src) {
+      if (!src || !src.url) return;
+      var k = srcKey(src.outlet, src.date);
+      if (k && !idx[k]) idx[k] = src.url;
+    });
+    return idx;
+  }
+
+  function srcLine(sources, srcIndex) {
     if (!sources || !sources.length) return null;
-    return el("p", { class: "trial-src", text: "출처 · " + sources.join(" · ") });
+    var p = el("p", { class: "trial-src" }, el("span", { class: "trial-src-label", text: "출처 · " }));
+    sources.forEach(function (s, i) {
+      if (i > 0) p.appendChild(el("span", { class: "trial-src-sep", "aria-hidden": "true", text: " · " }));
+      var parsed = parseSrcText(s);
+      var url = null;
+      if (parsed && srcIndex) {
+        var k = srcKey(parsed.outlet, parsed.date);
+        if (k && srcIndex[k]) url = srcIndex[k];
+      }
+      if (url) {
+        p.appendChild(el("a", {
+          href: url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          title: s + " (새 창)",
+          "aria-label": s + " (새 창)"
+        }, s));
+      } else {
+        p.appendChild(el("span", { text: s }));
+      }
+    });
+    return p;
   }
 
   function trialSection(title, bodyChildren, extraClass, opts) {
     var h = el("h4", { class: "trial-h" }, title);
     if (opts && opts.opinion) h.appendChild(el("span", { class: "opinion-tag", text: "의견" }));
+    if (opts && opts.fact) h.appendChild(el("span", { class: "fact-tag", text: "사실" }));
     return el("section", { class: "trial-section " + (extraClass || "") }, h, bodyChildren);
   }
 
@@ -323,7 +505,7 @@
     return trialSection("다음 기일", box, "trial-next-section");
   }
 
-  function buildHearings(hearings) {
+  function buildHearings(hearings, srcIndex) {
     var ol = el("ol", { class: "trial-hearings" });
     (hearings || []).forEach(function (h) {
       var head = el("div", { class: "trial-hearing-head" },
@@ -333,14 +515,14 @@
       );
       var li = el("li", { class: "trial-hearing" }, head);
       if (h.note) li.appendChild(el("p", { class: "trial-hearing-note", text: h.note }));
-      var sl = srcLine(h.sources);
+      var sl = srcLine(h.sources, srcIndex);
       if (sl) li.appendChild(sl);
       ol.appendChild(li);
     });
     return trialSection("주요 기일·경과", ol, "trial-hearings-section");
   }
 
-  function buildMaterialFacts(facts) {
+  function buildMaterialFacts(facts, srcIndex) {
     var wrap = el("div", { class: "trial-items" });
     (facts || []).forEach(function (m) {
       var head = el("div", { class: "trial-item-head" },
@@ -350,14 +532,14 @@
       var item = el("div", { class: "trial-item" }, head,
         m.text ? el("p", { class: "trial-item-text", text: m.text }) : null
       );
-      var sl = srcLine(m.sources);
+      var sl = srcLine(m.sources, srcIndex);
       if (sl) item.appendChild(sl);
       wrap.appendChild(item);
     });
-    return trialSection("핵심 사실", wrap, "trial-material-section");
+    return trialSection("핵심 쟁점", wrap, "trial-material-section trial-fact-section", { fact: true });
   }
 
-  function buildDefense(defense) {
+  function buildDefense(defense, srcIndex) {
     var wrap = el("div", { class: "trial-items" });
     (defense || []).forEach(function (d) {
       var head = el("div", { class: "trial-item-head" },
@@ -367,14 +549,14 @@
       var item = el("div", { class: "trial-item" }, head);
       if (d.stage) item.appendChild(el("p", { class: "trial-item-sub", text: d.stage }));
       if (d.text) item.appendChild(el("p", { class: "trial-item-text", text: d.text }));
-      var sl = srcLine(d.sources);
+      var sl = srcLine(d.sources, srcIndex);
       if (sl) item.appendChild(sl);
       wrap.appendChild(item);
     });
     return trialSection("공방 — 피고인·변호인 주장", wrap, "trial-defense-section");
   }
 
-  function buildProsecution(pros, statusNote) {
+  function buildProsecution(pros, statusNote, srcIndex) {
     var wrap = el("div", { class: "trial-items" });
     if (!pros || !pros.length) {
       wrap.appendChild(el("p", { class: "trial-empty-note", text: statusNote || "공개 보도로 확인된 구형 기록이 없습니다." }));
@@ -387,7 +569,7 @@
         var item = el("div", { class: "trial-item" }, head);
         if (p.date) item.appendChild(el("p", { class: "trial-item-sub", text: p.date }));
         if (p.note) item.appendChild(el("p", { class: "trial-item-text", text: p.note }));
-        var sl = srcLine(p.sources);
+        var sl = srcLine(p.sources, srcIndex);
         if (sl) item.appendChild(sl);
         wrap.appendChild(item);
       });
@@ -403,7 +585,7 @@
     return el("div", { class: "trial-factor-group" }, el("span", { class: "trial-factor-title", text: title }), ul);
   }
 
-  function buildRulings(rulings, statusNote) {
+  function buildRulings(rulings, statusNote, srcIndex) {
     var wrap = el("div", { class: "trial-items" });
     if (!rulings || !rulings.length) {
       wrap.appendChild(el("p", { class: "trial-empty-note", text: statusNote || "공개 보도로 확인된 판결이 아직 없습니다." }));
@@ -426,23 +608,23 @@
           item.appendChild(el("div", { class: "trial-factor-group" },
             el("span", { class: "trial-factor-title", text: "법원 판단 요지" }), ul));
         }
-        var sl = srcLine(r.sources);
+        var sl = srcLine(r.sources, srcIndex);
         if (sl) item.appendChild(sl);
         wrap.appendChild(item);
       });
       if (statusNote) wrap.appendChild(el("p", { class: "trial-empty-note", text: statusNote }));
     }
-    return trialSection("판결 — 심급별", wrap, "trial-rulings-section");
+    return trialSection("판결 요지 — 심급별", wrap, "trial-rulings-section trial-fact-section", { fact: true });
   }
 
-  function buildRecordPoints(points) {
+  function buildRecordPoints(points, srcIndex) {
     var wrap = el("div", { class: "trial-items" });
     (points || []).forEach(function (p) {
       var item = el("div", { class: "trial-item" },
         el("div", { class: "trial-item-head" }, el("span", { class: "trial-item-label", text: p.label || "기록" })),
         p.fact ? el("p", { class: "trial-item-text", text: p.fact }) : null
       );
-      var sl = srcLine(p.sources);
+      var sl = srcLine(p.sources, srcIndex);
       if (sl) item.appendChild(sl);
       wrap.appendChild(item);
     });
@@ -480,20 +662,21 @@
 
   function buildTrialRecord(c) {
     var tr = c.trialRecord;
+    var srcIndex = buildSourceIndex(tr.sources || []);
     var body = el("div", { class: "trial-body" });
 
     body.appendChild(buildBasicInfo(tr));
     if (tr.nextHearing) body.appendChild(buildNextHearing(tr.nextHearing));
-    if (tr.hearings && tr.hearings.length) body.appendChild(buildHearings(tr.hearings));
-    if (tr.materialFacts && tr.materialFacts.length) body.appendChild(buildMaterialFacts(tr.materialFacts));
-    if (tr.defense && tr.defense.length) body.appendChild(buildDefense(tr.defense));
+    if (tr.hearings && tr.hearings.length) body.appendChild(buildHearings(tr.hearings, srcIndex));
+    if (tr.materialFacts && tr.materialFacts.length) body.appendChild(buildMaterialFacts(tr.materialFacts, srcIndex));
+    if (tr.defense && tr.defense.length) body.appendChild(buildDefense(tr.defense, srcIndex));
     if ((tr.prosecution && tr.prosecution.length) || tr.prosecutionStatusNote) {
-      body.appendChild(buildProsecution(tr.prosecution, tr.prosecutionStatusNote));
+      body.appendChild(buildProsecution(tr.prosecution, tr.prosecutionStatusNote, srcIndex));
     }
     if ((tr.rulings && tr.rulings.length) || tr.rulingsStatusNote) {
-      body.appendChild(buildRulings(tr.rulings, tr.rulingsStatusNote));
+      body.appendChild(buildRulings(tr.rulings, tr.rulingsStatusNote, srcIndex));
     }
-    if (tr.recordPoints && tr.recordPoints.length) body.appendChild(buildRecordPoints(tr.recordPoints));
+    if (tr.recordPoints && tr.recordPoints.length) body.appendChild(buildRecordPoints(tr.recordPoints, srcIndex));
     if (tr.commentary && tr.commentary.length) body.appendChild(buildCommentary(tr.commentary));
     if (tr.policyImplications && tr.policyImplications.length) body.appendChild(buildPolicy(tr.policyImplications));
     if (tr.sources && tr.sources.length) body.appendChild(buildTrialSources(tr.sources));
@@ -649,6 +832,8 @@
 
     return el("article", {
       class: "case-card phase--" + (c.phase || "investigation") + " type--" + type + (st ? " stage--" + st : ""),
+      id: "case-" + pad2(num),
+      "data-case-number": String(num),
       "aria-labelledby": "case-title-" + pad2(num),
       style: "animation-delay:" + Math.min(index, 6) * 45 + "ms"
     }, badgeWrap, title, nextNode, coreList, details);
@@ -753,6 +938,9 @@
     var crimeWrap = els.crimeChips;
     crimeWrap.replaceChildren();
     var baseForCrime = state.cases.filter(function (c) { return matchesFilters(c, q, "crimeType"); });
+    var allCrimeChip = buildChip("전체 유형", baseForCrime.length, state.crimeType === "all", { crime: "all" });
+    if (state.crimeType === "all") allCrimeChip.setAttribute("title", "모든 범죄유형 보기");
+    crimeWrap.appendChild(allCrimeChip);
     CRIME_TYPES.forEach(function (t) {
       var cnt = baseForCrime.filter(function (c) { return crimeTypesOf(c).indexOf(t) !== -1; }).length;
       var active = state.crimeType === t;
@@ -841,7 +1029,8 @@
   }
 
   function setCrimeType(crime) {
-    state.crimeType = (state.crimeType === crime) ? "all" : crime;
+    if (crime === "all") state.crimeType = "all";
+    else state.crimeType = (state.crimeType === crime) ? "all" : crime;
     render();
   }
 
@@ -851,7 +1040,7 @@
     render();
   }
 
-  function resetAll() {
+  function clearAllFilters() {
     els.searchInput.value = "";
     els.searchClear.hidden = true;
     state.query = "";
@@ -859,8 +1048,41 @@
     state.year = "all";
     state.region = "all";
     state.crimeType = "all";
-    setType("all");
+    state.type = "all";
+    syncTypeButtons();
+    render();
+  }
+
+  function resetAll() {
+    clearAllFilters();
     els.searchInput.focus();
+  }
+
+  var flashTimer = null;
+
+  /* 기일 보드 클릭: 필터를 풀고 해당 사건 카드를 펼쳐 부드럽게 안내 */
+  function jumpToCase(numStr) {
+    var num = Number(numStr);
+    if (!num) return;
+    var filtered = state.type !== "all" || state.stage !== "all" || state.year !== "all" ||
+      state.region !== "all" || state.crimeType !== "all" || !!normalizeQuery(state.query);
+    if (filtered) clearAllFilters();
+
+    var card = document.querySelector('.case-card[data-case-number="' + num + '"]');
+    if (!card) return;
+    var details = card.querySelector("details.case-details");
+    if (details) details.open = true;
+
+    $$(".case-card.is-flash").forEach(function (other) {
+      if (other !== card) other.classList.remove("is-flash");
+    });
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.add("is-flash");
+    if (flashTimer) window.clearTimeout(flashTimer);
+    flashTimer = window.setTimeout(function () {
+      card.classList.remove("is-flash");
+      flashTimer = null;
+    }, 1800);
   }
 
   function scrollToArchiveList() {
@@ -938,6 +1160,14 @@
     });
 
     els.resetFilters.addEventListener("click", resetAll);
+
+    if (els.hearingBoardList) {
+      els.hearingBoardList.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-case-number]") : null;
+        if (!btn) return;
+        jumpToCase(btn.dataset.caseNumber);
+      });
+    }
   }
 
   function showLoadError(message) {
@@ -963,10 +1193,13 @@
     els.regionChips = $("#region-chips");
     els.crimeChips = $("#crime-chips");
     els.resetInline = $("#reset-filters-inline");
+    els.hearingBoard = $("#upcoming-hearings");
+    els.hearingBoardList = $("#hearing-board-list");
+    els.hearingBoardCount = $("#hearing-board-count");
 
     bindEvents();
 
-    fetch("data/cases.json?v=20261223-6", { cache: "no-store" })
+    fetch("data/cases.json?v=20261223-7", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -992,6 +1225,7 @@
           els.updatedDate.textContent = data.meta.updatedText || data.meta.updatedAt;
         }
 
+        renderHearingBoard();
         render();
         document.documentElement.dataset.archiveReady = "1";
       })
