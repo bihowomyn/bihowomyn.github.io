@@ -35,11 +35,22 @@
         <a href="#archive">사건 아카이브</a>
         <a href="#contact">연대·문의</a>
       </nav>
-      <a class="header-x" href="https://x.com/biho_womyn" target="_blank" rel="noopener" aria-label="X 공식 계정 @biho_womyn (새 창)">@biho_womyn ↗</a>
+      <div class="header-links">
+        <a class="header-x" href="https://x.com/biho_womyn" target="_blank" rel="noopener" aria-label="X 공식 계정 @biho_womyn (새 창)">X ↗</a>
+        <a class="header-ig" href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener" aria-label="인스타그램 공식 계정 @biho_womyn (새 창)">Instagram ↗</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- 업데이트 기준 시간 · 법적 고지 -->
+    <div class="notice-bar" role="note" aria-label="업데이트 시간 및 법적 고지">
+      <div class="container notice-inner">
+        <span class="notice-item"><strong>업데이트</strong> 매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트</span>
+        <span class="notice-item"><strong>최종 갱신</strong> <time datetime="2026-12-23">2026. 12. 23.(수)</time></span>
+        <span class="notice-item notice-legal">공익적 사법감시 목적 · 공개 보도/판결 요약 기준 · 사실과 의견 분리 · 사실 정정·비공개 요청 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></span>
+      </div>
+    </div>
     <!-- 소개 -->
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="container hero-inner">
@@ -57,10 +68,12 @@
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#archive">사건 아카이브 보기</a>
-            <a class="btn btn-ghost" href="https://x.com/biho_womyn" target="_blank" rel="noopener">비혼호남여성모임 비호 ↗</a>
+            <a class="btn btn-ghost" href="https://x.com/biho_womyn" target="_blank" rel="noopener">X @biho_womyn ↗</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">Instagram @biho_womyn ↗</a>
           </div>
           <ul class="hero-contact" aria-label="공식 연락처">
             <li><span class="contact-label">X</span><a href="https://x.com/biho_womyn" target="_blank" rel="noopener">비혼호남여성모임 비호 (@biho_womyn)</a></li>
+            <li><span class="contact-label">IG</span><a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">인스타그램 @biho_womyn</a></li>
             <li><span class="contact-label">MAIL</span><a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></li>
           </ul>
         </div>
@@ -126,11 +139,12 @@
               젠더폭력과 페미사이드 사건은 발생 직후의 보도 이후 수사·기소·재판·선고에 이르는 긴 형사절차 속에서 쉽게 잊히곤 합니다.
               비호 아카이브는 가해자와 사건별 형사절차를 사실에 근거해 끝까지 추적·기록함으로써, 사건의 망각을 막고 사법부의 책임 있는 판단을 요구하는 공익적 기록 공간입니다.
               확인되지 않은 날짜는 추측하지 않고 <em>미정</em>으로 남기며, 판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다.
+              사건 번호는 사건일자 과거순 <em>#01 ~ #39</em>이며, 화면에는 최신 사건부터 표시합니다.
             </p>
           </div>
           <p class="updated">
             <span class="updated-dot" aria-hidden="true"></span>
-            <span>최종 확인 <time id="updated-date" datetime="2026-12-22">2026. 12. 22.</time></span>
+            <span>매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트 · 최종 확인 <time id="updated-date" datetime="2026-12-23">2026. 12. 23.(수)</time></span>
           </p>
         </header>
 
@@ -140,19 +154,19 @@
             <strong class="stat-num" data-stat="total">0</strong>
             <span class="stat-unit">건</span>
           </div>
-          <div class="stat stat--investigation">
-            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>수사중</span>
-            <strong class="stat-num" data-stat="investigation">0</strong>
+          <div class="stat stat--criminal">
+            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>형사절차 진행</span>
+            <strong class="stat-num" data-stat="criminal">0</strong>
             <span class="stat-unit">건</span>
           </div>
-          <div class="stat stat--trial">
-            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>재판중</span>
-            <strong class="stat-num" data-stat="trial">0</strong>
+          <div class="stat stat--survivor">
+            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>생존자 연대</span>
+            <strong class="stat-num" data-stat="survivor">0</strong>
             <span class="stat-unit">건</span>
           </div>
-          <div class="stat stat--sentenced">
-            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>선고</span>
-            <strong class="stat-num" data-stat="sentenced">0</strong>
+          <div class="stat stat--civil">
+            <span class="stat-label"><i class="stat-dot" aria-hidden="true"></i>민사 · 연대</span>
+            <strong class="stat-num" data-stat="civil">0</strong>
             <span class="stat-unit">건</span>
           </div>
         </div>
@@ -164,11 +178,11 @@
             <input id="search-input" type="search" placeholder="사건명 · 피의자/피고인 · 사건요약 검색" autocomplete="off" spellcheck="false">
             <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
           </div>
-          <div class="filters" role="group" aria-label="진행 단계별 필터">
-            <button class="filter is-active" type="button" data-phase="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
-            <button class="filter" type="button" data-phase="investigation" aria-pressed="false">수사중 <span class="filter-sub">입건·구속·송치</span> <span class="count" data-count="investigation">0</span></button>
-            <button class="filter" type="button" data-phase="trial" aria-pressed="false">재판중 <span class="filter-sub">기소·공판</span> <span class="count" data-count="trial">0</span></button>
-            <button class="filter" type="button" data-phase="sentenced" aria-pressed="false">선고 <span class="filter-sub">선고·확정</span> <span class="count" data-count="sentenced">0</span></button>
+          <div class="filters" role="group" aria-label="사건 분류 필터">
+            <button class="filter is-active" type="button" data-type="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
+            <button class="filter" type="button" data-type="criminal" aria-pressed="false">형사절차 진행 <span class="filter-sub">수사·재판·선고</span> <span class="count" data-count="criminal">0</span></button>
+            <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="filter-sub">생존자 당사자 사건</span> <span class="count" data-count="survivor">0</span></button>
+            <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="filter-sub">소송 진행</span> <span class="count" data-count="civil">0</span></button>
           </div>
         </div>
 
@@ -178,7 +192,7 @@
 
         <div class="empty-state" id="empty-state" hidden>
           <p class="empty-title">조건에 맞는 사건이 없습니다.</p>
-          <p class="empty-desc">검색어를 바꾸거나 다른 단계를 선택해 보세요.</p>
+          <p class="empty-desc">검색어를 바꾸거나 다른 분류를 선택해 보세요.</p>
           <button class="btn btn-outline" type="button" id="reset-filters">검색·필터 초기화</button>
         </div>
 
@@ -188,8 +202,10 @@
 
         <p class="archive-footnote">
           <span class="footnote-mark" aria-hidden="true">※</span>
-          진행 단계는 <strong>수사중</strong>(입건·구속·송치) · <strong>재판중</strong>(기소·공판) · <strong>선고</strong>(선고·확정)로 구분하며,
-          기소 전에는 <em>피의자</em>, 기소 후에는 <em>피고인</em>으로 적습니다. 날짜는 공개 보도로 확인된 것만 싣고, 확인되지 않은 단계는 <em>기소 대기</em>·<em>공판 예정</em>으로 표시합니다.
+          사건은 <strong>형사절차 진행</strong>(수사·재판·선고) · <strong>젠더폭력 생존자 연대</strong>(생존자가 당사자인 사건) · <strong>민사 · 연대</strong>(소송 진행)로 구분합니다.
+          기소 전에는 <em>피의자</em>, 기소 후에는 <em>피고인</em>으로 적고, 날짜는 공개 보도·판결로 확인된 것만 싣습니다.
+          재판중·선고 사건 중 9건에는 카드 안 <strong>「재판 기록」</strong> 접기 섹션으로 법원·재판부, 주요 기일, 핵심 쟁점, 구형·양형, 사법감시 관점(의견)과 출처를 따로 정리했습니다.
+          의견은 사실과 분리해 <em>의견</em> 표시를 달았으며, 사실 정정·비공개 요청은 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a>으로 받습니다.
         </p>
       </div>
     </section>
@@ -201,6 +217,7 @@
           <p class="kicker kicker--light">연대 · 문의</p>
           <h2 id="contact-title">기록은 연대로 이어집니다</h2>
           <p>사건 제보, 재판 방청 동행, 엄벌탄원 동참, 공모·연대 제안은 비혼호남여성모임 비호 공식 계정이나 이메일로 보내 주세요.</p>
+          <p class="contact-legal">매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트 · 최종 갱신 2026. 12. 23.(수)<br>공익적 사법감시 목적 · 공개 보도/판결 요약 기준 · 사실과 의견 분리<br>사실 정정·비공개 요청: <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
         </div>
         <div class="contact-links">
           <a class="contact-card" href="https://x.com/biho_womyn" target="_blank" rel="noopener">
@@ -208,8 +225,13 @@
             <strong>비혼호남여성모임 비호 (@biho_womyn)</strong>
             <span class="contact-card-arrow" aria-hidden="true">↗</span>
           </a>
+          <a class="contact-card" href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">
+            <span class="contact-card-label">인스타그램</span>
+            <strong>@biho_womyn</strong>
+            <span class="contact-card-arrow" aria-hidden="true">↗</span>
+          </a>
           <a class="contact-card" href="mailto:biho240816@gmail.com">
-            <span class="contact-card-label">이메일</span>
+            <span class="contact-card-label">이메일 · 사실 정정·비공개 요청</span>
             <strong>biho240816@gmail.com</strong>
             <span class="contact-card-arrow" aria-hidden="true">↗</span>
           </a>
@@ -228,11 +250,16 @@
         </div>
       </div>
       <p class="footer-note">
-        본 아카이브는 공개된 수사기관 발표와 언론 보도를 바탕으로 정리한 사법감시 기록입니다.
-        신상 공개는 수사 단계의 결정이며 유죄 확정을 뜻하지 않습니다. 판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다.
-        피해자의 신상은 공개하지 않습니다.
+        본 아카이브는 공익적 사법감시 목적의 기록으로, 공개된 수사기관 발표·언론 보도·판결 요약을 바탕으로 정리합니다.
+        사실과 의견을 분리해 적으며, 신상 공개는 수사 단계의 결정일 뿐 유죄 확정을 뜻하지 않습니다.
+        판결이 확정되기 전까지 피의자·피고인은 무죄로 추정됩니다. 피해자의 신상은 공개하지 않습니다.
       </p>
-      <p class="footer-copy">© 2026 비혼호남여성모임 비호 (庇護) · X @biho_womyn · biho240816@gmail.com</p>
+      <p class="footer-legal">
+        <span><strong>업데이트</strong> 매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트</span>
+        <span><strong>최종 갱신</strong> 2026. 12. 23.(수)</span>
+        <span><strong>사실 정정·비공개 요청</strong> <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></span>
+      </p>
+      <p class="footer-copy">© 2026 비혼호남여성모임 비호 (庇護) · X <a href="https://x.com/biho_womyn" target="_blank" rel="noopener">@biho_womyn</a> · Instagram <a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener">@biho_womyn</a> · <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
     </div>
   </footer>
 
