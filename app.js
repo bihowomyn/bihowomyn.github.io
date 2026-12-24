@@ -13,23 +13,25 @@
   };
 
   var STAGES = {
-    investigation: { label: "수사중" },
-    trial: { label: "재판중" },
-    sentenced: { label: "선고(확정 전·미확인)" },
-    confirmed: { label: "확정 판결" }
+    investigation: { label: "수사 중" },
+    trial: { label: "재판 중" },
+    sentenced: { label: "선고(확정 전)" },
+    confirmed: { label: "최종 확정" }
   };
   var STAGE_KEYS = ["investigation", "trial", "sentenced", "confirmed"];
 
   var YEARS = ["2026", "2025", "2024", "pre2023", "unknown"];
   var YEAR_LABELS = { "2026": "2026", "2025": "2025", "2024": "2024", "pre2023": "~2023", "unknown": "연도 미상" };
 
-  /* 지역(사건 발생지 기준) — cases.json 의 region 필드와 일치 */
-  var REGIONS = ["수도권", "호남", "영남", "충청·강원·제주"];
+  /* 지역(사건이 일어난 곳) — cases.json 의 region 필드와 일치. 6권역 가나다순 */
+  var REGIONS = ["강원권", "수도권", "영남권", "제주권", "충청권", "호남권"];
   var REGION_LABELS = {
-    "수도권": "수도권(서울·경기·인천)",
-    "호남": "호남(광주·전남·전북)",
-    "영남": "영남(부산·경남·대구)",
-    "충청·강원·제주": "충청·강원·제주"
+    "강원권": "강원권",
+    "수도권": "수도권",
+    "영남권": "영남권",
+    "제주권": "제주권",
+    "충청권": "충청권",
+    "호남권": "호남권"
   };
 
   /* 범죄유형 — 복수 태그 배열(cases.json 의 crimeTypes) */
@@ -353,7 +355,7 @@
     var s = c.suspect || {};
     var d = c.disclosure || {};
     var parts = [
-      c.title, c.location, c.charges, c.stageLabel, c.phaseLabel,
+      c.title, c.displaySubtitle, c.legacyTitle, c.location, c.charges, c.stageLabel, c.phaseLabel,
       c.region, c.regionNote, (c.crimeTypes || []).join(" "),
       c.badge, c.caseNumberText,
       c.processStageLabel, c.incidentYear ? String(c.incidentYear) : "연도 미상",
@@ -514,7 +516,7 @@
 
   function trialSection(title, bodyChildren, extraClass, opts) {
     var h = el("h4", { class: "trial-h" }, title);
-    if (opts && opts.opinion) h.appendChild(el("span", { class: "opinion-tag", text: "의견" }));
+    if (opts && opts.opinion) h.appendChild(el("span", { class: "opinion-tag", text: "비호의 해석" }));
     if (opts && opts.fact) h.appendChild(el("span", { class: "fact-tag", text: "사실" }));
     return el("section", { class: "trial-section " + (extraClass || "") }, h, bodyChildren);
   }
@@ -616,7 +618,7 @@
       });
       if (statusNote) wrap.appendChild(el("p", { class: "trial-empty-note", text: statusNote }));
     }
-    return trialSection("구형 — 공소청·검찰", wrap, "trial-prosecution-section");
+    return trialSection("구형 — 공소청 검사", wrap, "trial-prosecution-section");
   }
 
   function factorList(title, arr) {
@@ -695,7 +697,7 @@
     var wrap = el("div", { class: "trial-items trial-opinion-items" });
     (commentary || []).forEach(function (x) {
       wrap.appendChild(el("div", { class: "trial-item" },
-        el("div", { class: "trial-item-head" }, el("span", { class: "trial-item-label", text: x.label || "의견" })),
+        el("div", { class: "trial-item-head" }, el("span", { class: "trial-item-label", text: x.label || "비호의 해석" })),
         el("p", { class: "trial-item-text", text: x.text || "" })
       ));
     });
@@ -745,7 +747,7 @@
 
     var summary = el("summary", { class: "trial-summary" },
       el("span", { class: "trial-badge", text: "재판 기록" }),
-      el("span", { class: "trial-summary-text", text: "법원·재판부 · 주요 기일 · 핵심 쟁점 · 구형/양형 · 사법감시 관점(의견)" }),
+      el("span", { class: "trial-summary-text", text: "법원·재판부 · 주요 기일 · 핵심 쟁점 · 구형/양형 · 사법감시 관점(비호의 해석)" }),
       el("span", { class: "trial-chevron", "aria-hidden": "true", text: "▾" })
     );
 
@@ -798,6 +800,7 @@
     }
 
     var title = el("h3", { class: "case-title", id: "case-title-" + pad2(num), text: c.title });
+    var subtitle = c.displaySubtitle ? el("p", { class: "case-subtitle", text: c.displaySubtitle }) : null;
 
     /* 핵심 2줄 요약 */
     var summaryAll = c.summary || [];
@@ -919,7 +922,7 @@
       "data-case-number": String(num),
       "aria-labelledby": "case-title-" + pad2(num),
       style: "animation-delay:" + Math.min(index, 6) * 45 + "ms"
-    }, badgeWrap, title, nextNode, coreList, details);
+    }, badgeWrap, title, subtitle, nextNode, coreList, details);
   }
 
   /* ---------- 렌더 ---------- */
@@ -1008,7 +1011,7 @@
       yearWrap.appendChild(buildChip(YEAR_LABELS[yb], yc[yb], state.year === yb, { year: yb }));
     });
 
-    /* 지역 칩 — 사건 발생지 기준 */
+    /* 지역 칩 — 사건이 일어난 곳(6권역 가나다순) */
     var regionWrap = els.regionChips;
     regionWrap.replaceChildren();
     var baseForRegion = state.cases.filter(function (c) { return matchesFilters(c, q, "region"); });
@@ -1710,12 +1713,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-5", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-6", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-5", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-6", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();

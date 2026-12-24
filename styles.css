@@ -2972,3 +2972,30 @@ i { font-style: normal; }
   #how-to-read { margin-top: 18px; }
   .guide-box + .view-tabs { margin-top: 12px; }
 }
+
+/* ==========================================================================
+   2026-12-24 2단 명명(제목 + 부제) · 6권역(가나다순) 칩
+   ========================================================================== */
+.case-subtitle {
+  margin: 7px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary, var(--muted));
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.case-subtitle + .next-hearing { margin-top: 10px; }
+@media (max-width: 600px) {
+  .case-subtitle { margin-top: 6px; font-size: 12.5px; line-height: 1.55; }
+  #region-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    align-items: stretch;
+  }
+  #region-chips::before { grid-column: 1 / -1; }
+  #region-chips .chip { width: 100%; justify-content: center; padding: 0 6px; gap: 5px; }
+  #region-chips .chip[data-region="all"] { grid-column: 1 / -1; }
+}
