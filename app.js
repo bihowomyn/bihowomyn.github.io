@@ -280,7 +280,7 @@
     }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     if (upcoming.length) {
       var t = upcoming[0];
-      var tlCourt = boardCourtInfo(c, t.note || "", "");
+      var tlCourt = boardCourtInfo(c, t.note || "", t.place || "");
       return {
         date: t.date,
         dateText: t.dateText || "",
@@ -1849,12 +1849,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-10", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-11", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-10", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-11", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();

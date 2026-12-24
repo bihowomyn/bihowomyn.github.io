@@ -3098,7 +3098,7 @@ i { font-style: normal; }
 }
 
 /* 기일 보드 — 법정 호수 표시 (호수 확인 시 강조, 미확인 시 "· 법정 미확인") */
-.hb-court--place { color: var(--brand-deep-hover); font-weight: 800; }
+.hb-court--place { color: var(--brand-deep-hover); font-weight: 800; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; word-break: keep-all; }
 .hb-court-unknown { font-weight: 600; color: var(--text-muted); font-size: 10.5px; }
 @media (min-width: 701px) {
   .hb-item { grid-template-columns: 138px 60px 34px minmax(0, 1fr) minmax(0, 224px) 16px; }
