@@ -10,7 +10,7 @@
     "officialEmail": "biho240816@gmail.com",
     "correctionEmail": "biho240816@gmail.com",
     "legalNotice": "공익적 사법감시 목적 · 공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 사실 정정·비공개 요청: biho240816@gmail.com",
-    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 2026. 12. 24. 2단 명명·6권역·쉬운 말 개편을 반영했다. 2026. 12. 24. 신규 사건 6건(#40~#45)과 #24·#28 보강을 반영했다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)'으로 적는다. 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 사건만 실명을 유지하고, 공개 결정이 없거나 익명으로 보호하는 사건은 A씨로 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 법원 재판 사건번호는 공개 보도·판결에서 확인되는 경우에도 홈페이지에는 싣지 않는다. 형사사건은 processStage(수사 중·재판 중·선고(확정 전)·최종 확정)와 incidentYear(발생 연도)로 분류한다. 발생일이 확인되지 않는 사건은 보도·인지 시점의 연도로 넣되, 사건 카드에 '발생일 미상'과 보도·인지 시점을 함께 적는다(예: #36 여수 중학생 딥페이크 — 발생일 미상 · 보도·인지 2026. 12. 11., incidentYear 2026). 지역(region)은 사건이 일어난 곳으로 강원권(원주)·수도권(서울·경기·인천)·영남권(부산·경남·대구 등)·제주권(제주)·충청권(대전·세종·충북·충남)·호남권(광주·전남·전북) 6개 권역으로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 사건 카드는 1단 제목(title)과 2단 부제(displaySubtitle)로 표시하고, 기존 제목은 legacyTitle에 보존해 검색에 함께 쓴다. 전남광주통합특별시가 공식 명칭이다. 범죄유형(crimeTypes)은 6개 유형의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다. disclosure.status의 '공개'는 법적 신상정보 공개가 결정돼 실명을 쓰는 11건에만 쓰고, #20처럼 재판부의 신상정보 공개·고지 명령은 있으나 피의자 신원이 비공개(A씨)인 사건은 '공개명령(신원 비공개)'으로 적는다. 페미사이드 표기 통일 기준과 지표 3종을 반영했다. femicideCategory는 45건을 겹치지 않는 7개 범주(친밀한 관계 페미사이드 10 · 비친밀·여성혐오/성폭력 페미사이드 6 · 강도·시비·기타 살해 경계 유보 5 · 살인미수(생존) 7 · 여성폭력·성착취·협박(비살인 형사) 12 · 생존자 방어·형사화 2 · 민사·국가/기관 책임 3)로 나눈 배타 분류다. priorWarning은 공식 신고·보호조치 이력(8건) 또는 형사처분·징계 이력(1건)이 확인된 9건에만 true이며 priorWarningType(official-report·criminal-disposition)과 priorWarningNote를 함께 적는다. 제목이 바뀐 4건(#17·#18·#21·#35)은 직전 1단 제목을 previousTitle에 보존해 검색에 함께 쓴다.",
+    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 2026. 12. 24. 2단 명명·6권역·쉬운 말 개편을 반영했다. 2026. 12. 24. 신규 사건 6건(#40~#45)과 #24·#28 보강을 반영했다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)'으로 적는다. 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 사건만 실명을 유지하고, 공개 결정이 없거나 익명으로 보호하는 사건은 A씨로 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 법원 재판 사건번호는 공개 보도·판결에서 확인되는 경우에도 홈페이지에는 싣지 않는다. 형사사건은 processStage(수사 중·재판 중·선고(확정 전)·최종 확정)와 incidentYear(발생 연도)로 분류한다. 발생일이 확인되지 않는 사건은 보도·인지 시점의 연도로 넣되, 사건 카드에 '발생일 미상'과 보도·인지 시점을 함께 적는다(예: #36 여수 중학생 딥페이크 — 발생일 미상 · 보도·인지 2026. 12. 11., incidentYear 2026). 지역(region)은 사건이 일어난 곳으로 강원권(원주)·수도권(서울·경기·인천)·영남권(부산·경남·대구 등)·제주권(제주)·충청권(대전·세종·충북·충남)·호남권(광주·전남·전북) 6개 권역으로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 사건 카드는 1단 제목(title)과 2단 부제(displaySubtitle)로 표시하고, 기존 제목은 legacyTitle에 보존해 검색에 함께 쓴다. 전남광주통합특별시가 공식 명칭이다. 범죄유형(crimeTypes)은 한국여성정책연구원(KWDI) 연구지표·UNODC ICCS/EIGE 국제 분류·국내 여성계 용법을 참고한 9개 유형(교제폭력·가정폭력·스토킹·성폭력·디지털 성폭력·비친밀·여성혐오 폭력·권력형·직장 성폭력·국가·기관 책임(민사)·비친밀 폭력(경계))의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다. disclosure.status의 '공개'는 법적 신상정보 공개가 결정돼 실명을 쓰는 11건에만 쓰고, #20처럼 재판부의 신상정보 공개·고지 명령은 있으나 피의자 신원이 비공개(A씨)인 사건은 '공개명령(신원 비공개)'으로 적는다. 페미사이드 표기 통일 기준과 지표 3종을 반영했다. femicideCategory는 45건을 겹치지 않는 7개 범주(친밀한 관계 페미사이드 10 · 비친밀·여성혐오/성폭력 페미사이드 6 · 강도·시비·기타 살해 경계 유보 5 · 살인미수(생존) 7 · 여성폭력·성착취·협박(비살인 형사) 12 · 생존자 방어·형사화 2 · 민사·국가/기관 책임 3)로 나눈 배타 분류다. priorWarning은 공식 신고·보호조치 이력(8건) 또는 형사처분·징계 이력(1건)이 확인된 9건에만 true이며 priorWarningType(official-report·criminal-disposition)과 priorWarningNote를 함께 적는다. 제목이 바뀐 4건(#17·#18·#21·#35)은 직전 1단 제목을 previousTitle에 보존해 검색에 함께 쓴다.",
     "counts": {
       "total": 45,
       "criminal": 40,
@@ -146,30 +146,39 @@
       "호남권": 19
     },
     "crimeTypeOrder": [
-      "가정폭력",
       "교제폭력",
+      "가정폭력",
       "스토킹",
-      "성폭력·디지털성폭력",
-      "무차별·여성혐오 폭력",
-      "국가·직장 성폭력(민사)"
+      "성폭력",
+      "디지털 성폭력",
+      "비친밀·여성혐오 폭력",
+      "권력형·직장 성폭력",
+      "국가·기관 책임(민사)",
+      "비친밀 폭력(경계)"
     ],
     "crimeTypeLabels": {
-      "가정폭력": "가정폭력",
       "교제폭력": "교제폭력",
+      "가정폭력": "가정폭력",
       "스토킹": "스토킹",
-      "성폭력·디지털성폭력": "성폭력·디지털성폭력",
-      "무차별·여성혐오 폭력": "무차별·여성혐오 폭력",
-      "국가·직장 성폭력(민사)": "국가·직장 성폭력(민사)"
+      "성폭력": "성폭력",
+      "디지털 성폭력": "디지털 성폭력",
+      "비친밀·여성혐오 폭력": "비친밀·여성혐오 폭력",
+      "권력형·직장 성폭력": "권력형·직장 성폭력",
+      "국가·기관 책임(민사)": "국가·기관 책임(민사)",
+      "비친밀 폭력(경계)": "비친밀 폭력(경계)"
     },
     "crimeTypeCounts": {
+      "교제폭력": 11,
       "가정폭력": 4,
-      "교제폭력": 10,
       "스토킹": 13,
-      "성폭력·디지털성폭력": 18,
-      "무차별·여성혐오 폭력": 15,
-      "국가·직장 성폭력(민사)": 3
+      "성폭력": 11,
+      "디지털 성폭력": 6,
+      "비친밀·여성혐오 폭력": 8,
+      "권력형·직장 성폭력": 4,
+      "국가·기관 책임(민사)": 3,
+      "비친밀 폭력(경계)": 7
     },
-    "crimeTypeNote": "※ 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 45건보다 큽니다.",
+    "crimeTypeNote": "※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 45건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.",
     "femicideCategoryOrder": [
       "intimate-femicide",
       "nonintimate-femicide",
@@ -213,7 +222,19 @@
       "priorWarningOfficial": 8,
       "priorWarningDisposition": 1,
       "notation": "비호는 사망이 발생한 젠더 기반 여성살해만 제목에 ‘페미사이드’로 표기하며, 생존 미수는 ‘살인미수’로, 강도·우발 시비 등 경계 사건은 실제 맥락으로 구분합니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 피해자 인원수가 아닌 사건 건수입니다."
-    }
+    },
+    "crimeTypeDescriptions": {
+      "교제폭력": "친밀한 파트너 폭력 중 연애·교제관계(이별 후 포함) 폭력",
+      "가정폭력": "가족·배우자 관계 안의 폭력(존속살해 등 포함, 교제폭력과 분리)",
+      "스토킹": "「스토킹처벌법」상 지속·반복되는 접근·연락 등 괴롭힘",
+      "성폭력": "오프라인 강간·강제추행·유사강간 등 성적 자기결정권 침해",
+      "디지털 성폭력": "불법촬영·딥페이크·허위영상물·온라인 성착취·촬영물 이용 협박 등",
+      "비친밀·여성혐오 폭력": "일면식 없는 여성 표적·여성혐오가 원문에서 확인된 비친밀 폭력",
+      "권력형·직장 성폭력": "직장·업무상 위력 성폭력·성희롱·2차 가해·보복해고 등(형사·민사 무관)",
+      "국가·기관 책임(민사)": "국가배상·기관 손해배상·부당해고 등 민사 소송",
+      "비친밀 폭력(경계)": "비친밀 폭력이으나 여성 표적·여성혐오가 원문에서 확인되지 않은 경계 사안(강도·시비·이상동기·지인·직장 등)"
+    },
+    "crimeTypeBasis": "한국여성정책연구원(KWDI) 여성폭력 실태조사·여성폭력방지기본법 6축, UNODC ICCS·EIGE(관계 축×행위 축), 국내 여성계 용법을 참고한 9개 복수 태그(중복 허용). 비친밀·여성혐오 폭력은 원문에서 여성 표적·여성혐오가 확인된 사건에만 부착하고, 확인되지 않은 비친밀 폭력은 비친밀 폭력(경계)으로 둔다."
   },
   "cases": [
     {
@@ -328,8 +349,8 @@
       "region": "호남권",
       "regionNote": "재판지: 서울",
       "crimeTypes": [
-        "성폭력·디지털성폭력",
-        "국가·직장 성폭력(민사)"
+        "성폭력",
+        "국가·기관 책임(민사)"
       ],
       "femicideCategory": "civil-accountability",
       "priorWarning": false
@@ -443,7 +464,8 @@
       "incidentYear": 2012,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "성폭력",
+        "권력형·직장 성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -557,8 +579,9 @@
       "region": "충청권",
       "regionNote": "재판지: 서울",
       "crimeTypes": [
-        "성폭력·디지털성폭력",
-        "국가·직장 성폭력(민사)"
+        "성폭력",
+        "권력형·직장 성폭력",
+        "국가·기관 책임(민사)"
       ],
       "femicideCategory": "civil-accountability",
       "priorWarning": false
@@ -664,8 +687,8 @@
       "incidentYear": 2021,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력",
-        "국가·직장 성폭력(민사)"
+        "권력형·직장 성폭력",
+        "국가·기관 책임(민사)"
       ],
       "femicideCategory": "civil-accountability",
       "priorWarning": false
@@ -771,7 +794,7 @@
       "incidentYear": 2022,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "권력형·직장 성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -892,7 +915,7 @@
       "incidentYear": 2023,
       "region": "영남권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -999,7 +1022,7 @@
       "incidentYear": 2023,
       "region": "영남권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -1226,8 +1249,8 @@
       "incidentYear": 2024,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력",
-        "무차별·여성혐오 폭력"
+        "성폭력",
+        "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "attempted-murder",
       "priorWarning": false
@@ -1600,7 +1623,7 @@
       "incidentYear": 2024,
       "region": "호남권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
       "priorWarning": false
@@ -1714,7 +1737,7 @@
       "incidentYear": 2024,
       "region": "영남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "디지털 성폭력"
       ],
       "femicideCategory": "survivor-defense",
       "priorWarning": false
@@ -1824,7 +1847,7 @@
       "incidentYear": 2025,
       "region": "수도권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "성폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
       "priorWarning": false
@@ -1948,7 +1971,7 @@
       "incidentYear": 2025,
       "region": "충청권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
       "priorWarning": false
@@ -2072,7 +2095,7 @@
       "incidentYear": 2025,
       "region": "수도권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
       "priorWarning": false
@@ -2175,7 +2198,7 @@
       "incidentYear": 2025,
       "region": "수도권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "previousTitle": "서울 강북 수유동 여성 업주 페미사이드",
       "femicideCategory": "boundary-homicide",
@@ -2281,7 +2304,7 @@
       "incidentYear": 2025,
       "region": "영남권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀·여성혐오 폭력"
       ],
       "previousTitle": "대구 동구 지저동 여성 종업원 페미사이드 미수",
       "femicideCategory": "attempted-murder",
@@ -2372,7 +2395,7 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "디지털 성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -2727,7 +2750,7 @@
       "incidentYear": 2026,
       "region": "제주권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "성폭력"
       ],
       "femicideCategory": "attempted-murder",
       "priorWarning": false
@@ -3183,7 +3206,7 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "previousTitle": "경기 부천 원미구 여성 업주 강도 페미사이드 (김성호)",
       "femicideCategory": "boundary-homicide",
@@ -3589,7 +3612,7 @@
       "region": "강원권",
       "crimeTypes": [
         "교제폭력",
-        "성폭력·디지털성폭력"
+        "성폭력"
       ],
       "femicideCategory": "intimate-femicide",
       "priorWarning": false
@@ -3672,7 +3695,7 @@
       "incidentYear": 2026,
       "region": "충청권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "디지털 성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -4376,8 +4399,9 @@
       "region": "호남권",
       "crimeTypes": [
         "스토킹",
-        "성폭력·디지털성폭력",
-        "무차별·여성혐오 폭력"
+        "성폭력",
+        "디지털 성폭력",
+        "비친밀·여성혐오 폭력"
       ],
       "bihoSolidarity": {
         "linked": true,
@@ -5397,6 +5421,7 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
+        "교제폭력",
         "스토킹"
       ],
       "femicideCategory": "nonlethal-violence",
@@ -5498,7 +5523,7 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -5891,7 +5916,7 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "femicideCategory": "attempted-murder",
       "priorWarning": false
@@ -6419,7 +6444,7 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "femicideCategory": "attempted-murder",
       "priorWarning": false
@@ -6523,7 +6548,7 @@
       "incidentYear": 2026,
       "region": "영남권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "attempted-murder",
       "priorWarning": false
@@ -6737,7 +6762,7 @@
       "region": "충청권",
       "crimeTypes": [
         "스토킹",
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "femicideCategory": "nonintimate-femicide",
       "priorWarning": true,
@@ -6842,7 +6867,7 @@
       "incidentYear": 2026,
       "region": "충청권",
       "crimeTypes": [
-        "무차별·여성혐오 폭력"
+        "비친밀 폭력(경계)"
       ],
       "previousTitle": "대전 서구 도안동 강도 페미사이드 (지성오)",
       "femicideCategory": "boundary-homicide",
@@ -6948,7 +6973,7 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "디지털 성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false
@@ -7424,7 +7449,7 @@
       "region": "호남권",
       "crimeTypes": [
         "스토킹",
-        "성폭력·디지털성폭력"
+        "성폭력"
       ],
       "femicideCategory": "attempted-murder",
       "priorWarning": false
@@ -7675,7 +7700,7 @@
       "crimeTypes": [
         "교제폭력",
         "스토킹",
-        "성폭력·디지털성폭력"
+        "디지털 성폭력"
       ],
       "femicideCategory": "intimate-femicide",
       "priorWarning": true,
@@ -8039,7 +8064,7 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력·디지털성폭력"
+        "성폭력"
       ],
       "femicideCategory": "nonlethal-violence",
       "priorWarning": false

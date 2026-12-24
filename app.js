@@ -34,14 +34,17 @@
     "호남권": "호남권"
   };
 
-  /* 범죄유형 — 복수 태그 배열(cases.json 의 crimeTypes) */
+  /* 범죄유형 — 복수 태그 배열(cases.json 의 crimeTypes). 표시 순서: 관계 → 행위 → 맥락(권력·민사) → 경계 */
   var CRIME_TYPES = [
-    "가정폭력",
     "교제폭력",
+    "가정폭력",
     "스토킹",
-    "성폭력·디지털성폭력",
-    "무차별·여성혐오 폭력",
-    "국가·직장 성폭력(민사)"
+    "성폭력",
+    "디지털 성폭력",
+    "비친밀·여성혐오 폭력",
+    "권력형·직장 성폭력",
+    "국가·기관 책임(민사)",
+    "비친밀 폭력(경계)"
   ];
 
   /* 연대 기록 유형 — data/solidarity.json 의 types 와 일치 */
@@ -1846,12 +1849,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-9", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-10", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-9", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-10", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
