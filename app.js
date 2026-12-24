@@ -178,7 +178,7 @@
       return { date: tr.nextHearing.date, kind: tr.nextHearing.kind || "다음 기일" };
     }
     var upcoming = (c.timeline || []).filter(function (t) {
-      return t.state !== "done" && t.date && t.date >= today;
+      return t.state !== "done" && t.state !== "unconfirmed" && t.date && t.date >= today;
     }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     if (upcoming.length) return { date: upcoming[0].date, kind: upcoming[0].label || "다음 기일" };
     return null;
@@ -203,6 +203,14 @@
     }
     if (!name && note) name = String(note).split("·")[0].trim();
     return shortenCourt(name);
+  }
+
+  /* 기일 보드 장소: 재판부가 공개한 구체 법정 호수(예: "201호 형사대법정")가 있으면 그대로,
+     없으면 확인된 법원·재판부명만 보여 주고 "법정 미확인"을 덧붙입니다(호수를 지어내지 않음). */
+  function boardCourtInfo(c, note, place) {
+    var p = String(place || "").trim();
+    if (p && /\d+\s*호/.test(p)) return { text: p.replace(/\s+/g, " "), hasPlace: true };
+    return { text: boardCourtName(c, note), hasPlace: false };
   }
 
   function boardKindLabel(kind, c) {
@@ -252,23 +260,27 @@
     var tr = c.trialRecord || {};
     var nh = tr.nextHearing;
     if (nh && nh.date && nh.date >= today) {
+      var nhCourt = boardCourtInfo(c, nh.place || nh.note || "", nh.place);
       return {
         date: nh.date,
         dateText: nh.dateText || "",
         kind: nh.kind || "다음 기일",
-        court: boardCourtName(c, nh.place || nh.note || "")
+        court: nhCourt.text,
+        hasPlace: nhCourt.hasPlace
       };
     }
     var upcoming = (c.timeline || []).filter(function (t) {
-      return t.state !== "done" && t.date && t.date >= today;
+      return t.state !== "done" && t.state !== "unconfirmed" && t.date && t.date >= today;
     }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     if (upcoming.length) {
       var t = upcoming[0];
+      var tlCourt = boardCourtInfo(c, t.note || "", "");
       return {
         date: t.date,
         dateText: t.dateText || "",
         kind: t.label || "다음 기일",
-        court: boardCourtName(c, t.note || "")
+        court: tlCourt.text,
+        hasPlace: tlCourt.hasPlace
       };
     }
     return null;
@@ -298,11 +310,17 @@
       var kindLabel = boardKindLabel(h.kind, c);
       var kindClass = /선고/.test(kindLabel) ? "is-sentencing" : "is-hearing";
       var time = boardTimeFrom(h.dateText);
+      var courtNode = h.hasPlace
+        ? el("span", { class: "hb-court hb-court--place", text: h.court })
+        : el("span", { class: "hb-court" },
+            h.court || "법원 미확인",
+            el("span", { class: "hb-court-unknown", text: " · 법정 미확인" })
+          );
       var btn = el("button", {
         type: "button",
         class: "hb-item",
         "data-case-number": String(num),
-        "aria-label": boardDateText(h.date) + " " + kindLabel + " " + numText + " — " + c.title + " 카드로 이동"
+        "aria-label": boardDateText(h.date) + " " + kindLabel + " " + numText + " — " + c.title + (h.hasPlace ? " · " + h.court : "") + " 카드로 이동"
       },
         el("span", { class: "hb-date" },
           el("time", { datetime: h.date, text: boardDateText(h.date) }),
@@ -311,7 +329,7 @@
         el("span", { class: "hb-kind " + kindClass, text: kindLabel }),
         el("span", { class: "hb-num", text: numText }),
         el("span", { class: "hb-name", text: boardCaseTitle(c) }),
-        el("span", { class: "hb-court", text: h.court || "법원 미확인" }),
+        courtNode,
         el("span", { class: "hb-arrow", "aria-hidden": "true", text: "→" })
       );
       els.hearingBoardList.appendChild(el("li", { class: "hb-row" }, btn));
@@ -320,11 +338,12 @@
     if (els.hearingBoardCount) els.hearingBoardCount.textContent = items.length + "건 · 날짜순";
   }
 
-  /* "절차는 기억하되 사건에는 진행된 것만" — 완료된 단계와 확정된 다음 기일만 남깁니다. */
+  /* "절차는 기억하되 사건에는 진행된 것만" — 완료된 단계와 확정된 다음 기일만 남깁니다.
+     state === "unconfirmed" 는 기일이 지났지만 결과·다음 기일이 공개 보도로 확인되지 않은 단계입니다(완료로 표시하지 않음). */
   function visibleTimeline(c) {
     var today = todayKST();
     return (c.timeline || []).filter(function (step) {
-      if (step.state === "done") return true;
+      if (step.state === "done" || step.state === "unconfirmed") return true;
       return !!(step.date && step.date >= today);
     });
   }
@@ -398,6 +417,7 @@
     var ol = el("ol", { class: "timeline", "aria-label": c.title + " " + (progressLabel || "형사절차 진행") });
     visibleTimeline(c).forEach(function (step) {
       var isDone = step.state === "done";
+      var isUnconfirmed = step.state === "unconfirmed";
       var marker = el("span", { class: "step-marker", "aria-hidden": "true", html: isDone ? CHECK_SVG : null });
 
       var head = el("div", { class: "step-head" },
@@ -416,7 +436,7 @@
       var body = el("div", { class: "step-body" }, head);
       if (step.note) body.appendChild(el("p", { class: "step-note", text: step.note }));
 
-      ol.appendChild(el("li", { class: "timeline-step " + (isDone ? "is-done" : "is-pending") }, marker, body));
+      ol.appendChild(el("li", { class: "timeline-step " + (isDone ? "is-done" : (isUnconfirmed ? "is-unconfirmed" : "is-pending")) }, marker, body));
     });
     return ol;
   }
@@ -800,6 +820,9 @@
     if (disclosure.status === "공개" && disclosure.dateText) {
       disclosureValue = disclosure.dateText;
       disclosureNote = disclosure.note || "";
+    } else if (disclosure.status === "공개명령(신원 비공개)" && disclosure.dateText) {
+      disclosureValue = disclosure.dateText;
+      disclosureNote = disclosure.note || "";
     } else if (disclosure.status === "비공개" || disclosure.status === "없음") {
       disclosureValue = "없음(비공개)";
       disclosureNote = disclosure.note || "";
@@ -911,7 +934,7 @@
     Object.keys(counts).forEach(function (key) {
       $$('[data-count="' + key + '"]').forEach(function (n) { n.textContent = String(counts[key]); });
     });
-    $$('[data-tab-count="cases"]').forEach(function (n) { n.textContent = String(counts.all); });
+    $$('[data-tab-count="cases"]').forEach(function (n) { n.textContent = counts.all + "건"; });
     var stageCounts = { investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
     state.cases.forEach(function (c) {
       var st = stageOf(c);
@@ -1229,7 +1252,7 @@
     }
 
     renderSolidaritySummary();
-    $$('[data-tab-count="solidarity"]').forEach(function (n) { n.textContent = String(state.solidarity.length); });
+    $$('[data-tab-count="solidarity"]').forEach(function (n) { n.textContent = state.solidarity.length + "건"; });
 
     var baseYear = state.solidarity.filter(function (it) { return solMatches(it, "year"); });
     var yearWrap = els.solYearChips;
@@ -1299,9 +1322,10 @@
     renderSolidarity();
   }
 
-  /* 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 동향 */
+  /* 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 */
+  var VIEWS = ["cases", "solidarity", "policy"];
   function showView(view) {
-    if (view !== "cases" && view !== "solidarity" && view !== "policy") view = "cases";
+    if (VIEWS.indexOf(view) === -1) view = "cases";
     state.view = view;
     $$(".view-tab").forEach(function (tab) {
       var on = tab.dataset.view === view;
@@ -1312,6 +1336,13 @@
     if (els.panelCases) els.panelCases.hidden = view !== "cases";
     if (els.panelSolidarity) els.panelSolidarity.hidden = view !== "solidarity";
     if (els.panelPolicy) els.panelPolicy.hidden = view !== "policy";
+  }
+
+  /* 정책·입법 탭 건수 배지 — 실제 카드 수를 그대로 반영 */
+  function renderPolicyCount() {
+    var panel = els.panelPolicy || $("#panel-policy");
+    var count = panel ? panel.querySelectorAll(".policy-card").length : 0;
+    $$('[data-tab-count="policy"]').forEach(function (n) { n.textContent = count + "건"; });
   }
 
   function openSolidarityView() {
@@ -1511,13 +1542,11 @@
       });
     }
 
-    /* 상위 메인 전환 탭 (사건 아카이브 · 연대 기록 · 정책·입법 동향) */
+    /* 상위 메인 전환 탭 */
     $$(".view-tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
-        var view = tab.dataset.view;
-        if (view === "solidarity") openSolidarityView();
-        else if (view === "policy") showView("policy");
-        else showView("cases");
+        if (tab.dataset.view === "solidarity") openSolidarityView();
+        else showView(tab.dataset.view);
       });
       tab.addEventListener("keydown", function (ev) {
         if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight" && ev.key !== "Home" && ev.key !== "End") return;
@@ -1654,6 +1683,7 @@
     els.panelCases = $("#panel-cases");
     els.panelSolidarity = $("#panel-solidarity");
     els.panelPolicy = $("#panel-policy");
+    els.tabPolicy = $("#tab-policy");
     els.solSummary = $("#sol-summary");
     els.solYearChips = $("#sol-year-chips");
     els.solTypeChips = $("#sol-type-chips");
@@ -1666,11 +1696,8 @@
     els.solidarityActions = $("#solidarity-actions");
     els.solidarityEmpty = $("#solidarity .solidarity-empty");
 
-    /* 정책·입법 동향 탭 건수 = 실제 렌더된 동향 항목 수 */
-    var policyCount = $$("#policy-trends .policy-list > li").length;
-    $$('[data-tab-count="policy"]').forEach(function (n) { n.textContent = String(policyCount); });
-
     bindEvents();
+    renderPolicyCount();
     /* details 토글 시 카드에 상태 클래스를 반영 (:has 미지원 브라우저 대체) */
     document.addEventListener("toggle", function (e) {
       var t = e.target;
@@ -1683,12 +1710,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-4", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-5", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-4", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-5", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
