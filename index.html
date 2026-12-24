@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261224-6">
+  <link rel="stylesheet" href="styles.css?v=20261224-7">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -239,6 +239,36 @@
             </button>
           </div>
         </div>
+
+        <!-- 페미사이드 지표 3종 · 유형별 집계 (접이식 패널, 2026-12-24 통일 기준) -->
+        <section class="metric-strip" id="metric-strip" aria-label="페미사이드 지표 요약">
+          <div class="metric-row" role="group" aria-label="핵심 지표 필터">
+            <button class="metric-item metric-item--homicide" type="button" data-metric-filter="female-homicide" aria-pressed="false" title="여성살해(사망) 사건만 보기">
+              <span class="metric-label">여성살해(사망)</span><strong class="metric-value" data-metric-count="female-homicide">0</strong>
+            </button>
+            <button class="metric-item metric-item--attempted" type="button" data-metric-filter="attempted" aria-pressed="false" title="살인미수(생존) 사건만 보기">
+              <span class="metric-label">살인미수(생존)</span><strong class="metric-value" data-metric-count="attempted">0</strong>
+            </button>
+            <button class="metric-item metric-item--warning" type="button" data-metric-filter="warning" aria-pressed="false" title="전조 이력이 확인된 사건만 보기">
+              <span class="metric-label">전조 확인</span><strong class="metric-value" data-metric-count="warning">0</strong>
+            </button>
+            <button class="metric-toggle" type="button" id="metric-toggle" aria-expanded="false" aria-controls="metric-details">
+              <span class="metric-toggle-label">유형별 집계</span><span class="metric-caret" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <details class="metric-details" id="metric-details">
+            <summary class="sr-only">유형별 집계 상세 보기</summary>
+            <div class="metric-panel">
+              <div class="metric-panel-head">
+                <h3 class="metric-panel-title">7개 유형별 집계</h3>
+                <span class="metric-total">합계 <strong data-metric-total>0</strong>건</span>
+              </div>
+              <ul class="metric-bars" id="metric-bars" aria-label="7개 배타 유형별 사건 수"></ul>
+              <p class="metric-warning-note"><strong>전조 확인 <span data-metric-count="warning">0</span>건</strong> — 공식 신고·보호조치 <span data-metric-warning="official-report">0</span>건 + 형사처분·징계 <span data-metric-warning="criminal-disposition">0</span>건</p>
+              <p class="metric-policy-note">비호는 사망이 발생한 젠더 기반 여성살해만 제목에 ‘페미사이드’로 표기하며, 생존 미수는 ‘살인미수’로, 강도·우발 시비 등 경계 사건은 실제 맥락으로 구분합니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 피해자 인원수가 아닌 사건 건수입니다.</p>
+            </div>
+          </details>
+        </section>
 
         <!-- ✊ 연대 행동 카드: 실제로 진행·검증된 연대만 표시 (다가오는 기일 보드 바로 위) -->
         <section class="solidarity-band" id="solidarity" aria-labelledby="solidarity-title">
@@ -720,6 +750,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261224-6" defer></script>
+  <script src="app.js?v=20261224-7" defer></script>
 </body>
 </html>

@@ -75,6 +75,7 @@
 
   var state = {
     cases: [], type: "all", stage: "all", year: "all", region: "all", crimeType: "all", query: "",
+    metric: "all", meta: {},
     view: "cases",
     solidarity: [], solYear: "all", solType: "all", solCase: null, solFailed: false
   };
@@ -355,7 +356,7 @@
     var s = c.suspect || {};
     var d = c.disclosure || {};
     var parts = [
-      c.title, c.displaySubtitle, c.legacyTitle, c.location, c.charges, c.stageLabel, c.phaseLabel,
+      c.title, c.displaySubtitle, c.legacyTitle, c.previousTitle, c.location, c.charges, c.stageLabel, c.phaseLabel,
       c.region, c.regionNote, (c.crimeTypes || []).join(" "),
       c.badge, c.caseNumberText,
       c.processStageLabel, c.incidentYear ? String(c.incidentYear) : "연도 미상",
@@ -956,6 +957,97 @@
     });
   }
 
+  /* ---------- 페미사이드 지표 3종 · 유형별 집계 ---------- */
+  var METRIC_LABELS = {
+    "female-homicide": "여성살해(사망)",
+    "attempted": "살인미수(생존)",
+    "warning": "전조 확인"
+  };
+
+  function metricMatches(c) {
+    if (state.metric === "all") return true;
+    if (state.metric.indexOf("cat:") === 0) return c.femicideCategory === state.metric.slice(4);
+    if (state.metric === "female-homicide") {
+      return c.femicideCategory === "intimate-femicide" || c.femicideCategory === "nonintimate-femicide";
+    }
+    if (state.metric === "attempted") return c.femicideCategory === "attempted-murder";
+    if (state.metric === "warning") return c.priorWarning === true;
+    return true;
+  }
+
+  function metricLabel() {
+    if (state.metric === "all") return "";
+    if (state.metric.indexOf("cat:") === 0) {
+      var labels = (state.meta && state.meta.femicideCategoryLabels) || {};
+      return labels[state.metric.slice(4)] || "유형 필터";
+    }
+    return METRIC_LABELS[state.metric] || "";
+  }
+
+  function renderMetricStrip() {
+    if (!els.metricBars) return;
+    var meta = state.meta || {};
+    var categoryCounts = {};
+    var warning = 0, official = 0, disposition = 0;
+    state.cases.forEach(function (c) {
+      var code = c.femicideCategory;
+      if (code) categoryCounts[code] = (categoryCounts[code] || 0) + 1;
+      if (c.priorWarning === true) {
+        warning += 1;
+        if (c.priorWarningType === "official-report") official += 1;
+        if (c.priorWarningType === "criminal-disposition") disposition += 1;
+      }
+    });
+    var death = (categoryCounts["intimate-femicide"] || 0) + (categoryCounts["nonintimate-femicide"] || 0);
+    var metricValues = {
+      "female-homicide": death,
+      "attempted": categoryCounts["attempted-murder"] || 0,
+      "warning": warning
+    };
+    Object.keys(metricValues).forEach(function (key) {
+      $$('[data-metric-count="' + key + '"]').forEach(function (n) { n.textContent = String(metricValues[key]); });
+    });
+    $$('[data-metric-total]').forEach(function (n) { n.textContent = String(state.cases.length); });
+    $$('[data-metric-warning="official-report"]').forEach(function (n) { n.textContent = String(official); });
+    $$('[data-metric-warning="criminal-disposition"]').forEach(function (n) { n.textContent = String(disposition); });
+
+    var order = Array.isArray(meta.femicideCategoryOrder) && meta.femicideCategoryOrder.length
+      ? meta.femicideCategoryOrder
+      : Object.keys(categoryCounts);
+    var labels = meta.femicideCategoryLabels || {};
+    var max = 0;
+    order.forEach(function (code) { if ((categoryCounts[code] || 0) > max) max = categoryCounts[code]; });
+    els.metricBars.replaceChildren();
+    order.forEach(function (code) {
+      var count = categoryCounts[code] || 0;
+      var active = state.metric === "cat:" + code;
+      var pct = max ? Math.round((count / max) * 100) : 0;
+      var label = labels[code] || code;
+      var btn = el("button", {
+        type: "button",
+        class: "metric-bar-btn" + (active ? " is-active" : ""),
+        "data-metric-cat": code,
+        "aria-pressed": active ? "true" : "false",
+        title: active ? "다시 누르면 전체 보기" : label + "만 보기"
+      },
+        el("span", { class: "metric-bar-head" },
+          el("span", { class: "metric-bar-label", text: label }),
+          el("strong", { class: "metric-bar-count" }, String(count), el("span", { class: "metric-bar-unit", text: "건" }))
+        ),
+        el("span", { class: "metric-bar-track", "aria-hidden": "true" },
+          el("span", { class: "metric-bar-fill", style: "width:" + pct + "%" })
+        )
+      );
+      els.metricBars.appendChild(el("li", { class: "metric-bar-row" }, btn));
+    });
+
+    $$("[data-metric-filter]").forEach(function (btn) {
+      var active = state.metric === btn.dataset.metricFilter;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
   function buildChip(label, count, active, dataset) {
     var btn = el("button", {
       class: "chip" + (active ? " is-active" : ""),
@@ -976,6 +1068,7 @@
     if (skip !== "year" && state.year !== "all" && yearOf(c) !== state.year) return false;
     if (skip !== "region" && state.region !== "all" && regionOf(c) !== state.region) return false;
     if (skip !== "crimeType" && state.crimeType !== "all" && crimeTypesOf(c).indexOf(state.crimeType) === -1) return false;
+    if (skip !== "femicide" && state.metric !== "all" && !metricMatches(c)) return false;
     if (q && !matchesQuery(c, q)) return false;
     return true;
   }
@@ -1044,10 +1137,11 @@
     var filtered = state.cases.filter(function (c) { return matchesFilters(c, q, null); });
 
     renderSummaryStrip();
+    renderMetricStrip();
     renderChips();
 
     var resetActive = state.type !== "all" || state.stage !== "all" || state.year !== "all" ||
-      state.region !== "all" || state.crimeType !== "all" || !!q;
+      state.region !== "all" || state.crimeType !== "all" || state.metric !== "all" || !!q;
     if (els.resetInline) els.resetInline.hidden = !resetActive;
 
     var list = els.list;
@@ -1081,6 +1175,7 @@
     if (state.year !== "all") bits.push(YEAR_LABELS[state.year]);
     if (state.region !== "all") bits.push(REGION_LABELS[state.region]);
     if (state.crimeType !== "all") bits.push(state.crimeType);
+    if (state.metric !== "all") bits.push(metricLabel());
     if (q) bits.push("검색어 ‘" + state.query.trim() + "’");
     els.resultLine.textContent = bits.join(" · ") + " · 최신 사건순";
   }
@@ -1424,6 +1519,7 @@
     state.year = "all";
     state.region = "all";
     state.crimeType = "all";
+    state.metric = "all";
     state.type = "all";
     syncTypeButtons();
     render();
@@ -1441,7 +1537,7 @@
     var num = Number(numStr);
     if (!num) return;
     var filtered = state.type !== "all" || state.stage !== "all" || state.year !== "all" ||
-      state.region !== "all" || state.crimeType !== "all" || !!normalizeQuery(state.query);
+      state.region !== "all" || state.crimeType !== "all" || state.metric !== "all" || !!normalizeQuery(state.query);
     if (filtered) clearAllFilters();
 
     var card = document.querySelector('.case-card[data-case-number="' + num + '"]');
@@ -1493,6 +1589,39 @@
         scrollToArchiveList();
       });
     });
+
+    /* 페미사이드 지표 3종 필터 · 유형별 집계 접이식 패널 */
+    $$("[data-metric-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.dataset.metricFilter;
+        state.metric = (state.metric === key) ? "all" : key;
+        render();
+        scrollToArchiveList();
+      });
+    });
+
+    if (els.metricBars) {
+      els.metricBars.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-metric-cat]") : null;
+        if (!btn) return;
+        var key = "cat:" + btn.dataset.metricCat;
+        state.metric = (state.metric === key) ? "all" : key;
+        render();
+        scrollToArchiveList();
+      });
+    }
+
+    if (els.metricToggle && els.metricDetails) {
+      els.metricToggle.addEventListener("click", function () {
+        els.metricDetails.open = !els.metricDetails.open;
+      });
+      els.metricDetails.addEventListener("toggle", function () {
+        var open = els.metricDetails.open;
+        els.metricToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        els.metricToggle.classList.toggle("is-open", open);
+        if (els.metricStrip) els.metricStrip.classList.toggle("is-open", open);
+      });
+    }
 
     els.stageChips.addEventListener("click", function (ev) {
       var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-stage]") : null;
@@ -1698,6 +1827,10 @@
     els.solResetInline = $("#sol-reset-inline");
     els.solidarityActions = $("#solidarity-actions");
     els.solidarityEmpty = $("#solidarity .solidarity-empty");
+    els.metricStrip = $("#metric-strip");
+    els.metricToggle = $("#metric-toggle");
+    els.metricDetails = $("#metric-details");
+    els.metricBars = $("#metric-bars");
 
     bindEvents();
     renderPolicyCount();
@@ -1713,12 +1846,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-6", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-7", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-6", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-7", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -1746,6 +1879,7 @@
         });
         cases.forEach(function (c) { c._hay = buildHaystack(c); });
         state.cases = cases;
+        state.meta = data.meta || {};
 
         var solItems = (solid && Array.isArray(solid.items)) ? solid.items.slice() : [];
         solItems.sort(function (a, b) {
