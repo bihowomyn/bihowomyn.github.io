@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261224-2">
+  <link rel="stylesheet" href="styles.css?v=20261224-3">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -175,7 +175,7 @@
         <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 -->
         <div class="view-tabs" role="tablist" aria-label="아카이브 보기 전환">
           <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
-            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">39</span>
+            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">44</span>
           </button>
           <button class="view-tab" type="button" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-solidarity" data-view="solidarity" tabindex="-1">
             <span class="view-tab-label">연대 기록</span><span class="view-tab-count" data-tab-count="solidarity">96</span>
@@ -244,7 +244,7 @@
                   <dd>기소 전(<strong>피의자</strong>) / 기소 후 재판 중(<strong>피고인</strong>)</dd>
                 </div>
               </dl>
-              <p class="guide-terms-note">※ 피의자 신상공개가 결정되지 않은 사건은 모두 <em>A씨</em>로 적고(공범·제3자는 B씨), 법적 신상정보 공개가 결정된 8건만 실명을 씁니다. 지역 칩은 사건이 일어난 곳(발생지) 기준이며, 재판지가 서울인 민사 사건(#01·#03)은 상세 정보에 재판지를 함께 적습니다.</p>
+              <p class="guide-terms-note">※ 피의자 신상공개가 결정되지 않은 사건은 모두 <em>A씨</em>로 적고(공범·제3자는 B씨), 법적 신상정보 공개가 결정된 <span data-named-count>11</span>건만 실명을 씁니다. 지역 칩은 사건이 일어난 곳(발생지) 기준이며, 재판지가 서울인 민사 사건(#01·#03)은 상세 정보에 재판지를 함께 적습니다.</p>
             </div>
           </div>
         </details>
@@ -285,6 +285,7 @@
         <!-- ✊ 연대 행동 카드: 실제로 진행·검증된 연대만 표시 (다가오는 기일 보드 바로 위) -->
         <section class="solidarity-band" id="solidarity" aria-labelledby="solidarity-title">
           <h3 class="solidarity-title" id="solidarity-title"><span class="solidarity-icon" aria-hidden="true">✊</span>연대 행동</h3>
+          <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
           <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
           <p class="solidarity-guide">예정 공판 방청 연대는 아래 <a href="#upcoming-hearings">'다가오는 재판·선고 기일' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
         </section>
@@ -320,7 +321,7 @@
           <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
           <div class="chip-row" id="region-chips" data-label="지역" role="group" aria-label="지역 필터"></div>
           <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
-          <p class="chip-note" id="crime-type-note">※ 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 39건보다 큽니다.</p>
+          <p class="chip-note" id="crime-type-note">※ 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>44</span>건보다 큽니다.</p>
         </div>
 
         <div class="result-row">
@@ -344,6 +345,82 @@
           <span class="footnote-mark" aria-hidden="true">※</span>
           분류·표기 원칙과 용어는 위 <a href="#how-to-read" class="footnote-jump">'처음 오신 분께'</a>에서 확인할 수 있습니다.
         </p>
+
+        <!-- 정책·입법 동향 (접이식) -->
+        <details class="guide-box policy-box" id="policy-trends">
+          <summary class="guide-summary">
+            <span class="guide-badge">동향</span>
+            <span class="guide-title">정책·입법 동향 — 2026. 12. 22.~24. 확인</span>
+            <span class="guide-chevron" aria-hidden="true">▾</span>
+          </summary>
+          <div class="guide-body policy-body">
+            <p class="policy-note">※ 국회 의안정보시스템·성평등가족부·법무부 등 공식 발표와 보도자료 원문으로 확인한 내용만 정리했습니다. 발의·계류 중인 법안은 아직 확정된 제도가 아닙니다.</p>
+
+            <section class="policy-group" aria-labelledby="policy-legis-title">
+              <h3 class="policy-group-title" id="policy-legis-title">입법 동향 — 국회 발의</h3>
+              <ul class="policy-list">
+                <li>
+                  <strong>「친밀관계폭력범죄의 처벌 및 피해자 권리보장에 관한 특례법」 전부개정안</strong> <span class="policy-meta">가정폭력처벌법 전부개정 · 의안번호 2224093 · 2026. 12. 18. 손솔 의원 등 10인 · 소관 법제사법위원회(12. 21. 회부)</span>
+                  <span class="policy-desc">가정폭력·교제폭력 등 현재·과거의 친밀관계 폭력을 통합 규율하는 전부개정안. 비혼 동거·비동거 교제관계를 포함하고 교제 기간·동거·성관계를 필수요건으로 요구하지 않음, 강압적 통제·목조름·질식 행위 정의, 친밀관계폭력범죄에 대한 반의사불벌 규정 배제, 급박한 재발 위험을 현행범 체포 사유로, 접근금지 범위 확대·위치추적 전자장치 부착·피해자 동의 접근경보, 형사절차와 독립된 피해자보호명령·임시보호명령, 사망사건 검토체계. 입법예고 의견 2027. 1. 4.까지.</span>
+                  <a class="policy-src" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_81421ABBF2AB476880E4B40442B959" target="_blank" rel="noopener noreferrer">국회 의안정보(2224093) ↗</a>
+                </li>
+                <li>
+                  <strong>형사소송법 일부개정법률안 — 동일 피해자에 대한 재범 위험성을 독립 구속사유로 신설</strong> <span class="policy-meta">의안번호 2223459 · 2026. 12. 1. 양부남 의원 등 10인 · 소관 법제사법위원회</span>
+                  <span class="policy-desc">스토킹·교제폭력·가정폭력 등 관계성 범죄에서 도주·증거인멸 소명 부담을 줄이고, 동일 피해자에 대한 재범 위험성을 형사소송법 제70조 제1항 제4호의 독립 구속사유로 명시하는 내용(안 제70조 제1항 제4호 신설).</span>
+                  <a class="policy-src" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_12338A65CB4245A0B07623AA9979D3" target="_blank" rel="noopener noreferrer">국회 의안정보(2223459) ↗</a>
+                </li>
+                <li>
+                  <strong>형사소송법 일부개정법률안 — 재범 위험성·피해자 위해 가능성을 구속사유에 포함·조건부 석방제도 도입</strong> <span class="policy-meta">의안번호 2223473 · 2026. 12. 1. 서영교 의원 등 10인 · 소관 법제사법위원회</span>
+                  <span class="policy-desc">현행법상 '고려사항'인 재범 위험성과 피해자 등에 대한 위해 가능성을 구속사유에 포함하고, 구속영장 심사 단계에서 접근금지·위치추적 전자장치 부착 등의 조건을 붙여 석방하는 조건부 석방제도를 도입하는 내용(안 제70조 등).</span>
+                  <a class="policy-src" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9C3FA43D0D8344BE9422922BB04582" target="_blank" rel="noopener noreferrer">국회 의안정보(2223473) ↗</a>
+                </li>
+                <li>
+                  <strong>형사소송법 일부개정법률안 — 피해자·중요 참고인 위해 우려를 독립 구속사유로, 구속기간 연장</strong> <span class="policy-meta">2026. 12. 23. 곽규택 의원 대표발의</span>
+                  <span class="policy-desc">피해자와 중요 참고인 등의 생명·신체에 대한 중대한 위해 우려를 독립 구속사유로 명시. 기본 구속기간을 2개월→3개월로 늘리고, 3개월 단위 갱신(1심 1차례, 항소심·상고심 각 2차례)과 재범 위험성·피해자 위해 우려 등 특별한 필요성이 인정될 때 각 심급 3개월씩 2차례 추가 갱신을 허용(항소심·상고심 구속기간은 상소제기일부터 1년 초과 불가).</span>
+                  <a class="policy-src" href="https://www.fnnews.com/news/202612231131069544" target="_blank" rel="noopener noreferrer">보도(파이낸셜뉴스 2026. 12. 23.) ↗</a>
+                </li>
+              </ul>
+            </section>
+
+            <section class="policy-group" aria-labelledby="policy-moj-title">
+              <h3 class="policy-group-title" id="policy-moj-title">법무부 — 범죄피해자 지원 신속화 (2026. 12. 22.)</h3>
+              <ul class="policy-list">
+                <li>
+                  <strong>'24시간 지원' 연락체계·'원데이(1Day) 지원'</strong>
+                  <span class="policy-desc">공소청 「범죄피해자에 대한 경제적 지원 업무처리지침」을 개정해 치료비·생계비·긴급생활안정비·장례비·학자금 등 긴급한 경제적 지원은 24시간 내 지급 결정하고 결정 당일 지급. 이전비는 다음 날까지 결정 후 당일 지급. 야간·휴일에도 피해자국선변호사 선정이 가능하도록 전국 경찰·공소청 연락망을 구축하고, 경찰·공소청·범죄피해자지원센터·성평등가족부 등 지원기관을 잇는 '핫라인 연락망'과 안내서를 마련.</span>
+                  <a class="policy-src" href="https://www.newsis.com/view/NISX20261222_0003918933" target="_blank" rel="noopener noreferrer">뉴시스 2026. 12. 22. ↗</a>
+                  <a class="policy-src" href="https://www.lawissue.co.kr/view.php?ud=2026122210132860719a8c8bf58f_12" target="_blank" rel="noopener noreferrer">로이슈 2026. 12. 22. ↗</a>
+                </li>
+              </ul>
+            </section>
+
+            <section class="policy-group" aria-labelledby="policy-mogef-title">
+              <h3 class="policy-group-title" id="policy-mogef-title">성평등가족부 보도자료 (2026. 12. 22.~23.)</h3>
+              <ul class="policy-list">
+                <li>
+                  <strong>불법사이트 통합 대응 추진 실적·주요 성과 (12. 22.)</strong>
+                  <span class="policy-desc">운영자 검거·사이트 폐쇄에도 도메인을 바꿔 되살아나는 불법사이트를 추적해 태국 경찰과 공범 6명을 추가 검거(누적 운영자 41명·구속 19명, 76개 사이트 운영 중단). 해외 호스팅 18개사에 199개 사이트 호스팅 중단·삭제를 요청해 6개 사이트 폐쇄·성착취물 16,607건 삭제, 6,683개 사이트 접속 차단 완료. 활성화된 불법 음란사이트 31.9% 감소, 국내망 접속 가능 도메인 80.6% 감소. 아동·청소년 성착취물 유통 목적 불법사이트 개설죄를 신설하는 청소년성보호법 개정안이 12. 8. 법사위 통과, 원격접근수사 도입 등 7개 법안 발의.</span>
+                  <a class="policy-src" href="https://www.mogef.go.kr/nw/rpd/nw_rpd_s001d.do?bbtSn=711614&mid=news405" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
+                  <a class="policy-src" href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794948" target="_blank" rel="noopener noreferrer">정책브리핑 브리핑 ↗</a>
+                </li>
+                <li>
+                  <strong>구글 디지털성범죄 피해자 정보 유출 후속조치 이행현황 점검 (12. 22. 배포 · 12. 23. 제10차 관계기관 회의)</strong>
+                  <span class="policy-desc">플랫폼 사업자 책임성 강화를 위해 성폭력처벌법(업무상 취득 정보 유출 시 사업자 양벌규정)·전기통신사업법(피해자 신상정보 포함·신고 정보 제3자 제공 금지)·방송미디어통신위원회 설치법(신속심의 대상에 피해자 신상정보 포함) 등 3개 법률 7건의 개정안이 발의됨. 해외 플랫폼에서의 피해 정보 유출에 대비한 범정부 대응매뉴얼 추진(긴급 삭제·차단 우선 원칙, 사고 인지부터 해외 공조·재발 방지까지 단계별 표준 절차).</span>
+                  <a class="policy-src" href="https://www.mogef.go.kr/nw/rpd/nw_rpd_s001d.do?bbtSn=711613&mid=news405" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
+                  <a class="policy-src" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794928" target="_blank" rel="noopener noreferrer">정책브리핑 보도자료 ↗</a>
+                </li>
+                <li>
+                  <strong>2025년 특정성별영향평가 결과반영 주요 정책 개선안 권고 (12. 23.)</strong>
+                  <span class="policy-desc">4개 정책(사업장 위험성평가·직장 내 젠더폭력(스토킹) 예방·대응 체계·지역 청년 일자리 사업·보건소 지역주민 건강증진 사업) 개선 권고. 직장 내 스토킹은 여성폭력실태조사 직장 관련 문항 보완, 공공기관의 「스토킹 예방지침 표준안」 반영 점검, 고충상담원 업무매뉴얼·교육과정에 스토킹 대응·잠정조치 안내 포함, 고용노동부의 스토킹 피해 근로자 실업급여 수급자격 인정 기준 및 직장 내 성희롱·괴롭힘 조치 안내 명확화. 개선 권고 기관은 30일 안에 개선계획을 제출해야 함.</span>
+                  <a class="policy-src" href="https://www.mogef.go.kr/nw/rpd/nw_rpd_s001d.do?bbtSn=711616&mid=news405" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
+                  <a class="policy-src" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795154" target="_blank" rel="noopener noreferrer">정책브리핑 보도자료 ↗</a>
+                </li>
+              </ul>
+            </section>
+            <p class="policy-footnote">※ 위 동향은 사건 카드의 '사실(재판 기록)'과 구분되는 제도·입법 참고 자료입니다. 확인일 2026. 12. 24.</p>
+          </div>
+        </details>
+
 
         </div><!-- /panel-cases -->
 
@@ -405,6 +482,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261224-2" defer></script>
+  <script src="app.js?v=20261224-3" defer></script>
 </body>
 </html>

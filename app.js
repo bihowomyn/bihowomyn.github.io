@@ -357,6 +357,7 @@
       (tr.prosecution || []).forEach(function (x) { parts.push(x.stage, x.demand, x.note); });
       (tr.rulings || []).forEach(function (r) { parts.push(r.instance, r.result, (r.reasonSummary || []).join(" ")); });
       (tr.recordPoints || []).forEach(function (p) { parts.push(p.label, p.fact); });
+      (tr.separateProceedings || []).forEach(function (p) { parts.push(p.label, p.court, p.status, p.text); });
       (tr.commentary || []).forEach(function (x) { parts.push(x.label, x.text); });
       (tr.sources || []).forEach(function (src) { parts.push(src.outlet, src.title); });
     }
@@ -651,6 +652,25 @@
     return trialSection("기록 포인트", wrap, "trial-points-section");
   }
 
+  function buildSeparateProceedings(items, srcIndex) {
+    var wrap = el("div", { class: "trial-items trial-separate-items" });
+    (items || []).forEach(function (p) {
+      var head = el("div", { class: "trial-item-head" },
+        el("span", { class: "trial-item-label", text: p.label || "별도 재판" }),
+        el("span", { class: "party-tag", text: "본 사건과 별개" })
+      );
+      var item = el("div", { class: "trial-item trial-separate-item" }, head);
+      var sub = [p.dateText, p.court].filter(Boolean).join(" · ");
+      if (sub) item.appendChild(el("p", { class: "trial-item-sub", text: sub }));
+      if (p.status) item.appendChild(el("p", { class: "trial-separate-status", text: p.status }));
+      if (p.text) item.appendChild(el("p", { class: "trial-item-text", text: p.text }));
+      var sl = srcLine(p.sources, srcIndex);
+      if (sl) item.appendChild(sl);
+      wrap.appendChild(item);
+    });
+    return trialSection("별도 재판 — 본 사건 혐의와 분리", wrap, "trial-separate-section trial-fact-section");
+  }
+
   function buildCommentary(commentary) {
     var wrap = el("div", { class: "trial-items trial-opinion-items" });
     (commentary || []).forEach(function (x) {
@@ -697,6 +717,7 @@
       body.appendChild(buildRulings(tr.rulings, tr.rulingsStatusNote, srcIndex));
     }
     if (tr.recordPoints && tr.recordPoints.length) body.appendChild(buildRecordPoints(tr.recordPoints, srcIndex));
+    if (tr.separateProceedings && tr.separateProceedings.length) body.appendChild(buildSeparateProceedings(tr.separateProceedings, srcIndex));
     if (tr.commentary && tr.commentary.length) body.appendChild(buildCommentary(tr.commentary));
     if (tr.policyImplications && tr.policyImplications.length) body.appendChild(buildPolicy(tr.policyImplications));
     if (tr.sources && tr.sources.length) body.appendChild(buildTrialSources(tr.sources));
@@ -1128,6 +1149,77 @@
     );
   }
 
+  /* ✊ 연대 행동 밴드 — 진행 중(모집 중)인 연대만 눈에 띄게 표시 */
+  function daysUntilKST(iso) {
+    if (!iso) return null;
+    var today = todayKST();
+    var a = Date.parse(today + "T00:00:00Z");
+    var b = Date.parse(String(iso).slice(0, 10) + "T00:00:00Z");
+    if (isNaN(a) || isNaN(b)) return null;
+    return Math.round((b - a) / 86400000);
+  }
+
+  function ddayLabel(iso) {
+    var n = daysUntilKST(iso);
+    if (n === null) return "";
+    if (n > 0) return "D-" + n;
+    if (n === 0) return "D-DAY";
+    return "D+" + Math.abs(n);
+  }
+
+  function renderSolidarityBand() {
+    if (!els.solidarityActions) return;
+    var today = todayKST();
+    var actions = state.solidarity.filter(function (it) {
+      if (it.status !== "모집 중") return false;
+      if (it.deadline && String(it.deadline) < today) return false;
+      return true;
+    });
+    els.solidarityActions.replaceChildren();
+    if (!actions.length) {
+      els.solidarityActions.hidden = true;
+      if (els.solidarityEmpty) els.solidarityEmpty.hidden = false;
+      return;
+    }
+    if (els.solidarityEmpty) els.solidarityEmpty.hidden = true;
+    els.solidarityActions.hidden = false;
+    actions.forEach(function (it) {
+      var dl = ddayLabel(it.deadline);
+      var head = el("div", { class: "sa-head" },
+        el("span", { class: "sa-badge", text: "모집 중" }),
+        dl ? el("span", { class: "sa-dday", text: dl }) : null,
+        it.deadlineText ? el("span", { class: "sa-deadline", text: it.deadlineText }) : null
+      );
+      var body = el("div", { class: "sa-body" },
+        head,
+        el("p", { class: "sa-title", text: it.title }),
+        el("p", { class: "sa-desc", text: it.summary || "" })
+      );
+      var foot = el("div", { class: "sa-foot" });
+      (it.relatedCases || []).forEach(function (n) {
+        foot.appendChild(el("button", {
+          type: "button",
+          class: "sa-case-btn",
+          "data-case-jump-band": String(n),
+          "aria-label": "#" + pad2(n) + " 사건 카드로 이동"
+        }, "#" + pad2(n) + " 사건 보기"));
+      });
+      if (it.link && it.link.url) {
+        foot.appendChild(el("a", {
+          class: "sa-link",
+          href: it.link.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          "aria-label": (it.link.label || "원문") + "에서 확인 (새 창)"
+        }, (it.link.label || "원문") + "에서 확인 ↗"));
+      }
+      els.solidarityActions.appendChild(el("article", {
+        class: "solidarity-action",
+        "data-band-id": it.id || ""
+      }, body, foot));
+    });
+  }
+
   function renderSolidarity() {
     if (!els.solList) return;
     if (state.solFailed) {
@@ -1477,6 +1569,15 @@
     if (els.solResetInline) els.solResetInline.addEventListener("click", resetSolidarityFilters);
     if (els.solReset) els.solReset.addEventListener("click", resetSolidarityFilters);
 
+    /* ✊ 연대 행동 밴드 — 관련 사건 카드로 이동 */
+    if (els.solidarityActions) {
+      els.solidarityActions.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-case-jump-band]") : null;
+        if (!btn) return;
+        jumpToCase(btn.dataset.caseJumpBand);
+      });
+    }
+
     /* 사건 카드 상세 — 연관 연대 활동 링크 */
     if (els.list) {
       els.list.addEventListener("click", function (ev) {
@@ -1555,6 +1656,8 @@
     els.solEmpty = $("#sol-empty");
     els.solReset = $("#sol-reset");
     els.solResetInline = $("#sol-reset-inline");
+    els.solidarityActions = $("#solidarity-actions");
+    els.solidarityEmpty = $("#solidarity .solidarity-empty");
 
     bindEvents();
     /* details 토글 시 카드에 상태 클래스를 반영 (:has 미지원 브라우저 대체) */
@@ -1569,12 +1672,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-1", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-1", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -1616,9 +1719,16 @@
           els.updatedDate.textContent = data.meta.updatedText || data.meta.updatedAt;
         }
 
+        var namedCount = cases.filter(function (c) {
+          return caseType(c) === "criminal" && String((c.suspect || {}).name || "").indexOf("A씨") === -1;
+        }).length;
+        $$("[data-named-count]").forEach(function (n) { n.textContent = String(namedCount); });
+        $$("[data-total-count]").forEach(function (n) { n.textContent = String(cases.length); });
+
         renderHearingBoard();
         render();
         renderSolidarity();
+        renderSolidarityBand();
         showView(state.view);
         document.documentElement.dataset.archiveReady = "1";
       })
