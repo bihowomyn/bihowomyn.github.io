@@ -192,7 +192,7 @@ i { font-style: normal; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.18; min-width: 0; }
 .brand-name { font-family: var(--font-serif); font-weight: 900; font-size: 16px; letter-spacing: .01em; white-space: nowrap; }
 .brand-hanja { font-size: 13px; font-weight: 700; opacity: .72; margin-left: 2px; }
-.brand-sub { font-size: 11px; font-weight: 500; letter-spacing: .03em; color: rgba(255, 255, 255, .62); white-space: nowrap; }
+.brand-sub { font-size: 11px; font-weight: 600; letter-spacing: .03em; color: var(--text-secondary); white-space: nowrap; }
 
 .site-nav { display: flex; align-items: center; gap: 26px; }
 .site-nav a {
@@ -460,6 +460,7 @@ i { font-style: normal; }
   margin-bottom: 10px;
 }
 .kicker--light { color: #B9AEFF; }
+.section-head h1,
 .section-head h2 {
   font-family: var(--font-serif);
   font-weight: 900;

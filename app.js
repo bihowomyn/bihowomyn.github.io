@@ -1846,12 +1846,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-8", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-9", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-8", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-9", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
