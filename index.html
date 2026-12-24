@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261224-3">
+  <link rel="stylesheet" href="styles.css?v=20261224-4">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -33,7 +33,6 @@
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
         <a href="#about">소개</a>
-        <a href="#activities">활동</a>
         <a href="#archive">사건 아카이브</a>
         <a href="#notice">연대·문의</a>
       </nav>
@@ -56,9 +55,7 @@
     <section class="notice-bar" id="notice" role="note" aria-label="업데이트·기록 원칙·제보 안내">
       <div class="container notice-inner">
         <div class="notice-row notice-meta">
-          <span class="notice-item"><strong>업데이트</strong> 매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트</span>
-          <span class="notice-dot" aria-hidden="true">·</span>
-          <span class="notice-item"><strong>최종 갱신</strong> <time datetime="2026-12-24">2026. 12. 24.(목)</time></span>
+          <span class="notice-item"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-24">2026. 12. 24.(목)</time></span>
         </div>
         <p class="notice-row notice-principle">
           <strong class="notice-key">기록 원칙</strong>
@@ -115,45 +112,6 @@
       </div>
     </section>
 
-    <!-- 활동 -->
-    <section class="activities" id="activities" aria-labelledby="activities-title">
-      <div class="container">
-        <h2 class="sr-only" id="activities-title">비호의 활동</h2>
-        <div class="activity-grid">
-          <article class="activity-card">
-            <div class="activity-top">
-              <span class="activity-num">01</span>
-              <span class="activity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 6a3.5 3.5 0 0 0 6 0L5 7z"/><path d="M19 7l-3 6a3.5 3.5 0 0 0 6 0l-3-6z"/><path d="M8 21h8"/></svg>
-              </span>
-            </div>
-            <h3>사법감시 · 재판 방청</h3>
-            <p>법정에서 오가는 발언과 공판의 진행을 방청으로 기록하고, 피해자 곁을 지키는 연대로 사법 절차를 지켜봅니다.</p>
-          </article>
-          <article class="activity-card">
-            <div class="activity-top">
-              <span class="activity-num">02</span>
-              <span class="activity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 3v4"/><path d="M12 17v4"/><path d="M3 12h4"/><path d="M17 12h4"/></svg>
-              </span>
-            </div>
-            <h3>사건 모니터링</h3>
-            <p>가정폭력·성폭력·스토킹·교제폭력 등 여성폭력과 일면식 없는 남성에 의한 여성대상 살인·살인미수·중상해 등 가해사건을 기록하고, 수사와 재판의 진행 단계를 추적합니다.</p>
-          </article>
-          <article class="activity-card">
-            <div class="activity-top">
-              <span class="activity-num">03</span>
-              <span class="activity-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M14 8l2 2"/><path d="M13 4h7v7"/></svg>
-              </span>
-            </div>
-            <h3>엄벌탄원 연대</h3>
-            <p>선고를 앞둔 여성폭력 사건의 엄벌을 촉구하는 탄원서 서명에 동참하고, 성평등한 세상을 위한 목소리를 모읍니다.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- 아카이브 -->
     <section class="archive" id="archive" aria-labelledby="archive-title">
       <div class="container">
@@ -168,21 +126,9 @@
           </div>
           <p class="updated">
             <span class="updated-dot" aria-hidden="true"></span>
-            <span>매일 오전 11:00 ~ 12:00 (KST) 점검·업데이트 · 최종 확인 <time id="updated-date" datetime="2026-12-24">2026. 12. 24.(목)</time></span>
+            <span><strong class="updated-key">최종 갱신</strong> <time id="updated-date" data-updated-date datetime="2026-12-24">2026. 12. 24.(목)</time></span>
           </p>
         </header>
-
-        <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 -->
-        <div class="view-tabs" role="tablist" aria-label="아카이브 보기 전환">
-          <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
-            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">44</span>
-          </button>
-          <button class="view-tab" type="button" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-solidarity" data-view="solidarity" tabindex="-1">
-            <span class="view-tab-label">연대 기록</span><span class="view-tab-count" data-tab-count="solidarity">96</span>
-          </button>
-        </div>
-
-        <div class="view-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
 
         <!-- 처음 오신 분께 — 보는 법 (기본 접힘) -->
         <details class="guide-box" id="how-to-read">
@@ -248,6 +194,21 @@
             </div>
           </div>
         </details>
+
+        <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 동향 -->
+        <div class="view-tabs" role="tablist" aria-label="아카이브 보기 전환">
+          <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
+            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">44</span>
+          </button>
+          <button class="view-tab" type="button" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-solidarity" data-view="solidarity" tabindex="-1">
+            <span class="view-tab-label">연대 기록</span><span class="view-tab-count" data-tab-count="solidarity">96</span>
+          </button>
+          <button class="view-tab" type="button" role="tab" id="tab-policy" aria-selected="false" aria-controls="panel-policy" data-view="policy" tabindex="-1">
+            <span class="view-tab-label">정책·입법 동향</span><span class="view-tab-count" data-tab-count="policy">8</span>
+          </button>
+        </div>
+
+        <div class="view-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
 
         <!-- 2단 요약 스트립 (클릭 시 해당 필터로 바로 이동) -->
         <div class="summary-strip" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
@@ -345,9 +306,51 @@
           <span class="footnote-mark" aria-hidden="true">※</span>
           분류·표기 원칙과 용어는 위 <a href="#how-to-read" class="footnote-jump">'처음 오신 분께'</a>에서 확인할 수 있습니다.
         </p>
+        </div><!-- /panel-cases -->
 
+        <!-- 연대 기록 뷰 -->
+        <div class="view-panel view-panel--solidarity" id="panel-solidarity" role="tabpanel" aria-labelledby="tab-solidarity" hidden>
+          <p class="sol-lead">
+            비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록(X·인스타그램·외부 보도)으로 확인된 범위에서 모았습니다.
+            유형이 겹치는 활동은 여러 유형에 함께 셉니다.
+          </p>
+
+          <div class="sol-summary" id="sol-summary" aria-label="연대 활동 유형별 요약 · 클릭하면 해당 유형으로 이동"></div>
+          <p class="sol-summary-note">공개 기록 확인분 (2024.08~) · 중복 유형 포함</p>
+
+          <div class="subfilters sol-filters">
+            <div class="chip-row" id="sol-year-chips" data-label="연도" role="group" aria-label="연대 활동 연도 필터"></div>
+            <div class="chip-row" id="sol-type-chips" data-label="유형" role="group" aria-label="연대 활동 유형 필터"></div>
+            <div class="chip-row" id="sol-case-chips" data-label="선택한 사건" role="group" aria-label="선택한 사건 필터" hidden></div>
+          </div>
+
+          <div class="result-row">
+            <p class="result-line" id="sol-result-line" role="status" aria-live="polite">연대 기록을 불러오는 중…</p>
+            <button class="reset-filters-inline" id="sol-reset-inline" type="button" hidden>↺ 필터 초기화</button>
+          </div>
+
+          <div class="sol-list" id="sol-list"></div>
+
+          <div class="empty-state" id="sol-empty" hidden>
+            <p class="empty-title">조건에 맞는 연대 활동이 없습니다.</p>
+            <p class="empty-desc">다른 연도나 유형을 선택해 보세요.</p>
+            <button class="btn btn-outline" type="button" id="sol-reset">검색·필터 초기화</button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">이 목록은 JavaScript로 <code>data/solidarity.json</code>의 활동을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p>
+          </noscript>
+
+          <p class="archive-footnote">
+            <span class="footnote-mark" aria-hidden="true">※</span>
+            연대 기록은 비호의 X·인스타그램 공개 기록과 외부 보도로 확인된 활동만 싣고, 확인되지 않은 내용은 넣지 않습니다. 날짜는 게시·진행일 기준이며, 원문 링크가 확인되지 않은 항목은 그대로 표시했습니다.
+          </p>
+        </div><!-- /panel-solidarity -->
+
+        <!-- 정책·입법 동향 뷰 -->
+        <div class="view-panel view-panel--policy" id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" hidden>
         <!-- 정책·입법 동향 (접이식) -->
-        <details class="guide-box policy-box" id="policy-trends">
+        <details class="guide-box policy-box" id="policy-trends" open>
           <summary class="guide-summary">
             <span class="guide-badge">동향</span>
             <span class="guide-title">정책·입법 동향 — 2026. 12. 22.~24. 확인</span>
@@ -420,48 +423,7 @@
             <p class="policy-footnote">※ 위 동향은 사건 카드의 '사실(재판 기록)'과 구분되는 제도·입법 참고 자료입니다. 확인일 2026. 12. 24.</p>
           </div>
         </details>
-
-
-        </div><!-- /panel-cases -->
-
-        <!-- 연대 기록 뷰 -->
-        <div class="view-panel view-panel--solidarity" id="panel-solidarity" role="tabpanel" aria-labelledby="tab-solidarity" hidden>
-          <p class="sol-lead">
-            비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록(X·인스타그램·외부 보도)으로 확인된 범위에서 모았습니다.
-            유형이 겹치는 활동은 여러 유형에 함께 셉니다.
-          </p>
-
-          <div class="sol-summary" id="sol-summary" aria-label="연대 활동 유형별 요약 · 클릭하면 해당 유형으로 이동"></div>
-          <p class="sol-summary-note">공개 기록 확인분 (2024.08~) · 중복 유형 포함</p>
-
-          <div class="subfilters sol-filters">
-            <div class="chip-row" id="sol-year-chips" data-label="연도" role="group" aria-label="연대 활동 연도 필터"></div>
-            <div class="chip-row" id="sol-type-chips" data-label="유형" role="group" aria-label="연대 활동 유형 필터"></div>
-            <div class="chip-row" id="sol-case-chips" data-label="선택한 사건" role="group" aria-label="선택한 사건 필터" hidden></div>
-          </div>
-
-          <div class="result-row">
-            <p class="result-line" id="sol-result-line" role="status" aria-live="polite">연대 기록을 불러오는 중…</p>
-            <button class="reset-filters-inline" id="sol-reset-inline" type="button" hidden>↺ 필터 초기화</button>
-          </div>
-
-          <div class="sol-list" id="sol-list"></div>
-
-          <div class="empty-state" id="sol-empty" hidden>
-            <p class="empty-title">조건에 맞는 연대 활동이 없습니다.</p>
-            <p class="empty-desc">다른 연도나 유형을 선택해 보세요.</p>
-            <button class="btn btn-outline" type="button" id="sol-reset">검색·필터 초기화</button>
-          </div>
-
-          <noscript>
-            <p class="noscript-note">이 목록은 JavaScript로 <code>data/solidarity.json</code>의 활동을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p>
-          </noscript>
-
-          <p class="archive-footnote">
-            <span class="footnote-mark" aria-hidden="true">※</span>
-            연대 기록은 비호의 X·인스타그램 공개 기록과 외부 보도로 확인된 활동만 싣고, 확인되지 않은 내용은 넣지 않습니다. 날짜는 게시·진행일 기준이며, 원문 링크가 확인되지 않은 항목은 그대로 표시했습니다.
-          </p>
-        </div><!-- /panel-solidarity -->
+        </div><!-- /panel-policy -->
       </div>
     </section>
 
@@ -482,6 +444,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261224-3" defer></script>
+  <script src="app.js?v=20261224-4" defer></script>
 </body>
 </html>

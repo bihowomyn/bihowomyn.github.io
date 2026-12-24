@@ -1299,9 +1299,9 @@
     renderSolidarity();
   }
 
-  /* 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 */
+  /* 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 동향 */
   function showView(view) {
-    if (view !== "cases" && view !== "solidarity") view = "cases";
+    if (view !== "cases" && view !== "solidarity" && view !== "policy") view = "cases";
     state.view = view;
     $$(".view-tab").forEach(function (tab) {
       var on = tab.dataset.view === view;
@@ -1311,6 +1311,7 @@
     });
     if (els.panelCases) els.panelCases.hidden = view !== "cases";
     if (els.panelSolidarity) els.panelSolidarity.hidden = view !== "solidarity";
+    if (els.panelPolicy) els.panelPolicy.hidden = view !== "policy";
   }
 
   function openSolidarityView() {
@@ -1510,18 +1511,23 @@
       });
     }
 
-    /* 상위 메인 전환 탭 */
+    /* 상위 메인 전환 탭 (사건 아카이브 · 연대 기록 · 정책·입법 동향) */
     $$(".view-tab").forEach(function (tab) {
       tab.addEventListener("click", function () {
-        if (tab.dataset.view === "solidarity") openSolidarityView();
+        var view = tab.dataset.view;
+        if (view === "solidarity") openSolidarityView();
+        else if (view === "policy") showView("policy");
         else showView("cases");
       });
       tab.addEventListener("keydown", function (ev) {
-        if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+        if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight" && ev.key !== "Home" && ev.key !== "End") return;
         ev.preventDefault();
         var tabs = $$(".view-tab");
         var i = tabs.indexOf(tab);
-        var next = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        var next;
+        if (ev.key === "Home") next = tabs[0];
+        else if (ev.key === "End") next = tabs[tabs.length - 1];
+        else next = tabs[(i + (ev.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
         if (next) { next.focus(); next.click(); }
       });
     });
@@ -1636,7 +1642,7 @@
     els.searchInput = $("#search-input");
     els.searchClear = $("#search-clear");
     els.resetFilters = $("#reset-filters");
-    els.updatedDate = $("#updated-date");
+    els.updatedDates = $$("[data-updated-date]");
     els.stageChips = $("#stage-chips");
     els.yearChips = $("#year-chips");
     els.regionChips = $("#region-chips");
@@ -1647,6 +1653,7 @@
     els.hearingBoardCount = $("#hearing-board-count");
     els.panelCases = $("#panel-cases");
     els.panelSolidarity = $("#panel-solidarity");
+    els.panelPolicy = $("#panel-policy");
     els.solSummary = $("#sol-summary");
     els.solYearChips = $("#sol-year-chips");
     els.solTypeChips = $("#sol-type-chips");
@@ -1658,6 +1665,10 @@
     els.solResetInline = $("#sol-reset-inline");
     els.solidarityActions = $("#solidarity-actions");
     els.solidarityEmpty = $("#solidarity .solidarity-empty");
+
+    /* 정책·입법 동향 탭 건수 = 실제 렌더된 동향 항목 수 */
+    var policyCount = $$("#policy-trends .policy-list > li").length;
+    $$('[data-tab-count="policy"]').forEach(function (n) { n.textContent = String(policyCount); });
 
     bindEvents();
     /* details 토글 시 카드에 상태 클래스를 반영 (:has 미지원 브라우저 대체) */
@@ -1672,12 +1683,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261224-3", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261224-4", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261224-3", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261224-4", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -1714,9 +1725,11 @@
         });
         state.solidarity = solItems;
 
-        if (data.meta && data.meta.updatedAt && els.updatedDate) {
-          els.updatedDate.setAttribute("datetime", data.meta.updatedAt);
-          els.updatedDate.textContent = data.meta.updatedText || data.meta.updatedAt;
+        if (data.meta && data.meta.updatedAt && els.updatedDates && els.updatedDates.length) {
+          els.updatedDates.forEach(function (t) {
+            t.setAttribute("datetime", data.meta.updatedAt);
+            t.textContent = data.meta.updatedText || data.meta.updatedAt;
+          });
         }
 
         var namedCount = cases.filter(function (c) {
