@@ -8,7 +8,7 @@
 - 공식 X: [@biho_womyn](https://x.com/biho_womyn)
 - 공식 인스타그램: [@biho_womyn](https://www.instagram.com/biho_womyn)
 - 이메일 · 사실 정정·비공개 요청: biho240816@gmail.com
-- 업데이트: 최종 확인 2026. 12. 24.(목) (상단 안내 바·하단 푸터 표기 · `data-updated-date`로 `data/cases.json`의 `updatedAt`/`updatedText` 연동)
+- 업데이트: 최종 확인 2026. 12. 25.(금) (상단 안내 바·하단 푸터 표기 · `data-updated-date`로 `data/cases.json`의 `updatedAt`/`updatedText` 연동)
 - 성격: 정적 사이트(HTML/CSS/JS) — GitHub Pages(`main` 브랜치 `/`) 자동 게시, 서버·빌드 과정 없음
 
 ## 폴더 구조
@@ -93,6 +93,11 @@ python3 -m http.server 8000
 - `#24` 장윤기: 범행 직후 '둔기'·'기절놀이' 검색·경찰관 통화 녹음 압수영장 검토(보도 출처) 보강, 수사팀 별도 재판(2027. 1. 8. 선고 예정) 분리 병기.
 - `"8건만 실명"` 하드코딩 제거 → `cases.json` 연동 동적 건수.
 - 「정책·입법 동향」 접이식 섹션 신설(국회 발의 법안 4건·법무부 원데이 지원·성평등가족부 보도자료 3건, 공식 링크 포함).
+
+## 2026-12-25 반영 — #34·#35 구속기소
+- `#34` 세종 소담동 스토킹 보복 페미사이드(김건학)·`#35` 대전 서구 도안동 강도살인(지성오)을 수사 중 → 재판 중으로 갱신(대전지방공소청 2026. 12. 24. 구속기소, 연합뉴스 원문 2건 확인).
+- 두 건 모두 `phase`/`processStage` trial, `phaseLabel`/`processStageLabel` 재판 중, `stageLabel` `구속기소(2026. 12. 24.) · 1심 공판 기일 미정`, `displaySubtitle` (재판 중 · 확정 전 무죄), `suspect.role` 피고인, 타임라인 `피고인 구속기소`(2026. 12. 24.) done, 요약 1줄·근거 보도 1건씩 추가, `verifiedAt` 2026-12-25.
+- `meta` 갱신일 2026-12-25·`processStageCounts` 재판 중 16·수사 중 9. 캐시 버스팅 `v=20261225-1`(CSS·JS·cases.json·solidarity.json 4곳).
 
 ## 2026-12-24 반영 (5차 · 개편)
 - 상단 `01~03` 활동 소개 섹션 제거(헤더 내비의 `활동` 링크 포함). `#about` 히어로는 유지.
