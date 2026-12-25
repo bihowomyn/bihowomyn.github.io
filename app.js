@@ -458,13 +458,18 @@
     }
     sources.forEach(function (src, i) {
       if (i > 0) wrap.appendChild(el("span", { class: "source-sep", "aria-hidden": "true", text: "·" }));
-      wrap.appendChild(el("a", {
-        href: src.url,
-        target: "_blank",
-        rel: "noopener noreferrer",
-        title: src.title || src.outlet,
-        "aria-label": (src.outlet || "보도") + " " + (src.date || "") + " " + (src.title || "") + " (새 창)"
-      }, (src.outlet || "보도") + (src.date ? " " + src.date : "") + " ↗"));
+      var label = (src.outlet || "보도") + (src.date ? " " + src.date : "");
+      if (src.url) {
+        wrap.appendChild(el("a", {
+          href: src.url,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          title: src.title || src.outlet,
+          "aria-label": (src.outlet || "보도") + " " + (src.date || "") + " " + (src.title || "") + " (새 창)"
+        }, label + " ↗"));
+      } else {
+        wrap.appendChild(el("span", { class: "source-plain", title: src.title || src.outlet }, label));
+      }
     });
     return wrap;
   }
@@ -797,7 +802,7 @@
      2026-12-25 시안: 상단 「판결의 의미」 박스 + 재판 기록 안 사법감시 관점(commentary)을
      이 한 곳으로 통합합니다. 공개된 사실 영역(타임라인·재판 기록)과 분리된 의견 섹션이며,
      법원의 공식 판단이 아님을 안내 줄로 밝힙니다.
-     - data["justiceView"].opinion 이 있으면 그것이 대표 의견(#21 류상현 님 문구),
+     - data["justiceView"].opinion 이 있으면 그것이 대표 의견(#21 운영진 문구),
        없으면 meaning.assessment(판결 평가 · 남은 과제)를 대표 의견으로 씁니다.
      - meaning.solidarity가 있으면 같은 섹션 안에 「비호 연대 · 요구」로 함께 표시합니다.
      - trialRecord.commentary 항목은 '함께 기록할 감시 지점'으로 아래에 붙입니다.
@@ -2107,12 +2112,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261225-7", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261225-8", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261225-7", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261225-8", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();

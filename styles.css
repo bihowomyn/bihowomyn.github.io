@@ -920,6 +920,7 @@ i { font-style: normal; }
   transition: color .16s ease, border-color .16s ease;
 }
 .source-list a:hover { color: var(--violet-dark); border-color: var(--violet); }
+.source-list .source-plain { color: var(--ink-2); font-weight: 600; padding-bottom: 1px; }
 .source-sep { margin: 0 8px; color: var(--line-2); }
 .verified { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
@@ -1927,7 +1928,7 @@ i { font-style: normal; }
 }
 
 /* ==========================================================================
-   2026-12-23 통깨 주황 컬러 시스템 · 비호 공식 로고
+   2026-12-23 공식 주황 컬러 시스템 · 비호 공식 로고
    ========================================================================== */
 :root {
   --bg: #FAF7F2;
