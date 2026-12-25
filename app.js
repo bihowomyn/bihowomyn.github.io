@@ -1044,6 +1044,10 @@
     $$('[data-metric-total]').forEach(function (n) { n.textContent = String(state.cases.length); });
     $$('[data-metric-warning="official-report"]').forEach(function (n) { n.textContent = String(official); });
     $$('[data-metric-warning="criminal-disposition"]').forEach(function (n) { n.textContent = String(disposition); });
+    var boundaryCount = categoryCounts["boundary-homicide"] || 0;
+    var boundaryDeath = (meta.femicideSummary && meta.femicideSummary.boundaryFemaleDeath) || 0;
+    $$('[data-metric-count="boundary-homicide"]').forEach(function (n) { n.textContent = String(boundaryCount); });
+    $$('[data-metric-count="boundary-female-death"]').forEach(function (n) { n.textContent = String(boundaryDeath); });
 
     var order = Array.isArray(meta.femicideCategoryOrder) && meta.femicideCategoryOrder.length
       ? meta.femicideCategoryOrder
@@ -2048,12 +2052,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261225-2", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261225-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261225-2", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261225-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
