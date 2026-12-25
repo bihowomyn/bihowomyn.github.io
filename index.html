@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261225-8">
+  <link rel="stylesheet" href="styles.css?v=20261226-1">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -54,7 +54,7 @@
     <section class="notice-bar" id="notice" role="note" aria-label="업데이트·기록 원칙·제보 안내">
       <div class="container notice-inner">
         <div class="notice-row notice-meta">
-          <span class="notice-item"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-25">2026. 12. 25.(금)</time></span>
+          <span class="notice-item"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-26">2026. 12. 26.(토)</time></span>
         </div>
         <p class="notice-row notice-principle">
           <strong class="notice-key">기록 원칙</strong>
@@ -153,8 +153,8 @@
                   <dd>재판 전 조사받는 사람<strong>(피의자)</strong> / 재판받는 사람<strong>(피고인)</strong></dd>
                 </div>
                 <div class="guide-term">
-                  <dt>비친밀 폭력(경계)</dt>
-                  <dd>성별 동기가 확인되지 않은 비친밀 폭력. 여성 표적 등 젠더 맥락이 확인되면 해설에 적습니다.</dd>
+                  <dt>관계 기준 3분류</dt>
+                  <dd>가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나눕니다. 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 두고, 생존자 방어·형사화와 민사·국가·기관 책임은 따로 둡니다.</dd>
                 </div>
               </dl>
             </details>
@@ -214,7 +214,7 @@
           </div>
         </div>
 
-        <!-- 페미사이드 지표 3종 · 유형별 집계 (접이식 패널, 2026-12-24 통일 기준) -->
+        <!-- 페미사이드 지표 3종 · 관계 기준 유형별 집계 (접이식 패널, 2026-12-26 관계 기준 3분류) -->
         <section class="metric-strip" id="metric-strip" aria-label="페미사이드 지표 요약">
           <div class="metric-row" role="group" aria-label="핵심 지표 필터">
             <button class="metric-item metric-item--homicide" type="button" data-metric-filter="female-homicide" aria-pressed="false" title="여성살해(사망) 사건만 보기">
@@ -234,13 +234,13 @@
             <summary class="sr-only">유형별 집계 상세 보기</summary>
             <div class="metric-panel">
               <div class="metric-panel-head">
-                <h3 class="metric-panel-title">7개 유형별 집계</h3>
+                <h3 class="metric-panel-title">관계 기준 6개 유형별 집계</h3>
                 <span class="metric-total">합계 <strong data-metric-total>0</strong>건</span>
               </div>
-              <ul class="metric-bars" id="metric-bars" aria-label="7개 배타 유형별 사건 수"></ul>
+              <ul class="metric-bars" id="metric-bars" aria-label="관계 기준 6개 배타 유형별 사건 수"></ul>
+              <p class="metric-relation-note"><strong>관계 기준 3분류</strong> — 가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나누고, 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 둡니다. <strong>생존자 방어·형사화</strong>, <strong>민사·국가·기관 책임</strong>은 관계와 별개의 예외 범주입니다.</p>
               <p class="metric-warning-note"><strong>전조 확인 <span data-metric-count="warning">0</span>건</strong> — 공식 신고·보호조치 <span data-metric-warning="official-report">0</span>건 + 형사처분·징계 <span data-metric-warning="criminal-disposition">0</span>건</p>
-              <p class="metric-boundary-note"><strong>젠더 맥락 검토 중 살해 <span data-metric-count="boundary-female-death">4</span>건</strong> — ‘그 밖의 살해 — 젠더 맥락 검토’ <span data-metric-count="boundary-homicide">5</span>건 가운데 여성이 숨진 사건입니다. 젠더폭력 맥락을 검토하는 단계라 위 ‘여성살해(사망)’ 수치에는 넣지 않았습니다.</p>
-              <p class="metric-policy-note">비호는 사망이 발생한 젠더 기반 여성살해만 제목에 ‘페미사이드’로 표기하고, 생존 미수는 ‘살인미수’로 적습니다. 강도·시비 등 경계 사건도 확인된 사실을 바탕으로 젠더폭력 맥락을 함께 살핍니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다.</p>
+              <p class="metric-policy-note">비호는 사망이 발생한 여성살해만 제목에 ‘페미사이드’로 표기하고, 생존 미수는 ‘살인미수’로 적습니다. 관계 분류는 공개 보도로 확인된 가해자와 피해자의 관계를 기준으로 합니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다.</p>
             </div>
           </details>
         </section>
@@ -284,7 +284,7 @@
           <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
           <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
           <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
-          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>45</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
+          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 위 ‘유형별 집계’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>45</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
         </div>
 
         <div class="result-row">
@@ -738,7 +738,7 @@
         </div>
       </div>
       <div class="footer-meta">
-        <p class="footer-updated">최종 확인 <time id="updated-date" data-updated-date datetime="2026-12-25">2026. 12. 25.(금)</time></p>
+        <p class="footer-updated">최종 확인 <time id="updated-date" data-updated-date datetime="2026-12-26">2026. 12. 26.(토)</time></p>
         <p class="footer-copy">© 2026 비호(庇護) : 비혼호남여성모임</p>
       </div>
     </div>
@@ -746,6 +746,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261225-8" defer></script>
+  <script src="app.js?v=20261226-1" defer></script>
 </body>
 </html>

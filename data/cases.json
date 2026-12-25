@@ -2,15 +2,15 @@
   "meta": {
     "site": "비혼호남여성모임 비호 (@biho_womyn)",
     "archive": "비호(庇護) · 사법감시 아카이브",
-    "updatedAt": "2026-12-25",
-    "updatedText": "2026. 12. 25.(금)",
+    "updatedAt": "2026-12-26",
+    "updatedText": "2026. 12. 26.(토)",
     "updateWindow": "매일 점검·업데이트",
     "officialX": "https://x.com/biho_womyn",
     "officialInstagram": "https://www.instagram.com/biho_womyn",
     "officialEmail": "biho240816@gmail.com",
     "correctionEmail": "biho240816@gmail.com",
     "legalNotice": "공익적 사법감시 목적 · 공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 사실 정정·비공개 요청: biho240816@gmail.com",
-    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 2026. 12. 24. 2단 명명·6권역·쉬운 말 개편을 반영했다. 2026. 12. 24. 신규 사건 6건(#40~#45)과 #24·#28 보강을 반영했다. 2026. 12. 25. #34·#35 구속기소를 반영해 '수사 중'에서 '재판 중'으로 갱신했다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)'으로 적는다. 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 사건만 실명을 유지하고, 공개 결정이 없거나 익명으로 보호하는 사건은 A씨로 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 법원 재판 사건번호는 공개 보도·판결에서 확인되는 경우에도 홈페이지에는 싣지 않는다. 형사사건은 processStage(수사 중·재판 중·선고(확정 전)·최종 확정)와 incidentYear(발생 연도)로 분류한다. 발생일이 확인되지 않는 사건은 보도·인지 시점의 연도로 넣되, 사건 카드에 '발생일 미상'과 보도·인지 시점을 함께 적는다(예: #36 여수 중학생 딥페이크 — 발생일 미상 · 보도·인지 2026. 12. 11., incidentYear 2026). 지역(region)은 사건이 일어난 곳으로 강원권(원주)·수도권(서울·경기·인천)·영남권(부산·경남·대구 등)·제주권(제주)·충청권(대전·세종·충북·충남)·호남권(광주·전남·전북) 6개 권역으로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 사건 카드는 1단 제목(title)과 2단 부제(displaySubtitle)로 표시하고, 기존 제목은 legacyTitle에 보존해 검색에 함께 쓴다. 전남광주통합특별시가 공식 명칭이다. 범죄유형(crimeTypes)은 한국여성정책연구원(KWDI) 연구지표·UNODC ICCS/EIGE 국제 분류·국내 여성계 용법을 참고한 9개 유형(교제폭력·가정폭력·스토킹·성폭력·디지털 성폭력·비친밀·여성혐오 폭력·권력형·직장 성폭력·국가·기관 책임(민사)·비친밀 폭력(경계))의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다. disclosure.status의 '공개'는 법적 신상정보 공개가 결정돼 실명을 쓰는 11건에만 쓰고, #20처럼 재판부의 신상정보 공개·고지 명령은 있으나 피의자 신원이 비공개(A씨)인 사건은 '공개명령(신원 비공개)'으로 적는다. 페미사이드 표기 통일 기준과 지표 3종을 반영했다. femicideCategory는 45건을 겹치지 않는 7개 범주(친밀한 관계 페미사이드 10 · 비친밀·여성혐오/성폭력 페미사이드 6 · 그 밖의 살해(젠더 맥락 검토) 5 · 살인미수(생존) 7 · 여성폭력·성착취·협박(비살인 형사) 12 · 생존자 방어·형사화 2 · 민사·국가/기관 책임 3)로 나눈 배타 분류다. priorWarning은 공식 신고·보호조치 이력(8건) 또는 형사처분·징계 이력(1건)이 확인된 9건에만 true이며 priorWarningType(official-report·criminal-disposition)과 priorWarningNote를 함께 적는다. 제목이 바뀐 4건(#17·#18·#21·#35)은 직전 1단 제목을 previousTitle에 보존해 검색에 함께 쓴다. 2026. 12. 25. 아카이브 확장 1차분(선고 완료 18건 '판결의 의미' [비호 해설·의견] 박스 · 연대 기록 탭 창립 이전 사건 아카이빙 9건 · 정책·입법 동향 2축(성격 × 대상) 필터)을 반영하고, 기존 데이터 정정 3건(#07 대법원 확정 반영 · #04 타임라인 라벨 · 연대 기록 s60 법원명)을 바로잡았다. 2026. 12. 25. 젠더폭력 관점 전수 점검 반영: #17·#21·#26·#35·#37 해설 보강(#21·#26의 '경계 유보' 문구 제거, #26의 사실 오류 문장 제거 — 기록은 '30여 회 주거지 접근'), #35 제목 변경(직전 제목 previousTitle·이전 제목 legacyTitle 보존), #34의 '비친밀 폭력(경계)' 태그 제거, 'boundary-homicide' 이름표를 '그 밖의 살해 — 젠더 맥락 검토'로 변경, '비친밀 폭력(경계)' 설명·분류 근거·지표 안내 문구 갱신.",
+    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 2026. 12. 24. 2단 명명·6권역·쉬운 말 개편을 반영했다. 2026. 12. 24. 신규 사건 6건(#40~#45)과 #24·#28 보강을 반영했다. 2026. 12. 25. #34·#35 구속기소를 반영해 '수사 중'에서 '재판 중'으로 갱신했다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)'으로 적는다. 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 사건만 실명을 유지하고, 공개 결정이 없거나 익명으로 보호하는 사건은 A씨로 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 법원 재판 사건번호는 공개 보도·판결에서 확인되는 경우에도 홈페이지에는 싣지 않는다. 형사사건은 processStage(수사 중·재판 중·선고(확정 전)·최종 확정)와 incidentYear(발생 연도)로 분류한다. 발생일이 확인되지 않는 사건은 보도·인지 시점의 연도로 넣되, 사건 카드에 '발생일 미상'과 보도·인지 시점을 함께 적는다(예: #36 여수 중학생 딥페이크 — 발생일 미상 · 보도·인지 2026. 12. 11., incidentYear 2026). 지역(region)은 사건이 일어난 곳으로 강원권(원주)·수도권(서울·경기·인천)·영남권(부산·경남·대구 등)·제주권(제주)·충청권(대전·세종·충북·충남)·호남권(광주·전남·전북) 6개 권역으로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 사건 카드는 1단 제목(title)과 2단 부제(displaySubtitle)로 표시하고, 기존 제목은 legacyTitle에 보존해 검색에 함께 쓴다. 전남광주통합특별시가 공식 명칭이다. 범죄유형(crimeTypes)은 한국여성정책연구원(KWDI) 연구지표·UNODC ICCS/EIGE 국제 분류·국내 여성계 용법을 참고한 10개 유형(교제폭력·가정폭력·스토킹·성폭력·디지털 성폭력·권력형·직장 성폭력·여성혐오·여성 표적 폭력·살인·살인미수·폭행·상해·국가·기관 책임(민사))의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다. disclosure.status의 '공개'는 법적 신상정보 공개가 결정돼 실명을 쓰는 11건에만 쓰고, #20처럼 재판부의 신상정보 공개·고지 명령은 있으나 피의자 신원이 비공개(A씨)인 사건은 '공개명령(신원 비공개)'으로 적는다. 페미사이드 표기 통일 기준과 지표 3종을 반영했다. relationCategory는 45건을 겹치지 않는 6개 관계 범주(친밀한 관계 14 · 면식 관계 11 · 일면식 없는 관계 13 · 관계 미확인 2 · 생존자 방어·형사화 2 · 민사·국가·기관 책임 3)로 나눈 배타 분류다. homicideOutcome은 '여성살해(사망)' 20건을 death로, '살인미수(생존)' 7건을 attempted로 표시한다. priorWarning은 공식 신고·보호조치 이력(8건) 또는 형사처분·징계 이력(1건)이 확인된 9건에만 true이며 priorWarningType(official-report·criminal-disposition)과 priorWarningNote를 함께 적는다. 제목이 바뀐 4건(#17·#18·#21·#35)은 직전 1단 제목을 previousTitle에 보존해 검색에 함께 쓴다. 2026. 12. 25. 아카이브 확장 1차분(선고 완료 18건 '판결의 의미' [비호 해설·의견] 박스 · 연대 기록 탭 창립 이전 사건 아카이빙 9건 · 정책·입법 동향 2축(성격 × 대상) 필터)을 반영하고, 기존 데이터 정정 3건(#07 대법원 확정 반영 · #04 타임라인 라벨 · 연대 기록 s60 법원명)을 바로잡았다. 2026. 12. 25. 젠더폭력 관점 전수 점검 반영: #17·#21·#26·#35·#37 해설 보강(#21·#26의 유보 표현 제거, #26의 사실 오류 문장 제거 — 기록은 '30여 회 주거지 접근'), #35 제목 변경(직전 제목 previousTitle·이전 제목 legacyTitle 보존), #34의 예전 분류 태그 제거, 유형별 집계 이름표·설명·분류 근거·지표 안내 문구 갱신. 2026. 12. 26. 분류를 관계 기준 3분류(친밀한 관계·면식 관계·일면식 없는 관계)와 예외 범주(관계 미확인·생존자 방어·형사화·민사·국가·기관 책임)로 전면 개편하고(운영진 3인 전원 합의), 범죄유형 칩을 범죄 성격 중심으로 재정리했다.",
     "counts": {
       "total": 45,
       "criminal": 40,
@@ -151,10 +151,11 @@
       "스토킹",
       "성폭력",
       "디지털 성폭력",
-      "비친밀·여성혐오 폭력",
       "권력형·직장 성폭력",
-      "국가·기관 책임(민사)",
-      "비친밀 폭력(경계)"
+      "여성혐오·여성 표적 폭력",
+      "살인·살인미수",
+      "폭행·상해",
+      "국가·기관 책임(민사)"
     ],
     "crimeTypeLabels": {
       "교제폭력": "교제폭력",
@@ -162,10 +163,11 @@
       "스토킹": "스토킹",
       "성폭력": "성폭력",
       "디지털 성폭력": "디지털 성폭력",
-      "비친밀·여성혐오 폭력": "비친밀·여성혐오 폭력",
       "권력형·직장 성폭력": "권력형·직장 성폭력",
-      "국가·기관 책임(민사)": "국가·기관 책임(민사)",
-      "비친밀 폭력(경계)": "비친밀 폭력(경계)"
+      "여성혐오·여성 표적 폭력": "여성혐오·여성 표적 폭력",
+      "살인·살인미수": "살인·살인미수",
+      "폭행·상해": "폭행·상해",
+      "국가·기관 책임(민사)": "국가·기관 책임(민사)"
     },
     "crimeTypeCounts": {
       "교제폭력": 11,
@@ -173,39 +175,13 @@
       "스토킹": 13,
       "성폭력": 11,
       "디지털 성폭력": 6,
-      "비친밀·여성혐오 폭력": 8,
       "권력형·직장 성폭력": 4,
-      "국가·기관 책임(민사)": 3,
-      "비친밀 폭력(경계)": 6
+      "여성혐오·여성 표적 폭력": 8,
+      "살인·살인미수": 27,
+      "폭행·상해": 12,
+      "국가·기관 책임(민사)": 3
     },
-    "crimeTypeNote": "※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 45건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.",
-    "femicideCategoryOrder": [
-      "intimate-femicide",
-      "nonintimate-femicide",
-      "boundary-homicide",
-      "attempted-murder",
-      "nonlethal-violence",
-      "survivor-defense",
-      "civil-accountability"
-    ],
-    "femicideCategoryLabels": {
-      "intimate-femicide": "친밀한 관계 페미사이드 (여성 사망)",
-      "nonintimate-femicide": "비친밀·여성혐오/성폭력 페미사이드 (여성 사망)",
-      "boundary-homicide": "그 밖의 살해 — 젠더 맥락 검토",
-      "attempted-murder": "살인미수 (생존)",
-      "nonlethal-violence": "여성폭력·성착취·협박 (비살인 형사)",
-      "survivor-defense": "생존자 방어·형사화",
-      "civil-accountability": "민사·국가/기관 책임"
-    },
-    "femicideCategoryCounts": {
-      "intimate-femicide": 10,
-      "nonintimate-femicide": 6,
-      "boundary-homicide": 5,
-      "attempted-murder": 7,
-      "nonlethal-violence": 12,
-      "survivor-defense": 2,
-      "civil-accountability": 3
-    },
+    "crimeTypeNote": "※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 위 ‘유형별 집계’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 45건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.",
     "priorWarningTypeLabels": {
       "official-report": "공식 신고·보호조치 이력",
       "criminal-disposition": "형사처분·징계 이력"
@@ -216,13 +192,12 @@
       "criminal-disposition": 1
     },
     "femicideSummary": {
-      "femaleHomicide": 16,
+      "femaleHomicide": 20,
       "attemptedMurder": 7,
       "priorWarning": 9,
       "priorWarningOfficial": 8,
       "priorWarningDisposition": 1,
-      "notation": "비호는 사망이 발생한 젠더 기반 여성살해만 제목에 ‘페미사이드’로 표기하고, 생존 미수는 ‘살인미수’로 적습니다. 강도·시비 등 경계 사건도 확인된 사실을 바탕으로 젠더폭력 맥락을 함께 살핍니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다.",
-      "boundaryFemaleDeath": 4
+      "notation": "비호는 사망이 발생한 여성살해만 제목에 ‘페미사이드’로 표기하고, 생존 미수는 ‘살인미수’로 적습니다. ‘여성살해(사망)’는 여성이 숨진 사건, ‘살인미수(생존)’는 살해 시도로 피해자가 생존한 사건입니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다."
     },
     "crimeTypeDescriptions": {
       "교제폭력": "친밀한 파트너 폭력 중 연애·교제관계(이별 후 포함) 폭력",
@@ -230,12 +205,46 @@
       "스토킹": "「스토킹처벌법」상 지속·반복되는 접근·연락 등 괴롭힘",
       "성폭력": "오프라인 강간·강제추행·유사강간 등 성적 자기결정권 침해",
       "디지털 성폭력": "불법촬영·딥페이크·허위영상물·온라인 성착취·촬영물 이용 협박 등",
-      "비친밀·여성혐오 폭력": "일면식 없는 여성 표적·여성혐오가 원문에서 확인된 비친밀 폭력",
       "권력형·직장 성폭력": "직장·업무상 위력 성폭력·성희롱·2차 가해·보복해고 등(형사·민사 무관)",
-      "국가·기관 책임(민사)": "국가배상·기관 손해배상·부당해고 등 민사 소송",
-      "비친밀 폭력(경계)": "비친밀 폭력이지만 성별을 이유로 한 표적·여성혐오 동기가 원문·판결에서 확인되지 않은 사안(강도·시비·이상동기·지인·직장 등). 여성 표적이 확인되면 해설에 젠더 맥락을 적는다."
+      "여성혐오·여성 표적 폭력": "여성혐오 동기나 여성 표적이 공개 보도·판결에서 확인된 폭력",
+      "살인·살인미수": "살인·살인미수·살인예비(강도살인·보복살인·강간등살인·존속살해 등 포함)가 공소 혐의에 포함된 사건",
+      "폭행·상해": "폭행·상해·중상해·치상·상해치사 등 신체 폭력이 공소 혐의에 포함된 사건",
+      "국가·기관 책임(민사)": "국가배상·기관 손해배상·부당해고 등 민사 소송"
     },
-    "crimeTypeBasis": "한국여성정책연구원(KWDI) 여성폭력 실태조사·여성폭력방지기본법 6축, UNODC ICCS·EIGE(관계 축×행위 축), 국내 여성계 용법을 참고한 9개 복수 태그(중복 허용). 비친밀·여성혐오 폭력은 여성혐오 동기나 여성 표적이 원문·판결에서 확인된 사건에 부착하고, 성별 동기가 확인되지 않은 비친밀 폭력은 비친밀 폭력(경계)으로 두되 여성 표적이 확인된 사건은 해설에 젠더 맥락을 적는다."
+    "crimeTypeBasis": "한국여성정책연구원(KWDI) 여성폭력 실태조사·여성폭력방지기본법 6축, UNODC ICCS·EIGE(관계 축×행위 축), 국내 여성계 용법을 참고한 10개 복수 태그(중복 허용). 관계 축은 별도의 관계 기준 3분류(친밀한 관계·면식 관계·일면식 없는 관계 + 예외: 관계 미확인·생존자 방어·형사화·민사·국가·기관 책임)로 다루고, 범죄유형은 행위·대상·결과를 알려 주는 칩으로 둔다. 여성혐오·여성 표적 폭력은 여성혐오 동기나 여성 표적이 공개 보도·판결에서 확인된 사건에 붙인다.",
+    "relationCategoryOrder": [
+      "intimate",
+      "acquainted",
+      "stranger",
+      "unknown",
+      "survivor-defense",
+      "civil-accountability"
+    ],
+    "relationCategoryLabels": {
+      "intimate": "친밀한 관계",
+      "acquainted": "면식 관계",
+      "stranger": "일면식 없는 관계",
+      "unknown": "관계 미확인",
+      "survivor-defense": "생존자 방어·형사화",
+      "civil-accountability": "민사·국가·기관 책임"
+    },
+    "relationCategoryDescriptions": {
+      "intimate": "배우자·사실혼·동거·연인·전 연인·가족·친족 등",
+      "acquainted": "아는 사이 — 친구·선후배·동료·지인 등",
+      "stranger": "모르는 사이",
+      "unknown": "수사 초기 등으로 가해자와의 관계가 공개 보도되지 않은 사건",
+      "survivor-defense": "가해자로부터 벗어나려는 생존자·피해자가 방어 과정에서 오히려 형사처벌 대상이 된 사건",
+      "civil-accountability": "국가·기관·기업을 상대로 한 국가배상·손해배상·해고무효 등 민사 사건"
+    },
+    "relationCategoryCounts": {
+      "intimate": 14,
+      "acquainted": 11,
+      "stranger": 13,
+      "unknown": 2,
+      "survivor-defense": 2,
+      "civil-accountability": 3
+    },
+    "relationCategoryBasis": "관계 분류는 사건 카드의 제목·요약·공소 혐의 등 공개 보도로 확인된 가해자와 피해자의 관계를 기준으로 한 배타 분류다. 45건을 모두 하나의 범주로 1:1 분류하며 관계를 억지로 만들지 않는다. 관계가 공개 보도로 확인되지 않으면 '관계 미확인'으로 두고, 생존자 방어·형사화와 민사·국가·기관 책임은 관계와 별개의 예외 범주다."
   },
   "cases": [
     {
@@ -354,8 +363,8 @@
         "성폭력",
         "국가·기관 책임(민사)"
       ],
-      "femicideCategory": "civil-accountability",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "civil-accountability"
     },
     {
       "id": "gwangju-theater-sexual-violence",
@@ -467,10 +476,11 @@
       "region": "호남권",
       "crimeTypes": [
         "성폭력",
-        "권력형·직장 성폭력"
+        "권력형·직장 성폭력",
+        "폭행·상해"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted"
     },
     {
       "id": "ahn-hee-jung-chungnam-civil-damages",
@@ -585,7 +595,6 @@
         "권력형·직장 성폭력",
         "국가·기관 책임(민사)"
       ],
-      "femicideCategory": "civil-accountability",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -597,7 +606,8 @@
         "solidarity": "2심 탄원서 연대서명 3,796건을 모집해 서울고법에 접수하고, 2심 법정을 방청했다.",
         "assessment": "배상액 8,304만 원(청구 3억 원의 약 4분의 1)이 확정됐다. 공직 사회 위력 관계 예방과 2차 가해 금지 의무의 실효성 확보가 남은 과제다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "civil-accountability"
     },
     {
       "id": "gwangyang-subcontract-harassment-unfair-dismissal",
@@ -699,7 +709,6 @@
         "권력형·직장 성폭력",
         "국가·기관 책임(민사)"
       ],
-      "femicideCategory": "civil-accountability",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -711,7 +720,8 @@
         "solidarity": "기자회견 연대 발언과 2심 탄원서 연대서명 410명으로 해고 무효를 함께 촉구했다.",
         "assessment": "일부 보도에 따르면 2심은 성희롱 신고 뒤 해고를 보복성 조치로 보고 해고 무효·정규직 복직을 인정했다(다른 보도는 서면 통지 의무 위반만 전함). 신고 보복 금지·원청 책임 규정은 여전히 약하다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "civil-accountability"
     },
     {
       "id": "gwangju-donggu-disability-association-harassment",
@@ -816,8 +826,8 @@
       "crimeTypes": [
         "권력형·직장 성폭력"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted"
     },
     {
       "id": "busan-classmate-assault",
@@ -935,9 +945,8 @@
       "incidentYear": 2023,
       "region": "영남권",
       "crimeTypes": [
-        "비친밀 폭력(경계)"
+        "폭행·상해"
       ],
-      "femicideCategory": "nonlethal-violence",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -949,7 +958,8 @@
         "solidarity": "엄벌 탄원서와 기자회견 참여, 2심 방청과 피해자 어머니 면담으로 연대했다.",
         "assessment": "2심은 항소를 기각해 징역 6년을 유지했다. 검찰은 징역 17년을 구형했으나 법원은 중상해만 인정해 형량이 가볍다는 지적이 가능하다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "acquainted"
     },
     {
       "id": "jinju-convenience-store-misogyny-assault",
@@ -1059,9 +1069,9 @@
       "incidentYear": 2023,
       "region": "영남권",
       "crimeTypes": [
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "폭행·상해"
       ],
-      "femicideCategory": "nonlethal-violence",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -1073,7 +1083,8 @@
         "solidarity": "1심 방청연대와 엄벌 탄원서 작성, 2심 선고 방청과 기자회견으로 연대했다.",
         "assessment": "여성혐오를 '비난할 만한 범행동기'로 적은 것으로 보도에서 ‘첫 사례’로 소개됐으나, 심신미약을 인정해 징역 3년에 그쳤다. 혐오 동기 형 가중 규정은 없다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger"
     },
     {
       "id": "geoje-dating-violence-death",
@@ -1191,9 +1202,9 @@
       "region": "영남권",
       "crimeTypes": [
         "교제폭력",
-        "스토킹"
+        "스토킹",
+        "폭행·상해"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -1205,7 +1216,9 @@
         "solidarity": "1·2심 방청·기자회견, 2심 엄벌 탄원서, 상고 촉구 민원으로 연대했다.",
         "assessment": "대법원에서 징역 12년이 확정됐다. 검찰 구형(20년)에 못 미치고 살인 혐의도 적용되지 않아 교제폭력처벌법 제정이 남은 과제다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "jeonju-university-district-rape-murder-attempt",
@@ -1309,9 +1322,10 @@
       "region": "호남권",
       "crimeTypes": [
         "성폭력",
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수",
+        "폭행·상해"
       ],
-      "femicideCategory": "attempted-murder",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -1323,7 +1337,9 @@
         "solidarity": "1심 방청연대 세 차례, 2심 방청·결심 방청 두 차례 연대했다.",
         "assessment": "2심은 항소를 기각해 징역 30년을 유지했다. 검찰의 무기징역 구형에 못 미치고, 야간 귀갓길 성폭력 예방과 피해자 보호가 남은 과제다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "gunsan-intimate-partner-violence-self-defense",
@@ -1466,7 +1482,6 @@
       "crimeTypes": [
         "교제폭력"
       ],
-      "femicideCategory": "survivor-defense",
       "priorWarning": true,
       "priorWarningType": "official-report",
       "priorWarningNote": "경찰 신고·고소 31회(23회 보도 병존)",
@@ -1480,7 +1495,8 @@
         "solidarity": "선처 탄원서 4,362건을 모으고 기자회견·특별사면 촉구 연서명·면회로 연대했다.",
         "assessment": "2심은 원심을 파기해 징역 10년으로 감형했고 정당방위는 인정되지 않았다. 31차례 신고에도 실질적 보호조치가 없었던 예방 실패가 남는다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "survivor-defense"
     },
     {
       "id": "busan-yeonje-officetel-ex-partner-murder",
@@ -1587,9 +1603,9 @@
       "region": "영남권",
       "crimeTypes": [
         "교제폭력",
-        "스토킹"
+        "스토킹",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -1601,7 +1617,9 @@
         "solidarity": null,
         "assessment": "1심 징역 25년을 2심이 30년으로 높여 대법원에서 확정됐다. 이별 후 스토킹 신고에 대한 초기 대응과 보호조치가 남은 과제다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "suncheon-park-dae-seong-murder",
@@ -1715,9 +1733,9 @@
       "incidentYear": 2024,
       "region": "호남권",
       "crimeTypes": [
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "nonintimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -1729,7 +1747,9 @@
         "solidarity": "1·2심 방청·탄원(1심 약 3만 명·2심 1,006명, 8개 단체). 무기징역은 20년 뒤 가석방 가능(형법 제72조)해 사형 선고를 요구했다.",
         "assessment": "사형 요구는 받아들여지지 않고 무기징역 확정. '가석방 없는 종신형' 입법 공백이 남았다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "changwon-hidden-camera-victim-assault",
@@ -1840,10 +1860,11 @@
       "incidentYear": 2024,
       "region": "영남권",
       "crimeTypes": [
-        "디지털 성폭력"
+        "디지털 성폭력",
+        "폭행·상해"
       ],
-      "femicideCategory": "survivor-defense",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "survivor-defense"
     },
     {
       "id": "seoul-yeongdeungpo-gosiwon-rape-murder",
@@ -1950,9 +1971,9 @@
       "incidentYear": 2025,
       "region": "수도권",
       "crimeTypes": [
-        "성폭력"
+        "성폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "nonintimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -1964,7 +1985,9 @@
         "solidarity": null,
         "assessment": "1·2심 모두 무기징역을 선고했고, 대법원 결과는 미확인이다. 밀집 주거 공간 이웃 간 범죄 예방과 1인 거주 여성의 주거 안전이 남은 과제다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "seocheon-random-stabbing-murder",
@@ -2105,9 +2128,9 @@
       "incidentYear": 2025,
       "region": "충청권",
       "crimeTypes": [
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "nonintimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -2119,7 +2142,9 @@
         "solidarity": "미아역·서천 여성혐오 살인사건 규탄 연대에 참여했다. 직접 방청·탄원 기록은 확인되지 않는다.",
         "assessment": "2심은 검찰의 항소를 기각해 무기징역을 유지했다. 한 달 전부터 범행을 예고했는데도 사전에 차단되지 못한 예방 공백이 남는다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "seoul-mia-dong-mart-stabbing",
@@ -2240,9 +2265,9 @@
       "incidentYear": 2025,
       "region": "수도권",
       "crimeTypes": [
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "nonintimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -2254,7 +2279,9 @@
         "solidarity": "미아역·서천 여성혐오 살인사건 규탄 연대에 참여했다. 직접 방청·탄원 기록은 확인되지 않는다.",
         "assessment": "무기징역이 확정됐다. 마트에 진열된 흉기를 그대로 쓴 점은 흉기 판매 규제의 공백을, 온라인 여성혐오 문화와 폭력의 연결을 다시 묻는다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "seoul-suyu-dong-restaurant-stabbing",
@@ -2354,10 +2381,9 @@
       "incidentYear": 2025,
       "region": "수도권",
       "crimeTypes": [
-        "비친밀 폭력(경계)"
+        "살인·살인미수"
       ],
       "previousTitle": "서울 강북 수유동 여성 업주 페미사이드",
-      "femicideCategory": "boundary-homicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -2369,7 +2395,9 @@
         "solidarity": null,
         "assessment": "1심 무기징역이 2심에서 징역 45년으로 바뀌었다(고령·치료비 참작). 여성 업주가 운영하는 식당에서의 살해, 형량 상응성과 대법원 판단이 남았다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "daegu-jijeo-dong-restaurant-attempted-murder",
@@ -2471,14 +2499,16 @@
       "incidentYear": 2025,
       "region": "영남권",
       "crimeTypes": [
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수"
       ],
       "previousTitle": "대구 동구 지저동 여성 종업원 페미사이드 미수",
-      "femicideCategory": "attempted-murder",
       "priorWarning": false,
       "justiceView": {
         "opinion": "일면식 없는 여성 종업원을 흉기로 노린 맥락이 공개된 보도에서 확인된다. 여성을 대상으로 삼은 동기가 무엇인지는 수사로 확인할 사항이다. 수사 중인 사건으로 유죄가 확정된 것이 아니며, 수사·재판 진행 경과를 계속 기록한다."
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "jeonnam-suncheon-middle-school-illegal-filming",
@@ -2567,8 +2597,8 @@
       "crimeTypes": [
         "디지털 성폭력"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted"
     },
     {
       "id": "jeju-siblings-rape-murder-attempt-arson",
@@ -2920,9 +2950,9 @@
       "incidentYear": 2026,
       "region": "제주권",
       "crimeTypes": [
-        "성폭력"
+        "성폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "attempted-murder",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -2934,7 +2964,9 @@
         "solidarity": null,
         "assessment": "1심 징역 35년을 2심이 25년으로 감형했다(검찰 구형 무기징역). 살인미수·성폭력 사안에서 감형 폭이 크다는 비판이 가능하다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "acquainted",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "gyeonggi-bucheon-wonmi-goldshop-robbery-murder",
@@ -3387,10 +3419,9 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "비친밀 폭력(경계)"
+        "살인·살인미수"
       ],
       "previousTitle": "경기 부천 원미구 여성 업주 강도 페미사이드 (김성호)",
-      "femicideCategory": "boundary-homicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -3408,7 +3439,9 @@
         "commentaryOmit": [
           "사법감시 관점 — 여성 1인 운영 점포 표적"
         ]
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "gangwon-wonju-dating-assault-quasi-rape-death",
@@ -3810,10 +3843,12 @@
       "region": "강원권",
       "crimeTypes": [
         "교제폭력",
-        "성폭력"
+        "성폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "chungbuk-cheongju-middle-school-deepfake",
@@ -3895,8 +3930,8 @@
       "crimeTypes": [
         "디지털 성폭력"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted"
     },
     {
       "id": "gwangju-wolgye-dong-rape-murder",
@@ -4599,7 +4634,9 @@
         "스토킹",
         "성폭력",
         "디지털 성폭력",
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수",
+        "폭행·상해"
       ],
       "bihoSolidarity": {
         "linked": true,
@@ -4612,8 +4649,10 @@
           "2026. 12. 15. 항소심 1차 공판 방청·성명 발표(광주고법 형사2부)"
         ]
       },
-      "femicideCategory": "nonintimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "stranger",
+      "relationNote": "살해 피해자는 귀가 중이던 일면식 없는 고등학생 여성 — 별도 혐의(아르바이트 동료 여성 등)는 면식 관계",
+      "homicideOutcome": "death"
     },
     {
       "id": "seoul-gangdong-amsa-dating-murder",
@@ -4977,9 +5016,9 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "교제폭력"
+        "교제폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -4991,7 +5030,9 @@
         "solidarity": null,
         "assessment": "1심에서 무기징역과 전자장치 20년이 선고됐고, 항소·확정 여부는 미확인이다. 퇴거 불응 등 사전 위험 정황에 대한 보호조치가 남은 과제다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "chungnam-hongseong-stalking-murder",
@@ -5342,9 +5383,9 @@
       "region": "충청권",
       "crimeTypes": [
         "교제폭력",
-        "스토킹"
+        "스토킹",
+        "살인·살인미수"
       ],
-      "femicideCategory": "boundary-homicide",
       "priorWarning": false,
       "meaning": {
         "label": "[비호 해설·의견]",
@@ -5356,7 +5397,9 @@
         "solidarity": null,
         "assessment": "2심도 징역 30년을 유지했고 확정 여부는 미확인이다. 전 연인 스토킹이 제3자 살해로 번진 교제폭력 연장 사안이다. 보호조치의 실효성이 의문이다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "intimate",
+      "relationNote": "전 연인을 스토킹하다 전 연인의 현 남자친구를 살해 — 교제폭력·스토킹의 연장선"
     },
     {
       "id": "gwangju-ex-partner-stalking-190",
@@ -5644,7 +5687,6 @@
         "교제폭력",
         "스토킹"
       ],
-      "femicideCategory": "nonlethal-violence",
       "priorWarning": true,
       "priorWarningType": "official-report",
       "priorWarningNote": "잠정조치·고소 취하",
@@ -5658,7 +5700,8 @@
         "solidarity": null,
         "assessment": "1심에서 징역 2년과 치료프로그램 40시간이 선고됐다. 잠정조치 위반까지 인정된 점에 비해 형이 비례하는지 검토가 필요하다.",
         "note": "공개된 사실과 분리된 비호의 해설·의견"
-      }
+      },
+      "relationCategory": "intimate"
     },
     {
       "id": "gwangju-gokseong-vehicle-kidnap-detention",
@@ -5754,10 +5797,12 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "성폭력"
+        "성폭력",
+        "폭행·상해"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "unknown",
+      "relationNote": "가해자와 피해자의 관계는 공개 보도로 확인되지 않음"
     },
     {
       "id": "incheon-guwol-dong-stabbing",
@@ -6147,10 +6192,11 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "비친밀 폭력(경계)"
+        "살인·살인미수"
       ],
-      "femicideCategory": "attempted-murder",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "stranger",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "jeonju-inhu-dong-wife-murder",
@@ -6564,12 +6610,14 @@
       "region": "호남권",
       "crimeTypes": [
         "가정폭력",
-        "스토킹"
+        "스토킹",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "신고 8회·잠정조치·접근금지"
+      "priorWarningNote": "신고 8회·잠정조치·접근금지",
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "goyang-wondang-station-staff-attempted-murder",
@@ -6675,10 +6723,11 @@
       "incidentYear": 2026,
       "region": "수도권",
       "crimeTypes": [
-        "비친밀 폭력(경계)"
+        "살인·살인미수"
       ],
-      "femicideCategory": "attempted-murder",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "busan-guseo-station-stabbing",
@@ -6779,10 +6828,12 @@
       "incidentYear": 2026,
       "region": "영남권",
       "crimeTypes": [
-        "비친밀·여성혐오 폭력"
+        "여성혐오·여성 표적 폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "attempted-murder",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "stranger",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "gwangju-private-high-administrator-assault",
@@ -6889,10 +6940,11 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "스토킹"
+        "스토킹",
+        "폭행·상해"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted"
     },
     {
       "id": "sejong-middle-school-retaliatory-murder",
@@ -6998,12 +7050,14 @@
       "incidentYear": 2026,
       "region": "충청권",
       "crimeTypes": [
-        "스토킹"
+        "스토킹",
+        "살인·살인미수"
       ],
-      "femicideCategory": "nonintimate-femicide",
       "priorWarning": true,
       "priorWarningType": "criminal-disposition",
-      "priorWarningNote": "동료 여성 스토킹 약식기소·파면"
+      "priorWarningNote": "동료 여성 스토킹 약식기소·파면",
+      "relationCategory": "acquainted",
+      "homicideOutcome": "death"
     },
     {
       "id": "daejeon-doan-robbery-murder",
@@ -7109,10 +7163,9 @@
       "incidentYear": 2026,
       "region": "충청권",
       "crimeTypes": [
-        "비친밀 폭력(경계)"
+        "살인·살인미수"
       ],
       "previousTitle": "대전 서구 도안동 강도살인 (지성오)",
-      "femicideCategory": "boundary-homicide",
       "priorWarning": false,
       "trialRecord": {
         "court": {
@@ -7152,7 +7205,9 @@
         ],
         "verifiedAt": "2026-12-25",
         "verifiedText": "2026. 12. 25.(금)"
-      }
+      },
+      "relationCategory": "stranger",
+      "homicideOutcome": "death"
     },
     {
       "id": "yeosu-middle-school-deepfake",
@@ -7256,8 +7311,9 @@
       "crimeTypes": [
         "디지털 성폭력"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "unknown",
+      "relationNote": "가해자와 피해 여학생들의 관계는 공개 보도로 확인되지 않음(또래로만 보도)"
     },
     {
       "id": "iksan-mother-assault-murder",
@@ -7371,9 +7427,10 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "가정폭력"
+        "가정폭력",
+        "살인·살인미수",
+        "폭행·상해"
       ],
-      "femicideCategory": "boundary-homicide",
       "priorWarning": false,
       "trialRecord": {
         "court": {
@@ -7425,7 +7482,9 @@
         ],
         "verifiedAt": "2026-12-25",
         "verifiedText": "2026. 12. 25.(금)"
-      }
+      },
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "gwangju-ochi-dong-murder",
@@ -7545,12 +7604,15 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "교제폭력"
+        "교제폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "신고 8회(애인 여성 신고 5회 포함)"
+      "priorWarningNote": "신고 8회(애인 여성 신고 5회 포함)",
+      "relationCategory": "intimate",
+      "relationNote": "애인 여성과 애인 여성의 지인 2명을 대상으로 한 교제폭력 살해 — 애인 여성도 중상",
+      "homicideOutcome": "death"
     },
     {
       "id": "jeonju-deokjin-gu-wife-assault-threat",
@@ -7665,10 +7727,11 @@
       "incidentYear": 2026,
       "region": "호남권",
       "crimeTypes": [
-        "가정폭력"
+        "가정폭력",
+        "폭행·상해"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "intimate"
     },
     {
       "id": "iksan-stalking-rape-murder-attempt",
@@ -7781,10 +7844,12 @@
       "region": "호남권",
       "crimeTypes": [
         "스토킹",
-        "성폭력"
+        "성폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "attempted-murder",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted",
+      "homicideOutcome": "attempted"
     },
     {
       "id": "songpa-mother-in-law-murder-wife-kidnap",
@@ -7905,12 +7970,15 @@
       "region": "수도권",
       "crimeTypes": [
         "가정폭력",
-        "스토킹"
+        "스토킹",
+        "살인·살인미수",
+        "폭행·상해"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "임시조치·접근금지"
+      "priorWarningNote": "임시조치·접근금지",
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "jeju-yeon-dong-ex-partner-revenge-murder",
@@ -8032,12 +8100,14 @@
       "crimeTypes": [
         "교제폭력",
         "스토킹",
-        "디지털 성폭력"
+        "디지털 성폭력",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "경찰 신고 4차례"
+      "priorWarningNote": "경찰 신고 4차례",
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "daejeon-jung-gu-ex-partner-murder-kwon-jongpil",
@@ -8172,12 +8242,14 @@
       "region": "충청권",
       "crimeTypes": [
         "교제폭력",
-        "스토킹"
+        "스토킹",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "불송치·스마트워치"
+      "priorWarningNote": "불송치·스마트워치",
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "incheon-gyeyang-ex-partner-revenge-murder",
@@ -8304,12 +8376,14 @@
       "region": "수도권",
       "crimeTypes": [
         "교제폭력",
-        "스토킹"
+        "스토킹",
+        "살인·살인미수"
       ],
-      "femicideCategory": "intimate-femicide",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "고소 취하·불송치·잠정조치·접근금지"
+      "priorWarningNote": "고소 취하·불송치·잠정조치·접근금지",
+      "relationCategory": "intimate",
+      "homicideOutcome": "death"
     },
     {
       "id": "gwangju-seogu-room-bar-acquaintance-indecent-assault",
@@ -8398,8 +8472,8 @@
       "crimeTypes": [
         "성폭력"
       ],
-      "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "relationCategory": "acquainted"
     }
   ]
 }

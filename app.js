@@ -34,17 +34,19 @@
     "호남권": "호남권"
   };
 
-  /* 범죄유형 — 복수 태그 배열(cases.json 의 crimeTypes). 표시 순서: 관계 → 행위 → 맥락(권력·민사) → 경계 */
+  /* 범죄유형 — 복수 태그 배열(cases.json 의 crimeTypes). 범죄 성격 중심 10종
+     (가해자-피해자 관계는 유형별 집계의 관계 기준 분류로 따로 표시) */
   var CRIME_TYPES = [
     "교제폭력",
     "가정폭력",
     "스토킹",
     "성폭력",
     "디지털 성폭력",
-    "비친밀·여성혐오 폭력",
     "권력형·직장 성폭력",
-    "국가·기관 책임(민사)",
-    "비친밀 폭력(경계)"
+    "여성혐오·여성 표적 폭력",
+    "살인·살인미수",
+    "폭행·상해",
+    "국가·기관 책임(민사)"
   ];
 
   /* 연대 기록 유형 — data/solidarity.json 의 types 와 일치 */
@@ -1060,11 +1062,9 @@
 
   function metricMatches(c) {
     if (state.metric === "all") return true;
-    if (state.metric.indexOf("cat:") === 0) return c.femicideCategory === state.metric.slice(4);
-    if (state.metric === "female-homicide") {
-      return c.femicideCategory === "intimate-femicide" || c.femicideCategory === "nonintimate-femicide";
-    }
-    if (state.metric === "attempted") return c.femicideCategory === "attempted-murder";
+    if (state.metric.indexOf("cat:") === 0) return c.relationCategory === state.metric.slice(4);
+    if (state.metric === "female-homicide") return c.homicideOutcome === "death";
+    if (state.metric === "attempted") return c.homicideOutcome === "attempted";
     if (state.metric === "warning") return c.priorWarning === true;
     return true;
   }
@@ -1072,8 +1072,8 @@
   function metricLabel() {
     if (state.metric === "all") return "";
     if (state.metric.indexOf("cat:") === 0) {
-      var labels = (state.meta && state.meta.femicideCategoryLabels) || {};
-      return labels[state.metric.slice(4)] || "유형 필터";
+      var labels = (state.meta && state.meta.relationCategoryLabels) || {};
+      return labels[state.metric.slice(4)] || "관계 필터";
     }
     return METRIC_LABELS[state.metric] || "";
   }
@@ -1082,20 +1082,21 @@
     if (!els.metricBars) return;
     var meta = state.meta || {};
     var categoryCounts = {};
-    var warning = 0, official = 0, disposition = 0;
+    var warning = 0, official = 0, disposition = 0, death = 0, attempted = 0;
     state.cases.forEach(function (c) {
-      var code = c.femicideCategory;
+      var code = c.relationCategory;
       if (code) categoryCounts[code] = (categoryCounts[code] || 0) + 1;
+      if (c.homicideOutcome === "death") death += 1;
+      if (c.homicideOutcome === "attempted") attempted += 1;
       if (c.priorWarning === true) {
         warning += 1;
         if (c.priorWarningType === "official-report") official += 1;
         if (c.priorWarningType === "criminal-disposition") disposition += 1;
       }
     });
-    var death = (categoryCounts["intimate-femicide"] || 0) + (categoryCounts["nonintimate-femicide"] || 0);
     var metricValues = {
       "female-homicide": death,
-      "attempted": categoryCounts["attempted-murder"] || 0,
+      "attempted": attempted,
       "warning": warning
     };
     Object.keys(metricValues).forEach(function (key) {
@@ -1104,15 +1105,12 @@
     $$('[data-metric-total]').forEach(function (n) { n.textContent = String(state.cases.length); });
     $$('[data-metric-warning="official-report"]').forEach(function (n) { n.textContent = String(official); });
     $$('[data-metric-warning="criminal-disposition"]').forEach(function (n) { n.textContent = String(disposition); });
-    var boundaryCount = categoryCounts["boundary-homicide"] || 0;
-    var boundaryDeath = (meta.femicideSummary && meta.femicideSummary.boundaryFemaleDeath) || 0;
-    $$('[data-metric-count="boundary-homicide"]').forEach(function (n) { n.textContent = String(boundaryCount); });
-    $$('[data-metric-count="boundary-female-death"]').forEach(function (n) { n.textContent = String(boundaryDeath); });
 
-    var order = Array.isArray(meta.femicideCategoryOrder) && meta.femicideCategoryOrder.length
-      ? meta.femicideCategoryOrder
+    var order = Array.isArray(meta.relationCategoryOrder) && meta.relationCategoryOrder.length
+      ? meta.relationCategoryOrder
       : Object.keys(categoryCounts);
-    var labels = meta.femicideCategoryLabels || {};
+    var labels = meta.relationCategoryLabels || {};
+    var descs = meta.relationCategoryDescriptions || {};
     var max = 0;
     order.forEach(function (code) { if ((categoryCounts[code] || 0) > max) max = categoryCounts[code]; });
     els.metricBars.replaceChildren();
@@ -1132,6 +1130,7 @@
           el("span", { class: "metric-bar-label", text: label }),
           el("strong", { class: "metric-bar-count" }, String(count), el("span", { class: "metric-bar-unit", text: "건" }))
         ),
+        descs[code] ? el("span", { class: "metric-bar-desc", text: descs[code] }) : null,
         el("span", { class: "metric-bar-track", "aria-hidden": "true" },
           el("span", { class: "metric-bar-fill", style: "width:" + pct + "%" })
         )
@@ -2112,12 +2111,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261225-8", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261226-1", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261225-8", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261226-1", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
