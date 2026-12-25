@@ -80,7 +80,9 @@
     cases: [], type: "all", stage: "all", year: "all", region: "all", crimeType: "all", query: "",
     metric: "all", meta: {},
     view: "cases",
-    solidarity: [], solYear: "all", solType: "all", solCase: null, solFailed: false
+    solidarity: [], solYear: "all", solType: "all", solCase: null, solFailed: false,
+    preFounding: null,
+    policyKind: "all", policyTarget: "all"
   };
 
   var els = {};
@@ -765,6 +767,32 @@
     });
   }
 
+  /* ---------- 판결의 의미 — [비호 해설·의견] 박스 (사실 영역과 분리) ---------- */
+  function buildMeaningPart(cls, label, text) {
+    return el("div", { class: "meaning-part " + cls },
+      el("p", { class: "meaning-part-label", text: label }),
+      el("p", { class: "meaning-text", text: text })
+    );
+  }
+
+  function buildMeaningBox(c) {
+    var m = c.meaning || {};
+    var labels = m.partLabels || {};
+    var wrap = el("section", { class: "meaning-box", "aria-label": "판결의 의미 — 비호 해설·의견" });
+    wrap.appendChild(el("div", { class: "meaning-head" },
+      el("span", { class: "meaning-title", text: m.boxTitle || "판결의 의미" }),
+      el("span", { class: "opinion-tag meaning-tag", text: m.label || "[비호 해설·의견]" })
+    ));
+    wrap.appendChild(el("p", { class: "meaning-note", text: "이 박스는 공개된 사실과 분리된 비호의 해설·의견이며, 법원의 공식 판단이 아닙니다." }));
+    if (m.solidarity) {
+      wrap.appendChild(buildMeaningPart("meaning-part--solidarity", labels.solidarity || "비호 연대 · 요구", m.solidarity));
+    }
+    if (m.assessment) {
+      wrap.appendChild(buildMeaningPart("meaning-part--assessment", labels.assessment || "판결 평가 · 남은 과제", m.assessment));
+    }
+    return wrap;
+  }
+
   function buildCard(c, index) {
     var type = caseType(c);
     var suspect = c.suspect || {};
@@ -889,6 +917,9 @@
     if (c.stageLabel) {
       detailsBody.appendChild(el("p", { class: "cd-stage", text: "진행 현황 · " + c.stageLabel }));
     }
+    if (c.meaning) {
+      detailsBody.appendChild(buildMeaningBox(c));
+    }
     var relatedActs = solidarityForCase(num);
     if (relatedActs.length) {
       detailsBody.appendChild(el("p", { class: "cd-solidarity" },
@@ -914,7 +945,7 @@
     var details = el("details", { class: "case-details" },
       el("summary", { class: "case-details-summary" },
         el("span", { class: "cd-label", text: "자세히 보기" }),
-        el("span", { class: "cd-sub", text: "(타임라인·재판기록·출처)" }),
+        el("span", { class: "cd-sub", text: c.meaning ? "(판결의 의미·타임라인·재판기록·출처)" : "(타임라인·재판기록·출처)" }),
         el("span", { class: "cd-chevron", "aria-hidden": "true", html: CHEVRON_SVG })
       ),
       detailsBody
@@ -1344,6 +1375,99 @@
     });
   }
 
+  function sourceLinkRow(sources, cls) {
+    var row = el("div", { class: cls || "pf-sources" });
+    (sources || []).forEach(function (src) {
+      row.appendChild(el("a", {
+        class: "pf-source-link",
+        href: src.url,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        "aria-label": (src.outlet || "보도") + " " + (src.date || "") + " (새 창)"
+      }, (src.outlet || "보도") + (src.date ? " " + src.date : "") + " ↗"));
+    });
+    return row;
+  }
+
+  function buildPfArchiveItem(a, idx) {
+    var summary = el("summary", { class: "pf-archive-summary" },
+      el("span", { class: "pf-badge pf-badge--archive", text: a.badge || "창립 이전 아카이빙 · 직접 연대 아님" }),
+      el("span", { class: "pf-archive-name", text: a.title }),
+      a.resultLine ? el("span", { class: "pf-archive-result", text: a.resultLine }) : null,
+      el("span", { class: "pf-chevron", "aria-hidden": "true", text: "▾" })
+    );
+    var body = el("div", { class: "pf-archive-body" });
+    if (a.incidentShort) body.appendChild(el("p", { class: "pf-card-meta", text: "발생 " + a.incidentShort }));
+    if (a.facts && a.facts.length) {
+      var ul = el("ul", { class: "pf-facts" });
+      a.facts.forEach(function (x) { ul.appendChild(el("li", { text: x })); });
+      body.appendChild(el("div", { class: "pf-arrow-block" },
+        el("p", { class: "pf-arrow-label", text: "사실 요약" }), ul));
+    }
+    if (a.opinion && a.opinion.length) {
+      var ol = el("ul", { class: "pf-opinions" });
+      a.opinion.forEach(function (x) { ol.appendChild(el("li", { text: x })); });
+      body.appendChild(el("div", { class: "pf-arrow-block pf-arrow-block--opinion" },
+        el("p", { class: "pf-arrow-label", text: "기억할 이유 · [비호 해설·의견]" }), ol));
+    }
+    if (a.sources && a.sources.length) body.appendChild(sourceLinkRow(a.sources, "pf-sources"));
+    return el("details", { class: "pf-archive-item", id: "pf-item-" + (a.id || idx) }, summary, body);
+  }
+
+  function renderPreFounding() {
+    var host = els.solPreFounding;
+    if (!host) return;
+    var pf = state.preFounding;
+    if (!pf) { host.hidden = true; return; }
+    host.hidden = false;
+    host.replaceChildren();
+    var partial = pf.partialSolidarityCases || [];
+    var archive = pf.archive || [];
+    var directCount = state.solidarity.length;
+
+    host.appendChild(el("div", { class: "pf-summary pf-summary--single", role: "list", "aria-label": "비호 직접 연대 집계" },
+      el("div", { class: "pf-cell pf-cell--direct", role: "listitem" },
+        el("span", { class: "pf-cell-label", text: "비호 직접 연대" }),
+        el("span", { class: "pf-cell-value" }, el("strong", { text: String(directCount) }), el("span", { text: "건" }))
+      )
+    ));
+
+    partial.forEach(function (c) {
+      var card = el("article", { class: "pf-card pf-card--partial" });
+      card.appendChild(el("div", { class: "pf-badges" },
+        el("span", { class: "pf-badge pf-badge--case", text: "#" + pad2(c.caseNumber) + " 사건" })
+      ));
+      card.appendChild(el("h4", { class: "pf-card-title", text: c.title }));
+      if (c.metaText) card.appendChild(el("p", { class: "pf-card-meta", text: c.metaText }));
+      if (c.resultLine) card.appendChild(el("p", { class: "pf-result-line" },
+        el("span", { class: "pf-result-label", text: "원문 확인 결과" }), c.resultLine));
+      if (c.summary) card.appendChild(el("p", { class: "pf-desc", text: c.summary }));
+      card.appendChild(el("div", { class: "pf-links" },
+        el("button", { type: "button", class: "pf-btn pf-btn--primary", "data-pf-case-filter": String(c.caseNumber) }, "연대 기록 " + (c.relatedSolidarityIds || []).length + "건 보기"),
+        el("button", { type: "button", class: "pf-btn", "data-pf-case-jump": String(c.caseNumber) }, "#" + pad2(c.caseNumber) + " 사건 카드 보기")
+      ));
+      var recs = el("ul", { class: "pf-records", "aria-label": "#" + pad2(c.caseNumber) + " 관련 직접 연대 기록" });
+      (c.records || []).forEach(function (r) {
+        recs.appendChild(el("li", { class: "pf-rec" },
+          el("span", { class: "pf-rec-id", text: r.id }),
+          el("span", { class: "pf-rec-date", text: r.dateText }),
+          el("span", { class: "pf-rec-title", text: r.title })
+        ));
+      });
+      card.appendChild(recs);
+      if (c.sources && c.sources.length) card.appendChild(sourceLinkRow(c.sources, "pf-sources"));
+      host.appendChild(card);
+    });
+
+    if (archive.length) {
+      host.appendChild(el("div", { class: "pf-archive-head" },
+        el("h4", { class: "pf-archive-title", text: pf.sectionTitle || "비호 창립 이전 주요 사건 아카이빙 (2024.08.14 이전 · 직접 연대 아님)" }),
+        el("p", { class: "pf-archive-count", text: pf.sectionCountText || "9건 · 별도 집계 (비호 직접 연대 96건에 합산하지 않음)" })
+      ));
+      archive.forEach(function (a, i) { host.appendChild(buildPfArchiveItem(a, i)); });
+    }
+  }
+
   function renderSolidarity() {
     if (!els.solList) return;
     if (state.solFailed) {
@@ -1353,6 +1477,7 @@
     }
 
     renderSolidaritySummary();
+    renderPreFounding();
     $$('[data-tab-count="solidarity"]').forEach(function (n) { n.textContent = state.solidarity.length + "건"; });
 
     var baseYear = state.solidarity.filter(function (it) { return solMatches(it, "year"); });
@@ -1444,6 +1569,52 @@
     var panel = els.panelPolicy || $("#panel-policy");
     var count = panel ? panel.querySelectorAll(".policy-card").length : 0;
     $$('[data-tab-count="policy"]').forEach(function (n) { n.textContent = count + "건"; });
+  }
+
+  /* ---------- 정책·입법 동향 2축 필터 (성격 × 대상) ---------- */
+  var POLICY_KIND_LABELS = { all: "전체", legis: "입법", policy: "정책" };
+  var POLICY_TARGET_LABELS = { all: "전체", punish: "가해자 처벌·교정", victim: "피해자 보호·지원", system: "공통·제도" };
+
+  function policyKindOf(card) {
+    return (card.dataset.policyKind || "") === "legis" ? "legis" : "policy";
+  }
+
+  function renderPolicyFilter() {
+    var panel = els.panelPolicy || $("#panel-policy");
+    if (!panel) return;
+    var cards = $$(".policy-card", panel);
+    var shown = 0;
+    cards.forEach(function (card) {
+      var okKind = state.policyKind === "all" || policyKindOf(card) === state.policyKind;
+      var targets = (card.dataset.policyTarget || "").split(/\s+/).filter(Boolean);
+      var okTarget = state.policyTarget === "all" || targets.indexOf(state.policyTarget) !== -1;
+      var show = okKind && okTarget;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    $$(".policy-group", panel).forEach(function (g) {
+      var any = $$(".policy-card", g).some(function (c) { return !c.hidden; });
+      g.hidden = !any;
+    });
+    var empty = $("#policy-filter-empty");
+    if (empty) empty.hidden = shown > 0;
+    var line = $("#policy-filter-result");
+    if (line) {
+      var bits = ["정책·입법 동향 " + shown + "건"];
+      if (state.policyKind !== "all") bits.push("성격: " + POLICY_KIND_LABELS[state.policyKind]);
+      if (state.policyTarget !== "all") bits.push("대상: " + POLICY_TARGET_LABELS[state.policyTarget]);
+      line.textContent = bits.join(" · ");
+    }
+    $$("[data-policy-kind-filter]", panel).forEach(function (b) {
+      var on = b.dataset.policyKindFilter === state.policyKind;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$("[data-policy-target-filter]", panel).forEach(function (b) {
+      var on = b.dataset.policyTargetFilter === state.policyTarget;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function openSolidarityView() {
@@ -1736,6 +1907,32 @@
         jumpToCaseFromSolidarity(btn.dataset.caseJump);
       });
     }
+    var polFilters = $("#policy-filters");
+    if (polFilters) {
+      polFilters.addEventListener("click", function (ev) {
+        var kb = ev.target && ev.target.closest ? ev.target.closest("button[data-policy-kind-filter]") : null;
+        if (kb) { state.policyKind = kb.dataset.policyKindFilter; renderPolicyFilter(); return; }
+        var tb = ev.target && ev.target.closest ? ev.target.closest("button[data-policy-target-filter]") : null;
+        if (tb) { state.policyTarget = tb.dataset.policyTargetFilter; renderPolicyFilter(); }
+      });
+    }
+    if (els.solPreFounding) {
+      els.solPreFounding.addEventListener("click", function (ev) {
+        var fbtn = ev.target && ev.target.closest ? ev.target.closest("button[data-pf-case-filter]") : null;
+        if (fbtn) {
+          state.solYear = "all";
+          state.solType = "all";
+          state.solCase = Number(fbtn.dataset.pfCaseFilter);
+          renderSolidarity();
+          if (els.solResultLine && els.solResultLine.scrollIntoView) {
+            els.solResultLine.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+          return;
+        }
+        var jbtn = ev.target && ev.target.closest ? ev.target.closest("button[data-pf-case-jump]") : null;
+        if (jbtn) jumpToCaseFromSolidarity(jbtn.dataset.pfCaseJump);
+      });
+    }
     if (els.solResetInline) els.solResetInline.addEventListener("click", resetSolidarityFilters);
     if (els.solReset) els.solReset.addEventListener("click", resetSolidarityFilters);
 
@@ -1828,6 +2025,7 @@
     els.solEmpty = $("#sol-empty");
     els.solReset = $("#sol-reset");
     els.solResetInline = $("#sol-reset-inline");
+    els.solPreFounding = $("#sol-prefounding");
     els.solidarityActions = $("#solidarity-actions");
     els.solidarityEmpty = $("#solidarity .solidarity-empty");
     els.metricStrip = $("#metric-strip");
@@ -1837,6 +2035,7 @@
 
     bindEvents();
     renderPolicyCount();
+    renderPolicyFilter();
     /* details 토글 시 카드에 상태 클래스를 반영 (:has 미지원 브라우저 대체) */
     document.addEventListener("toggle", function (e) {
       var t = e.target;
@@ -1849,12 +2048,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261225-1", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261225-2", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261225-1", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261225-2", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
@@ -1891,6 +2090,7 @@
           return String(a.id || "").localeCompare(String(b.id || ""));
         });
         state.solidarity = solItems;
+        state.preFounding = (solid && solid.preFounding) ? solid.preFounding : null;
 
         if (data.meta && data.meta.updatedAt && els.updatedDates && els.updatedDates.length) {
           els.updatedDates.forEach(function (t) {

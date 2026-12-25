@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261225-1">
+  <link rel="stylesheet" href="styles.css?v=20261225-2">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -310,8 +310,9 @@
         <div class="view-panel view-panel--solidarity" id="panel-solidarity" role="tabpanel" aria-labelledby="tab-solidarity" hidden>
           <p class="sol-lead">
             비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록(X·인스타그램·외부 보도)으로 확인된 범위에서 모았습니다.
-            유형이 겹치는 활동은 여러 유형에 함께 셉니다.
           </p>
+
+          <section class="pf-section" id="sol-prefounding" aria-label="창립 이전 사건 아카이빙"></section>
 
           <div class="sol-summary" id="sol-summary" aria-label="연대 활동 유형별 요약 · 클릭하면 해당 유형으로 이동"></div>
           <p class="sol-summary-note">공개 기록 확인분 (2024.08~) · 중복 유형 포함</p>
@@ -353,11 +354,29 @@
             확인일 2026. 12. 24.(목).
           </p>
 
+          <div class="pol-filters" id="policy-filters" role="group" aria-label="정책·입법 동향 2축 필터">
+            <div class="pol-chip-row" role="group" aria-label="성격 축: 입법 또는 정책">
+              <span class="pol-chip-label" aria-hidden="true">성격</span>
+              <button type="button" class="pol-chip is-active" data-policy-kind-filter="all" aria-pressed="true">전체</button>
+              <button type="button" class="pol-chip" data-policy-kind-filter="legis" aria-pressed="false">입법</button>
+              <button type="button" class="pol-chip" data-policy-kind-filter="policy" aria-pressed="false">정책</button>
+            </div>
+            <div class="pol-chip-row" role="group" aria-label="대상 축: 가해자 처벌·교정, 피해자 보호·지원, 공통·제도">
+              <span class="pol-chip-label" aria-hidden="true">대상</span>
+              <button type="button" class="pol-chip is-active" data-policy-target-filter="all" aria-pressed="true">전체</button>
+              <button type="button" class="pol-chip" data-policy-target-filter="punish" aria-pressed="false">가해자 처벌·교정</button>
+              <button type="button" class="pol-chip" data-policy-target-filter="victim" aria-pressed="false">피해자 보호·지원</button>
+              <button type="button" class="pol-chip" data-policy-target-filter="system" aria-pressed="false">공통·제도</button>
+            </div>
+            <p class="pol-result-line" id="policy-filter-result" role="status" aria-live="polite">정책·입법 동향</p>
+            <p class="pol-note">입법 = 국회 발의·입법예고·시행령 / 정책 = 행정·실태조사·평가·예산. 처벌과 보호가 함께 든 항목은 두 대상에 함께 셉니다.</p>
+          </div>
+
           <section class="policy-group" aria-labelledby="policy-legis-title">
             <h3 class="policy-group-title" id="policy-legis-title">핵심 입법 동향 — 국회 발의 <span class="policy-group-sub">통과 전 미확정</span></h3>
             <div class="policy-cards">
 
-              <article class="policy-card" data-policy-kind="legis">
+              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--legis">입법·발의</span>
                   <span class="pc-fact">사실</span>
@@ -389,7 +408,7 @@
                 </footer>
               </article>
 
-              <article class="policy-card" data-policy-kind="legis">
+              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim system">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--legis">입법·발의</span>
                   <span class="pc-fact">사실</span>
@@ -422,7 +441,7 @@
                 </footer>
               </article>
 
-              <article class="policy-card" data-policy-kind="legis">
+              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim system">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--legis">입법·발의</span>
                   <span class="pc-fact">사실</span>
@@ -454,7 +473,7 @@
                 </footer>
               </article>
 
-              <article class="policy-card" data-policy-kind="legis">
+              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--legis">입법·발의</span>
                   <span class="pc-fact">사실</span>
@@ -486,7 +505,7 @@
                 </footer>
               </article>
 
-              <article class="policy-card policy-card--sub" data-policy-kind="legis">
+              <article class="policy-card policy-card--sub" data-policy-kind="legis" data-policy-target="punish victim">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--legis">입법·발의</span>
                   <span class="pc-fact">사실</span>
@@ -517,7 +536,7 @@
                 </footer>
               </article>
 
-              <article class="policy-card policy-card--sub" data-policy-kind="legis">
+              <article class="policy-card policy-card--sub" data-policy-kind="legis" data-policy-target="punish victim">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--legis">입법·발의</span>
                   <span class="pc-fact">사실</span>
@@ -555,7 +574,7 @@
             <h3 class="policy-group-title" id="policy-admin-title">행정·시행 — 법무부 <span class="policy-group-sub">이미 시행 중</span></h3>
             <div class="policy-cards">
 
-              <article class="policy-card" data-policy-kind="admin">
+              <article class="policy-card" data-policy-kind="admin" data-policy-target="victim">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--admin">행정·시행</span>
                   <span class="pc-fact">사실</span>
@@ -592,7 +611,7 @@
             <h3 class="policy-group-title" id="policy-rec-title">개선 권고 — 성평등가족부 <span class="policy-group-sub">30일 안에 고칠 계획 내기</span></h3>
             <div class="policy-cards">
 
-              <article class="policy-card" data-policy-kind="recommend">
+              <article class="policy-card" data-policy-kind="recommend" data-policy-target="victim system">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--recommend">개선 권고</span>
                   <span class="pc-fact">사실</span>
@@ -630,7 +649,7 @@
             <h3 class="policy-group-title" id="policy-press-title">관련 보도자료 · 후속 동향 — 성평등가족부 <span class="policy-group-sub">2026. 12. 22.~23.</span></h3>
             <div class="policy-cards">
 
-              <article class="policy-card" data-policy-kind="admin">
+              <article class="policy-card" data-policy-kind="admin" data-policy-target="punish victim">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--admin">행정·시행</span>
                   <span class="pc-fact">사실</span>
@@ -660,7 +679,7 @@
                 </footer>
               </article>
 
-              <article class="policy-card" data-policy-kind="admin">
+              <article class="policy-card" data-policy-kind="admin" data-policy-target="victim system">
                 <div class="pc-top">
                   <span class="pc-badge pc-badge--admin">행정·시행</span>
                   <span class="pc-fact">사실</span>
@@ -694,6 +713,8 @@
             </div>
           </section>
 
+          <p class="pol-empty" id="policy-filter-empty" hidden>조건에 맞는 정책·입법 동향이 없습니다. 다른 성격·대상을 눌러 보세요.</p>
+
           <p class="policy-footnote">※ 위 동향은 사건 카드의 ‘사실(재판 기록)’과 구분되는 제도·입법 참고 자료입니다. 발의·계류 중인 법안은 통과 전까지 확정된 제도가 아니며, ‘[비호의 해석]’ 표시 부분은 비호의 해석입니다. 확인일 2026. 12. 24.(목).</p>
         </div><!-- /panel-policy -->
       </div>
@@ -719,6 +740,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261225-1" defer></script>
+  <script src="app.js?v=20261225-2" defer></script>
 </body>
 </html>

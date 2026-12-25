@@ -10,7 +10,7 @@
     "officialEmail": "biho240816@gmail.com",
     "correctionEmail": "biho240816@gmail.com",
     "legalNotice": "공익적 사법감시 목적 · 공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 사실 정정·비공개 요청: biho240816@gmail.com",
-    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 2026. 12. 24. 2단 명명·6권역·쉬운 말 개편을 반영했다. 2026. 12. 24. 신규 사건 6건(#40~#45)과 #24·#28 보강을 반영했다. 2026. 12. 25. #34·#35 구속기소를 반영해 '수사 중'에서 '재판 중'으로 갱신했다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)'으로 적는다. 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 사건만 실명을 유지하고, 공개 결정이 없거나 익명으로 보호하는 사건은 A씨로 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 법원 재판 사건번호는 공개 보도·판결에서 확인되는 경우에도 홈페이지에는 싣지 않는다. 형사사건은 processStage(수사 중·재판 중·선고(확정 전)·최종 확정)와 incidentYear(발생 연도)로 분류한다. 발생일이 확인되지 않는 사건은 보도·인지 시점의 연도로 넣되, 사건 카드에 '발생일 미상'과 보도·인지 시점을 함께 적는다(예: #36 여수 중학생 딥페이크 — 발생일 미상 · 보도·인지 2026. 12. 11., incidentYear 2026). 지역(region)은 사건이 일어난 곳으로 강원권(원주)·수도권(서울·경기·인천)·영남권(부산·경남·대구 등)·제주권(제주)·충청권(대전·세종·충북·충남)·호남권(광주·전남·전북) 6개 권역으로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 사건 카드는 1단 제목(title)과 2단 부제(displaySubtitle)로 표시하고, 기존 제목은 legacyTitle에 보존해 검색에 함께 쓴다. 전남광주통합특별시가 공식 명칭이다. 범죄유형(crimeTypes)은 한국여성정책연구원(KWDI) 연구지표·UNODC ICCS/EIGE 국제 분류·국내 여성계 용법을 참고한 9개 유형(교제폭력·가정폭력·스토킹·성폭력·디지털 성폭력·비친밀·여성혐오 폭력·권력형·직장 성폭력·국가·기관 책임(민사)·비친밀 폭력(경계))의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다. disclosure.status의 '공개'는 법적 신상정보 공개가 결정돼 실명을 쓰는 11건에만 쓰고, #20처럼 재판부의 신상정보 공개·고지 명령은 있으나 피의자 신원이 비공개(A씨)인 사건은 '공개명령(신원 비공개)'으로 적는다. 페미사이드 표기 통일 기준과 지표 3종을 반영했다. femicideCategory는 45건을 겹치지 않는 7개 범주(친밀한 관계 페미사이드 10 · 비친밀·여성혐오/성폭력 페미사이드 6 · 강도·시비·기타 살해 경계 유보 5 · 살인미수(생존) 7 · 여성폭력·성착취·협박(비살인 형사) 12 · 생존자 방어·형사화 2 · 민사·국가/기관 책임 3)로 나눈 배타 분류다. priorWarning은 공식 신고·보호조치 이력(8건) 또는 형사처분·징계 이력(1건)이 확인된 9건에만 true이며 priorWarningType(official-report·criminal-disposition)과 priorWarningNote를 함께 적는다. 제목이 바뀐 4건(#17·#18·#21·#35)은 직전 1단 제목을 previousTitle에 보존해 검색에 함께 쓴다.",
+    "notes": "공개된 수사기관 발표와 언론 보도·공개 판결로 확인된 날짜·사실만 기록한다. 2026. 12. 24. 2단 명명·6권역·쉬운 말 개편을 반영했다. 2026. 12. 24. 신규 사건 6건(#40~#45)과 #24·#28 보강을 반영했다. 2026. 12. 25. #34·#35 구속기소를 반영해 '수사 중'에서 '재판 중'으로 갱신했다. 확인되지 않은 날짜는 추측하지 않고 '미정'으로 둔다. 기소 전에는 '피의자', 기소 후에는 '피고인'으로 표기한다. 신상공개 미실시 사건은 '없음(비공개)'으로 적는다. 피의자 신상정보 공개가 결정되지 않은 사건은 모두 'A씨'(공범·제3자는 'B씨', 복수 피의자는 'A씨 등 4명', 생존자 사건은 '생존자 A씨'·'피해자 A씨')로 쓰고 확인된 나이(피의자·피고인)를 함께 적는다. 법적 신상정보 공개가 결정된 사건만 실명을 유지하고, 공개 결정이 없거나 익명으로 보호하는 사건은 A씨로 적는다. 피해자·생존자의 나이 표기는 3단계로 적용한다. ① 젠더폭력 생존자 연대(2건)는 나이를 적지 않는다. ② 가해사건 중 성폭력·아동·청소년·소규모 지역/지인 등 신원 특정 우려 사건은 나이를 적지 않는다. ③ 가해사건 중 성인·비성폭력 공개 보도 사건만 '10대·20대·50대·60대·80대' 등 연령대로 적고, 정확한 세는 적지 않는다. 법원·수사기관은 피해자의 성씨·나이·사진 등 식별 정보를 원칙적으로 공개하지 않는다. 날짜는 YYYY. M. D.(요일) 형식으로 통일한다. 법원 재판 사건번호는 공개 보도·판결에서 확인되는 경우에도 홈페이지에는 싣지 않는다. 형사사건은 processStage(수사 중·재판 중·선고(확정 전)·최종 확정)와 incidentYear(발생 연도)로 분류한다. 발생일이 확인되지 않는 사건은 보도·인지 시점의 연도로 넣되, 사건 카드에 '발생일 미상'과 보도·인지 시점을 함께 적는다(예: #36 여수 중학생 딥페이크 — 발생일 미상 · 보도·인지 2026. 12. 11., incidentYear 2026). 지역(region)은 사건이 일어난 곳으로 강원권(원주)·수도권(서울·경기·인천)·영남권(부산·경남·대구 등)·제주권(제주)·충청권(대전·세종·충북·충남)·호남권(광주·전남·전북) 6개 권역으로 나누며, 재판지가 다른 사건(#01·#03)은 regionNote에 재판지를 병기한다. 사건 카드는 1단 제목(title)과 2단 부제(displaySubtitle)로 표시하고, 기존 제목은 legacyTitle에 보존해 검색에 함께 쓴다. 전남광주통합특별시가 공식 명칭이다. 범죄유형(crimeTypes)은 한국여성정책연구원(KWDI) 연구지표·UNODC ICCS/EIGE 국제 분류·국내 여성계 용법을 참고한 9개 유형(교제폭력·가정폭력·스토킹·성폭력·디지털 성폭력·비친밀·여성혐오 폭력·권력형·직장 성폭력·국가·기관 책임(민사)·비친밀 폭력(경계))의 복수 태그 배열로, 한 사건에 여러 유형이 겹칠 수 있다. 형사절차 진행(timeline)은 실제로 완료된 단계와 확정된 다음 기일만 화면에 표시한다. disclosure.status의 '공개'는 법적 신상정보 공개가 결정돼 실명을 쓰는 11건에만 쓰고, #20처럼 재판부의 신상정보 공개·고지 명령은 있으나 피의자 신원이 비공개(A씨)인 사건은 '공개명령(신원 비공개)'으로 적는다. 페미사이드 표기 통일 기준과 지표 3종을 반영했다. femicideCategory는 45건을 겹치지 않는 7개 범주(친밀한 관계 페미사이드 10 · 비친밀·여성혐오/성폭력 페미사이드 6 · 강도·시비·기타 살해 경계 유보 5 · 살인미수(생존) 7 · 여성폭력·성착취·협박(비살인 형사) 12 · 생존자 방어·형사화 2 · 민사·국가/기관 책임 3)로 나눈 배타 분류다. priorWarning은 공식 신고·보호조치 이력(8건) 또는 형사처분·징계 이력(1건)이 확인된 9건에만 true이며 priorWarningType(official-report·criminal-disposition)과 priorWarningNote를 함께 적는다. 제목이 바뀐 4건(#17·#18·#21·#35)은 직전 1단 제목을 previousTitle에 보존해 검색에 함께 쓴다. 2026. 12. 25. 아카이브 확장 1차분(선고 완료 18건 '판결의 의미' [비호 해설·의견] 박스 · 연대 기록 탭 창립 이전 사건 아카이빙 9건 · 정책·입법 동향 2축(성격 × 대상) 필터)을 반영하고, 기존 데이터 정정 3건(#07 대법원 확정 반영 · #04 타임라인 라벨 · 연대 기록 s60 법원명)을 바로잡았다.",
     "counts": {
       "total": 45,
       "criminal": 40,
@@ -99,8 +99,8 @@
     "processStageCounts": {
       "investigation": 9,
       "trial": 16,
-      "sentenced": 10,
-      "confirmed": 5
+      "sentenced": 9,
+      "confirmed": 6
     },
     "incidentYearLabels": {
       "2026": "2026",
@@ -585,7 +585,18 @@
         "국가·기관 책임(민사)"
       ],
       "femicideCategory": "civil-accountability",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "2심 탄원서 연대서명 3,796건을 모집해 서울고법에 접수하고, 2심 법정을 방청했다.",
+        "assessment": "배상액 8,304만 원(청구 3억 원의 약 4분의 1)이 확정됐다. 공직 사회 위력 관계 예방과 2차 가해 금지 의무의 실효성 확보가 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "posco-donghu-harassment-unfair-dismissal",
@@ -650,7 +661,7 @@
           "note": "비호 연대 발언문"
         },
         {
-          "label": "피고인 2심 승소",
+          "label": "원고(여성 노동자) 2심 승소",
           "date": "2025-06-12",
           "dateText": "2025. 6. 12.(목)",
           "state": "done",
@@ -677,8 +688,8 @@
           "url": "https://www.newspt.kr/news/articleView.html?idxno=400"
         }
       ],
-      "verifiedAt": "2026-12-23",
-      "verifiedText": "2026. 12. 23.(수)",
+      "verifiedAt": "2026-12-25",
+      "verifiedText": "2026. 12. 25.(금)",
       "caseType": "civil",
       "statusLabel": "소송 진행",
       "caseNumber": 4,
@@ -692,7 +703,18 @@
         "국가·기관 책임(민사)"
       ],
       "femicideCategory": "civil-accountability",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "기자회견 연대 발언과 2심 탄원서 연대서명 410명으로 해고 무효를 함께 촉구했다.",
+        "assessment": "2심은 성희롱 신고 뒤 해고를 보복으로 보고 해고 무효·정규직 복직을 인정했다. 신고 보복 금지·원청 책임 규정은 여전히 약하다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "gwangju-donggu-disability-association-harassment",
@@ -919,7 +941,18 @@
         "비친밀 폭력(경계)"
       ],
       "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "엄벌 탄원서와 기자회견 참여, 2심 방청과 피해자 어머니 면담으로 연대했다.",
+        "assessment": "2심은 항소를 기각해 징역 6년을 유지했다. 검찰은 징역 17년을 구형했으나 법원은 중상해만 인정해 형량이 가볍다는 지적이 가능하다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "jinju-convenience-store-misogyny-assault",
@@ -936,13 +969,13 @@
         ]
       },
       "title": "경남 진주 편의점 여성혐오 폭행 사건",
-      "displaySubtitle": "특수상해 등 · 여성혐오 범죄동기 첫 인정 (선고 · 확정 전 무죄)",
+      "displaySubtitle": "특수상해 등 · 여성혐오 범죄동기 첫 인정 (징역 3년 · 최종 확정)",
       "legacyTitle": "경남 진주시 편의점 여성혐오 폭행 사건 (여성혐오 범죄동기 첫 인정)",
       "incidentDate": "2023-11-04",
       "incidentDateText": "2023. 11. 4.(토) (비호 연대는 2024. 8.~)",
       "phase": "sentenced",
       "phaseLabel": "선고",
-      "stageLabel": "2심 징역 3년 · 여성혐오 범죄동기 인정",
+      "stageLabel": "대법원 확정 · 징역 3년",
       "location": "경상남도 진주시 하대동",
       "charges": "특수상해 등",
       "disclosure": {
@@ -960,7 +993,8 @@
       },
       "summary": [
         "2023. 11. 4. 경남 진주시 하대동 편의점에서 20대 여성 아르바이트생의 머리가 짧다는 이유로 “페미니스트니까 맞아도 된다”며 폭행하고 이를 말리던 50대 손님도 폭행 — 피해 여성은 청력 손상·이명 등 후유증",
-        "1심 징역 3년(심신미약 인정), 2심 징역 3년(2024. 10. 15. 창원지법 형사1부) — 항소심이 여성혐오를 ‘비난할 만한 범행동기’로 명시한 첫 판례"
+        "1심 징역 3년(심신미약 인정), 2심 징역 3년(2024. 10. 15. 창원지법 형사1부) — 항소심이 여성혐오를 ‘비난할 만한 범행동기’로 명시한 첫 판례",
+        "대법원 1부가 2024. 12. 30. 상고를 기각해 징역 3년이 확정됨 — 여성신문 2025. 1. 3. 보도 기준(대법원 공식 보도자료·판결문 원문은 미확인)"
       ],
       "timeline": [
         {
@@ -985,12 +1019,11 @@
           "note": "창원지법 형사1부(이주연 부장판사) — 검사·피고인 항소 기각 · 징역 3년 · 여성혐오를 비난할 만한 범행동기로 명시"
         },
         {
-          "label": "대법원 상고 결과",
-          "date": null,
-          "dateText": "미확인",
-          "state": "pending",
-          "stateText": "미확인",
-          "note": "2026. 12. 23. 현재까지 공개 보도로 확인되지 않음"
+          "label": "피고인 대법원 상고 기각(확정)",
+          "date": "2024-12-30",
+          "dateText": "2024. 12. 30.(월)",
+          "state": "done",
+          "note": "대법원 1부 — 상고 기각 · 징역 3년 확정 (여성신문 2025. 1. 3. 보도)"
         }
       ],
       "sources": [
@@ -1011,22 +1044,39 @@
           "date": "2024. 10. 17.",
           "title": "“페미는 맞아야 돼” 진주 편의점 폭행, ‘여성 혐오 사건’ 첫 인정 판결",
           "url": "https://www.hankookilbo.com/news/article/A2024101710390000748"
+        },
+        {
+          "outlet": "여성신문",
+          "date": "2025. 1. 3.",
+          "title": "‘진주 편의점 여성혐오 폭행사건’ 가해자, 징역 3년 확정",
+          "url": "https://www.womennews.co.kr/news/articleView.html?idxno=256612"
         }
       ],
-      "verifiedAt": "2026-12-23",
-      "verifiedText": "2026. 12. 23.(수)",
+      "verifiedAt": "2026-12-25",
+      "verifiedText": "2026. 12. 25.(금)",
       "caseType": "criminal",
       "caseNumber": 7,
       "caseNumberText": "#07",
-      "processStage": "sentenced",
-      "processStageLabel": "선고(확정 전)",
+      "processStage": "confirmed",
+      "processStageLabel": "최종 확정",
       "incidentYear": 2023,
       "region": "영남권",
       "crimeTypes": [
         "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonlethal-violence",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "1심 방청연대와 엄벌 탄원서 작성, 2심 선고 방청과 기자회견으로 연대했다.",
+        "assessment": "여성혐오를 '비난할 만한 범행동기'로 적은 첫 판례이나, 심신미약을 인정해 징역 3년에 그쳤다. 혐오 동기 형 가중 규정은 없다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "geoje-dating-violence-death",
@@ -1147,7 +1197,18 @@
         "스토킹"
       ],
       "femicideCategory": "intimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "1·2심 방청·기자회견, 2심 엄벌 탄원서, 상고 촉구 민원으로 연대했다.",
+        "assessment": "대법원에서 징역 12년이 확정됐다. 검찰 구형(20년)에 못 미치고 살인 혐의도 적용되지 않아 교제폭력처벌법 제정이 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "jeonju-university-district-rape-murder-attempt",
@@ -1254,7 +1315,18 @@
         "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "attempted-murder",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "1심 방청연대 세 차례, 2심 방청·결심 방청 두 차례 연대했다.",
+        "assessment": "2심은 항소를 기각해 징역 30년을 유지했다. 검찰의 무기징역 구형에 못 미치고, 야간 귀갓길 성폭력 예방과 피해자 보호가 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "gunsan-intimate-partner-violence-self-defense",
@@ -1400,7 +1472,18 @@
       "femicideCategory": "survivor-defense",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "경찰 신고·고소 31회(23회 보도 병존)"
+      "priorWarningNote": "경찰 신고·고소 31회(23회 보도 병존)",
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "선처 탄원서 4,362건을 모으고 기자회견·특별사면 촉구 연서명·면회로 연대했다.",
+        "assessment": "2심은 원심을 파기해 징역 10년으로 감형했고 정당방위는 인정되지 않았다. 31차례 신고에도 실질적 보호조치가 없었던 예방 실패가 남는다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "busan-yeonje-officetel-ex-partner-murder",
@@ -1510,7 +1593,18 @@
         "스토킹"
       ],
       "femicideCategory": "intimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "1심 징역 25년을 2심이 30년으로 높여 대법원에서 확정됐다. 이별 후 스토킹 신고에 대한 초기 대응과 보호조치가 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "suncheon-park-dae-seong-murder",
@@ -1627,7 +1721,18 @@
         "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "1·2심 방청·탄원(1심 약 3만 명·2심 1,006명, 8개 단체). 무기징역은 20년 뒤 가석방 가능(형법 제72조)해 사형 선고를 요구했다.",
+        "assessment": "사형 요구는 받아들여지지 않고 무기징역 확정. '가석방 없는 종신형' 입법 공백이 남았다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "changwon-hidden-camera-victim-assault",
@@ -1851,7 +1956,18 @@
         "성폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "1·2심 모두 무기징역을 선고했고, 대법원 결과는 미확인이다. 밀집 주거 공간 이웃 간 범죄 예방과 1인 거주 여성의 주거 안전이 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "seocheon-random-stabbing-murder",
@@ -1975,7 +2091,18 @@
         "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "미아역·서천 여성혐오 살인사건 규탄 연대에 참여했다. 직접 방청·탄원 기록은 확인되지 않는다.",
+        "assessment": "2심은 검찰의 항소를 기각해 무기징역을 유지했다. 한 달 전부터 범행을 예고했는데도 사전에 차단되지 못한 예방 공백이 남는다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "seoul-mia-dong-mart-stabbing",
@@ -2099,7 +2226,18 @@
         "비친밀·여성혐오 폭력"
       ],
       "femicideCategory": "nonintimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": "미아역·서천 여성혐오 살인사건 규탄 연대에 참여했다. 직접 방청·탄원 기록은 확인되지 않는다.",
+        "assessment": "무기징역이 확정됐다. 마트에 진열된 흉기를 그대로 쓴 점은 흉기 판매 규제의 공백을, 온라인 여성혐오 문화와 폭력의 연결을 다시 묻는다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "seoul-suyu-dong-restaurant-stabbing",
@@ -2203,7 +2341,18 @@
       ],
       "previousTitle": "서울 강북 수유동 여성 업주 페미사이드",
       "femicideCategory": "boundary-homicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "1심 무기징역을 2심이 파기하고 징역 45년을 선고했다(고령·치료비 참작). 사안의 중대성에 형량이 상응하는지, 대법원 판단이 남았다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "daegu-jijeo-dong-restaurant-attempted-murder",
@@ -2754,7 +2903,18 @@
         "성폭력"
       ],
       "femicideCategory": "attempted-murder",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "1심 징역 35년을 2심이 25년으로 감형했다(검찰 구형 무기징역). 살인미수·성폭력 사안에서 감형 폭이 크다는 비판이 가능하다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "gyeonggi-bucheon-wonmi-goldshop-robbery-murder",
@@ -3211,7 +3371,18 @@
       ],
       "previousTitle": "경기 부천 원미구 여성 업주 강도 페미사이드 (김성호)",
       "femicideCategory": "boundary-homicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "무기징역이 확정됐다. 비호는 젠더 맥락이 확인되지 않는 경계 사례로 유보한다. 1인 점포 방범과 전자장치 부착 기준이 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "gangwon-wonju-dating-assault-quasi-rape-death",
@@ -4783,7 +4954,18 @@
         "교제폭력"
       ],
       "femicideCategory": "intimate-femicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "1심에서 무기징역과 전자장치 20년이 선고됐고, 항소·확정 여부는 미확인이다. 퇴거 불응 등 사전 위험 정황에 대한 보호조치가 남은 과제다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "chungnam-hongseong-stalking-murder",
@@ -5137,7 +5319,18 @@
         "스토킹"
       ],
       "femicideCategory": "boundary-homicide",
-      "priorWarning": false
+      "priorWarning": false,
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "2심도 징역 30년을 유지했고 상고·확정 여부는 미확인이다. 30여 회 스토킹 신고·보호조치의 실효성이 의문이며, 비호는 경계 살해로 유보했다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "gwangju-ex-partner-stalking-190",
@@ -5428,7 +5621,18 @@
       "femicideCategory": "nonlethal-violence",
       "priorWarning": true,
       "priorWarningType": "official-report",
-      "priorWarningNote": "잠정조치·고소 취하"
+      "priorWarningNote": "잠정조치·고소 취하",
+      "meaning": {
+        "label": "[비호 해설·의견]",
+        "boxTitle": "판결의 의미",
+        "partLabels": {
+          "solidarity": "비호 연대 · 요구",
+          "assessment": "판결 평가 · 남은 과제"
+        },
+        "solidarity": null,
+        "assessment": "1심에서 징역 2년과 치료프로그램 40시간이 선고됐다. 잠정조치 위반까지 인정된 점에 비해 형이 비례하는지 검토가 필요하다.",
+        "note": "공개된 사실과 분리된 비호의 해설·의견"
+      }
     },
     {
       "id": "gwangju-gokseong-vehicle-kidnap-detention",
