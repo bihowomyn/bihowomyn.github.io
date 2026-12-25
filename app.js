@@ -746,7 +746,7 @@
       body.appendChild(buildRulings(tr.rulings, tr.rulingsStatusNote, srcIndex));
     }
     /* [시안 2026-12-25] 「기록 포인트」·「제도·정책 시사점」·「사법감시 관점」(commentary)은 재판 기록 안에서 빼고,
-       재판 기록 바로 아래 「사법 감시 관점 [비호 의견]」 단독 섹션 하나로 합칩니다. */
+       재판 기록 바로 아래 「사법 감시 관점 비호 의견」 단독 섹션 하나로 합칩니다. */
     if (tr.separateProceedings && tr.separateProceedings.length) body.appendChild(buildSeparateProceedings(tr.separateProceedings, srcIndex));
     if (tr.sources && tr.sources.length) body.appendChild(buildTrialSources(tr.sources));
     if (tr.verifiedText) body.appendChild(el("p", { class: "trial-verified", text: "재판 기록 확인 · " + tr.verifiedText }));
@@ -793,7 +793,7 @@
     return wrap;
   }
 
-  /* ---------- 사법 감시 관점 — [비호 의견] 단독 섹션 (재판 기록 바로 아래) ----------
+  /* ---------- 사법 감시 관점 — 비호 의견 단독 섹션 (재판 기록 바로 아래) ----------
      2026-12-25 시안: 상단 「판결의 의미」 박스 + 재판 기록 안 사법감시 관점(commentary)을
      이 한 곳으로 통합합니다. 공개된 사실 영역(타임라인·재판 기록)과 분리된 의견 섹션이며,
      법원의 공식 판단이 아님을 안내 줄로 밝힙니다.
@@ -803,7 +803,7 @@
      - trialRecord.commentary 항목은 '함께 기록할 감시 지점'으로 아래에 붙입니다.
        data["justiceView"].commentaryOmit 에 적은 라벨은 대표 의견과 겹쳐 생략합니다. */
   var JUSTICE_VIEW_TITLE = "사법 감시 관점";
-  var JUSTICE_VIEW_BADGE = "[비호 의견]";
+  var JUSTICE_VIEW_BADGE = "비호 의견";
   var JUSTICE_VIEW_NOTE = "공개된 사실과 분리된 비호의 의견이며, 법원의 공식 판단이 아닙니다.";
   var JUSTICE_VIEW_EXTRA_TITLE = "함께 기록할 감시 지점";
 
@@ -971,7 +971,7 @@
     var detailsBody = el("div", { class: "case-details-body" }, meta);
     /* [시안 2026-12-25] 「발생 지역」·「범죄유형」·「진행 현황」 줄과 상단 「판결의 의미」 박스 제거.
        지역·단계는 카드 상단 배지에, 범죄유형은 상단 필터 칩·검색에 그대로 남습니다.
-       판결의 의미는 재판 기록 아래 「사법 감시 관점 [비호 의견]」 하나로 통합합니다. */
+       판결의 의미는 재판 기록 아래 「사법 감시 관점 비호 의견」 하나로 통합합니다. */
     var relatedActs = solidarityForCase(num);
     if (relatedActs.length) {
       detailsBody.appendChild(el("p", { class: "cd-solidarity" },
@@ -992,7 +992,7 @@
     }
     detailsBody.appendChild(timelineBlock);
     if (trialBlock) detailsBody.appendChild(trialBlock);
-    /* [시안 2026-12-25] 사법 감시 관점 [비호 의견] — 재판 기록 바로 아래(재판 기록 없는 선고 건은 타임라인 아래) 단독 섹션 */
+    /* [시안 2026-12-25] 사법 감시 관점 비호 의견 — 재판 기록 바로 아래(재판 기록 없는 선고 건은 타임라인 아래) 단독 섹션 */
     var justiceBlock = buildJusticeView(c);
     if (justiceBlock) detailsBody.appendChild(justiceBlock);
     detailsBody.appendChild(foot);
@@ -2107,12 +2107,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261225-4", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261225-5", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261225-4", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261225-5", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
