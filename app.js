@@ -733,7 +733,8 @@
     var srcIndex = buildSourceIndex(tr.sources || []);
     var body = el("div", { class: "trial-body" });
 
-    body.appendChild(buildBasicInfo(tr));
+    /* [시안 2026-12-25] 「재판 기본정보」 박스(심급·법원·재판부·재판장·사건번호·심리 상태·주요 혐의) 제거.
+       같은 정보는 타임라인·주요 기일·판결 요지에 남아 있는지 전수 점검(README 표 참고). */
     if (tr.nextHearing) body.appendChild(buildNextHearing(tr.nextHearing));
     if (tr.hearings && tr.hearings.length) body.appendChild(buildHearings(tr.hearings, srcIndex));
     if (tr.materialFacts && tr.materialFacts.length) body.appendChild(buildMaterialFacts(tr.materialFacts, srcIndex));
@@ -744,16 +745,15 @@
     if ((tr.rulings && tr.rulings.length) || tr.rulingsStatusNote) {
       body.appendChild(buildRulings(tr.rulings, tr.rulingsStatusNote, srcIndex));
     }
-    if (tr.recordPoints && tr.recordPoints.length) body.appendChild(buildRecordPoints(tr.recordPoints, srcIndex));
+    /* [시안 2026-12-25] 「기록 포인트」·「제도·정책 시사점」·「사법감시 관점」(commentary)은 재판 기록 안에서 빼고,
+       재판 기록 바로 아래 「사법 감시 관점 [비호 의견]」 단독 섹션 하나로 합칩니다. */
     if (tr.separateProceedings && tr.separateProceedings.length) body.appendChild(buildSeparateProceedings(tr.separateProceedings, srcIndex));
-    if (tr.commentary && tr.commentary.length) body.appendChild(buildCommentary(tr.commentary));
-    if (tr.policyImplications && tr.policyImplications.length) body.appendChild(buildPolicy(tr.policyImplications));
     if (tr.sources && tr.sources.length) body.appendChild(buildTrialSources(tr.sources));
     if (tr.verifiedText) body.appendChild(el("p", { class: "trial-verified", text: "재판 기록 확인 · " + tr.verifiedText }));
 
     var summary = el("summary", { class: "trial-summary" },
       el("span", { class: "trial-badge", text: "재판 기록" }),
-      el("span", { class: "trial-summary-text", text: "법원·재판부 · 주요 기일 · 핵심 쟁점 · 구형/양형 · 사법감시 관점(비호의 해석)" }),
+      el("span", { class: "trial-summary-text", text: "주요 기일 · 핵심 쟁점 · 공방 · 구형/양형 · 판결 요지" }),
       el("span", { class: "trial-chevron", "aria-hidden": "true", text: "▾" })
     );
 
@@ -789,6 +789,74 @@
     }
     if (m.assessment) {
       wrap.appendChild(buildMeaningPart("meaning-part--assessment", labels.assessment || "판결 평가 · 남은 과제", m.assessment));
+    }
+    return wrap;
+  }
+
+  /* ---------- 사법 감시 관점 — [비호 의견] 단독 섹션 (재판 기록 바로 아래) ----------
+     2026-12-25 시안: 상단 「판결의 의미」 박스 + 재판 기록 안 사법감시 관점(commentary)을
+     이 한 곳으로 통합합니다. 공개된 사실 영역(타임라인·재판 기록)과 분리된 의견 섹션이며,
+     법원의 공식 판단이 아님을 안내 줄로 밝힙니다.
+     - data["justiceView"].opinion 이 있으면 그것이 대표 의견(#21 류상현 님 문구),
+       없으면 meaning.assessment(판결 평가 · 남은 과제)를 대표 의견으로 씁니다.
+     - meaning.solidarity가 있으면 같은 섹션 안에 「비호 연대 · 요구」로 함께 표시합니다.
+     - trialRecord.commentary 항목은 '함께 기록할 감시 지점'으로 아래에 붙입니다.
+       data["justiceView"].commentaryOmit 에 적은 라벨은 대표 의견과 겹쳐 생략합니다. */
+  var JUSTICE_VIEW_TITLE = "사법 감시 관점";
+  var JUSTICE_VIEW_BADGE = "[비호 의견]";
+  var JUSTICE_VIEW_NOTE = "공개된 사실과 분리된 비호의 의견이며, 법원의 공식 판단이 아닙니다.";
+  var JUSTICE_VIEW_EXTRA_TITLE = "함께 기록할 감시 지점";
+
+  function justiceViewContent(c) {
+    var m = c.meaning || {};
+    var tr = c.trialRecord || {};
+    var jv = c.justiceView || {};
+    var omit = jv.commentaryOmit || [];
+    var main = jv.opinion || m.assessment || "";
+    var solidarity = m.solidarity || "";
+    var solidarityLabel = (m.partLabels && m.partLabels.solidarity) || "비호 연대 · 요구";
+    var items = (tr.commentary || []).filter(function (x) {
+      return x && x.text && omit.indexOf(x.label) === -1;
+    }).map(function (x) {
+      return {
+        label: String(x.label || "").replace(/^사법\s*감시\s*관점\s*—\s*/, "").trim(),
+        text: x.text
+      };
+    });
+    if (!main && !solidarity && !items.length) return null;
+    return { main: main, solidarity: solidarity, solidarityLabel: solidarityLabel, items: items };
+  }
+
+  function hasJusticeView(c) {
+    return !!justiceViewContent(c);
+  }
+
+  function buildJusticeView(c) {
+    var jv = justiceViewContent(c);
+    if (!jv) return null;
+    var wrap = el("section", { class: "justice-view", "aria-label": JUSTICE_VIEW_TITLE + " — 비호 의견" });
+    wrap.appendChild(el("div", { class: "jv-head" },
+      el("h4", { class: "jv-title", text: JUSTICE_VIEW_TITLE }),
+      el("span", { class: "jv-badge", text: JUSTICE_VIEW_BADGE })
+    ));
+    wrap.appendChild(el("p", { class: "jv-note", text: JUSTICE_VIEW_NOTE }));
+    if (jv.main) wrap.appendChild(el("p", { class: "jv-main", text: jv.main }));
+    if (jv.solidarity) {
+      wrap.appendChild(el("div", { class: "jv-part jv-part--solidarity" },
+        el("p", { class: "jv-part-label", text: jv.solidarityLabel }),
+        el("p", { class: "jv-text", text: jv.solidarity })
+      ));
+    }
+    if (jv.items.length) {
+      var list = el("div", { class: "jv-items" });
+      if (jv.main || jv.solidarity) list.appendChild(el("p", { class: "jv-items-title", text: JUSTICE_VIEW_EXTRA_TITLE }));
+      jv.items.forEach(function (x) {
+        list.appendChild(el("div", { class: "jv-item" },
+          x.label ? el("p", { class: "jv-item-label", text: x.label }) : null,
+          el("p", { class: "jv-text", text: x.text })
+        ));
+      });
+      wrap.appendChild(list);
     }
     return wrap;
   }
@@ -901,25 +969,9 @@
     );
 
     var detailsBody = el("div", { class: "case-details-body" }, meta);
-    var regionText = regionOf(c) || shortRegion(c) || "미확인";
-    var regionLine = el("p", { class: "cd-region" },
-      el("span", { class: "cd-region-label", text: "발생 지역" }),
-      el("strong", { text: regionText }),
-      c.regionNote ? el("span", { class: "cd-region-note", text: c.regionNote }) : null
-    );
-    detailsBody.appendChild(regionLine);
-    if (crimeTypesOf(c).length) {
-      detailsBody.appendChild(el("p", { class: "cd-crimes" },
-        el("span", { class: "cd-region-label", text: "범죄유형" }),
-        el("span", { class: "cd-crime-list", text: crimeTypesOf(c).join(" · ") })
-      ));
-    }
-    if (c.stageLabel) {
-      detailsBody.appendChild(el("p", { class: "cd-stage", text: "진행 현황 · " + c.stageLabel }));
-    }
-    if (c.meaning) {
-      detailsBody.appendChild(buildMeaningBox(c));
-    }
+    /* [시안 2026-12-25] 「발생 지역」·「범죄유형」·「진행 현황」 줄과 상단 「판결의 의미」 박스 제거.
+       지역·단계는 카드 상단 배지에, 범죄유형은 상단 필터 칩·검색에 그대로 남습니다.
+       판결의 의미는 재판 기록 아래 「사법 감시 관점 [비호 의견]」 하나로 통합합니다. */
     var relatedActs = solidarityForCase(num);
     if (relatedActs.length) {
       detailsBody.appendChild(el("p", { class: "cd-solidarity" },
@@ -940,12 +992,15 @@
     }
     detailsBody.appendChild(timelineBlock);
     if (trialBlock) detailsBody.appendChild(trialBlock);
+    /* [시안 2026-12-25] 사법 감시 관점 [비호 의견] — 재판 기록 바로 아래(재판 기록 없는 선고 건은 타임라인 아래) 단독 섹션 */
+    var justiceBlock = buildJusticeView(c);
+    if (justiceBlock) detailsBody.appendChild(justiceBlock);
     detailsBody.appendChild(foot);
 
     var details = el("details", { class: "case-details" },
       el("summary", { class: "case-details-summary" },
         el("span", { class: "cd-label", text: "자세히 보기" }),
-        el("span", { class: "cd-sub", text: c.meaning ? "(판결의 의미·타임라인·재판기록·출처)" : "(타임라인·재판기록·출처)" }),
+        el("span", { class: "cd-sub", text: "(" + ["타임라인"].concat(c.trialRecord ? ["재판기록"] : []).concat(hasJusticeView(c) ? ["사법 감시 관점"] : []).concat(["출처"]).join("·") + ")" }),
         el("span", { class: "cd-chevron", "aria-hidden": "true", html: CHEVRON_SVG })
       ),
       detailsBody
@@ -2052,12 +2107,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261225-3", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261225-4", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261225-3", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261225-4", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
