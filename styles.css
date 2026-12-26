@@ -3836,3 +3836,241 @@ details[open] > .fold-summary .fold-chev { transform: rotate(180deg); }
   border-bottom: 1px solid var(--brand-tint-border);
   overflow-wrap: anywhere;
 }
+
+/* ==========================================================================
+   2026-12-27 알짜 기능 이식 시안 (로컬 전용 · proposals/biho-gem-transplant-20261227)
+   ① 재판 확인 우선 정렬 · 보조 배지 · 관심 사건(별표)
+   ② 다가오는 재판 일정 3분류 탭 · 종일 확인 알림(.ics)
+   ③ 연대 기록 키워드 검색
+   ④ 현재 조건 링크 복사
+   ========================================================================== */
+
+/* ① 보조 배지 · 별표 */
+.case-card-summary .cb-urgent {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cb-urgent--urgent { background: var(--brand-deep); border: 1px solid var(--brand-deep); color: #fff; }
+.cb-urgent--checking { background: #fff; border: 1px dashed var(--brand-deep); color: var(--brand-deep-hover); }
+.case-card-summary .cb-star {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--brand-orange);
+}
+
+.card-star-row { display: flex; }
+.card-star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.card-star-btn:hover { background: var(--brand-tint); border-color: var(--brand-orange); color: var(--brand-deep-hover); }
+.card-star-btn.is-on { background: var(--brand-tint); border-color: var(--brand-tint-border); color: var(--brand-deep-hover); }
+.card-star-btn:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+
+/* ① 정렬 · 관심 사건만 칩 (터치 높이 44px) */
+#sort-chips .chip,
+#interest-chips .chip { height: 44px; padding: 0 15px; }
+#interest-chips .chip-count { min-width: 22px; height: 22px; }
+#interest-chips .chip.is-active { background: var(--brand-deep); border-color: var(--brand-deep); }
+
+.year-heading.sort-heading { flex-wrap: wrap; row-gap: 2px; }
+.year-heading.sort-heading .year-heading-note { flex-basis: 100%; }
+
+/* ② 재판 일정 3분류 탭 · .ics */
+.hb-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+.hb-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 4px 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.hb-tab:hover { border-color: var(--brand-orange); }
+.hb-tab:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 1px; }
+.hb-tab.is-active { background: var(--brand-deep); border-color: var(--brand-deep); color: #fff; }
+.hb-tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.hb-tab.is-active .hb-tab-count { background: rgba(255, 255, 255, .26); color: #fff; }
+
+.hb-note {
+  margin: 8px 2px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hb-actions { display: flex; margin: 8px 0 2px; }
+.hb-actions[hidden] { display: none !important; }
+.hb-ics-all {
+  width: 100%;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid var(--brand-tint-border);
+  border-radius: 10px;
+  background: var(--brand-tint);
+  color: var(--brand-deep-hover);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.hb-ics-all:hover { background: #FFE3CE; border-color: var(--brand-orange); }
+.hb-ics-all:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+
+.hb-panel[hidden] { display: none !important; }
+.hb-subnote {
+  margin: 4px 2px 2px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.hb-empty { padding: 14px 4px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+
+.hb-row { display: flex; align-items: stretch; gap: 4px; }
+.hb-row > .hb-item { flex: 1 1 auto; min-width: 0; width: auto; }
+.hb-ics {
+  flex: none;
+  width: 32px;
+  min-height: 44px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  margin: 4px 2px 4px 0;
+  padding: 2px 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--brand-deep-hover);
+  font-weight: 800;
+  line-height: 1.1;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.hb-ics:hover { background: var(--brand-tint); border-color: var(--brand-orange); }
+.hb-ics:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 1px; }
+.hb-ics-cal { display: inline-flex; width: 14px; height: 14px; }
+.hb-ics-cal svg { display: block; width: 14px; height: 14px; }
+.hb-ics-word { font-size: 10px; font-weight: 700; color: var(--text-secondary); }
+.hb-kind.is-checking { background: #fff; color: var(--brand-deep-hover); border: 1px dashed var(--brand-deep); }
+.hb-kind.is-unknown { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-strong); }
+.hb-date--unknown { color: var(--text-secondary); font-size: 11.5px; }
+
+/* 새 기일 행은 오른쪽 화살표 없이 5칸(데스크톱) / 3칸(모바일) 배치 */
+.hb-item { grid-template-columns: 138px 60px 34px minmax(0, 1fr) minmax(0, 186px); }
+@media (max-width: 700px) {
+  .hb-item {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "date kind name"
+      "num court court";
+  }
+  .hb-kind.is-checking { padding: 1px 5px; font-size: 10px; }
+  .sol-filters .chip { height: 44px; }
+}
+
+/* ③ 연대 기록 검색 */
+.sol-search { margin-top: 16px; }
+.sol-search .search-wrap { flex: none; width: 100%; min-width: 0; }
+#sol-search-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 48px 0 46px;
+  border: 1px solid var(--line-2);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color .18s ease, box-shadow .18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#sol-search-input::placeholder { color: var(--muted-2); }
+#sol-search-input:hover { border-color: #C4BEAE; }
+#sol-search-input:focus { outline: none; border-color: var(--brand-deep); box-shadow: 0 0 0 4px rgba(184, 67, 0, .14); }
+#sol-search-input::-webkit-search-cancel-button { display: none; }
+.sol-search .search-clear { width: 44px; height: 44px; right: 2px; }
+
+/* ④ 현재 조건 링크 복사 */
+.filter-share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 10px; }
+.filter-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid var(--brand-tint-border);
+  border-radius: 12px;
+  background: var(--brand-tint);
+  color: var(--brand-deep-hover);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.filter-share-btn:hover { background: #FFE3CE; border-color: var(--brand-orange); }
+.filter-share-btn:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 2px; }
+.filter-share-status { font-size: 11.5px; font-weight: 700; color: var(--brand-deep-hover); }

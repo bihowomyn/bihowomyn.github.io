@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261226-9">
+  <link rel="stylesheet" href="styles.css?v=20261227-1">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -260,7 +260,21 @@
               <span class="fold-chev" aria-hidden="true">▾</span>
             </summary>
             <div class="fold-body">
-              <ol class="hearing-board-list" id="hearing-board-list"></ol>
+              <!-- [알짜 기능 2026-12-27] 예정 기일 / 지난 미확인 / 기일 미정 3분류 탭 + .ics 저장 -->
+              <div class="hb-tabs" id="hb-tabs" role="tablist" aria-label="재판 일정 분류">
+                <button class="hb-tab is-active" type="button" role="tab" id="hb-tab-upcoming" data-hb-tab="upcoming" aria-selected="true" aria-controls="hb-panel-upcoming">예정 기일 <span class="hb-tab-count" data-hb-count="upcoming">0</span></button>
+                <button class="hb-tab" type="button" role="tab" id="hb-tab-past" data-hb-tab="past" aria-selected="false" aria-controls="hb-panel-past" tabindex="-1">지난 미확인 <span class="hb-tab-count" data-hb-count="past">0</span></button>
+                <button class="hb-tab" type="button" role="tab" id="hb-tab-unknown" data-hb-tab="unknown" aria-selected="false" aria-controls="hb-panel-unknown" tabindex="-1">기일 미정 <span class="hb-tab-count" data-hb-count="unknown">0</span></button>
+              </div>
+              <p class="hb-note" id="hb-note">방청 전 해당 법원에서 다시 확인해 주세요 · 실제 공판 시간이 아닌 종일 확인 알림</p>
+              <div class="hb-actions" id="hb-actions">
+                <button class="hb-ics-all" id="hb-ics-all" type="button" aria-label="예정 기일 전체를 달력 종일 확인 알림(.ics)으로 저장">예정 기일 전체 .ics 저장</button>
+              </div>
+              <div class="hb-panel" id="hb-panel-upcoming" role="tabpanel" aria-labelledby="hb-tab-upcoming">
+                <ol class="hearing-board-list" id="hearing-board-list"></ol>
+              </div>
+              <div class="hb-panel" id="hb-panel-past" role="tabpanel" aria-labelledby="hb-tab-past" hidden></div>
+              <div class="hb-panel" id="hb-panel-unknown" role="tabpanel" aria-labelledby="hb-tab-unknown" hidden></div>
             </div>
           </details>
 
@@ -272,6 +286,11 @@
               <span class="fold-chev" aria-hidden="true">▾</span>
             </summary>
             <div class="fold-body">
+        <!-- [알짜 기능 2026-12-27] 현재 검색·필터 조건을 주소로 복사 -->
+        <div class="filter-share-row">
+          <button class="filter-share-btn" id="share-filter-btn" type="button">현재 조건 링크 복사</button>
+          <span class="filter-share-status" id="share-filter-status" role="status" aria-live="polite"></span>
+        </div>
         <div class="toolbar">
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -293,6 +312,8 @@
           <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
           <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
           <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 위 ‘유형별 집계’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>53</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
+          <div class="chip-row" id="sort-chips" data-label="정렬" role="group" aria-label="사건 정렬 순서"></div>
+          <div class="chip-row" id="interest-chips" data-label="관심" role="group" aria-label="관심 사건만 보기"></div>
         </div>
             </div>
           </details>
@@ -331,6 +352,16 @@
           </p>
 
           <section class="pf-section" id="sol-prefounding" aria-label="창립 이전 사건 아카이빙"></section>
+
+          <!-- [알짜 기능 2026-12-27] 연대 기록 키워드 검색 -->
+          <div class="sol-search" role="search" aria-label="연대 기록 검색">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <label class="sr-only" for="sol-search-input">연대 기록 검색</label>
+              <input id="sol-search-input" type="search" placeholder="활동명 · 내용 검색" autocomplete="off" spellcheck="false">
+              <button id="sol-search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+            </div>
+          </div>
 
           <div class="sol-summary" id="sol-summary" aria-label="연대 활동 유형별 요약 · 클릭하면 해당 유형으로 이동"></div>
           <p class="sol-summary-note">공개 기록 확인분 (2024.08~) · 중복 유형 포함</p>
@@ -759,6 +790,7 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261226-9" defer></script>
+  <script src="app.js?v=20261227-1" defer></script>
+  <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
 </body>
 </html>
