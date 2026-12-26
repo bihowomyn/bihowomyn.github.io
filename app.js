@@ -181,6 +181,16 @@
     return String(iso || "").slice(0, 10).replace(/-/g, ".");
   }
 
+  /* 재판·선고 기일이 아닌 타임라인 항목(방송 예고 등)은 다가오는 기일 집계에서 뺍니다.
+     카드 안 타임라인 줄 자체는 그대로 보입니다. */
+  function isHearingTimelineItem(t) {
+    if (!t) return false;
+    if (t.nonHearing === true) return false;
+    if (t.kind === "broadcast") return false;
+    if (/방송/.test(t.label || "")) return false;
+    return true;
+  }
+
   function getNextHearing(c) {
     var today = todayKST();
     var tr = c.trialRecord || {};
@@ -188,7 +198,7 @@
       return { date: tr.nextHearing.date, kind: tr.nextHearing.kind || "다음 기일" };
     }
     var upcoming = (c.timeline || []).filter(function (t) {
-      return t.state !== "done" && t.state !== "unconfirmed" && t.date && t.date >= today;
+      return isHearingTimelineItem(t) && t.state !== "done" && t.state !== "unconfirmed" && t.date && t.date >= today;
     }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     if (upcoming.length) return { date: upcoming[0].date, kind: upcoming[0].label || "다음 기일" };
     return null;
@@ -280,7 +290,7 @@
       };
     }
     var upcoming = (c.timeline || []).filter(function (t) {
-      return t.state !== "done" && t.state !== "unconfirmed" && t.date && t.date >= today;
+      return isHearingTimelineItem(t) && t.state !== "done" && t.state !== "unconfirmed" && t.date && t.date >= today;
     }).sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
     if (upcoming.length) {
       var t = upcoming[0];
@@ -2111,12 +2121,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261226-4", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261226-5", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261226-4", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261226-5", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
