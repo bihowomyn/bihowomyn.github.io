@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261226-8">
+  <link rel="stylesheet" href="styles.css?v=20261226-9">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -50,124 +50,127 @@
   </header>
 
   <main id="top">
-    <!-- 상단 통합 안내: 업데이트 · 기록 원칙 · 제보·정정·비공개·연대 문의 -->
-    <section class="notice-bar" id="notice" role="note" aria-label="업데이트·기록 원칙·제보 안내">
-      <div class="container notice-inner">
-        <div class="notice-row notice-meta">
-          <span class="notice-item"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-26">2026. 12. 26.(토)</time></span>
-        </div>
-        <p class="notice-row notice-principle">
-          <strong class="notice-key">기록 원칙</strong>
-          <span>공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 피해자 신상 비공개</span>
-        </p>
-        <div class="notice-row notice-report">
-          <p class="notice-report-line">
-            <strong class="notice-key">제보·정정·비공개·연대 문의</strong>
-            <span>DM·멘션 대신 이메일로 보내 주세요 <span class="notice-muted">(비공개 개인정보 제외)</span></span>
-          </p>
-          <details class="notice-details" id="report-guide">
-            <summary>제보 시 포함 항목 보기</summary>
-            <div class="notice-details-body">
-              <ul class="notice-checklist" aria-label="보낼 때 포함해 주실 내용">
-                <li><span class="rc-mark" aria-hidden="true">①</span>사건명/일시</li>
-                <li><span class="rc-mark" aria-hidden="true">②</span>관할 법원/수사기관</li>
-                <li><span class="rc-mark" aria-hidden="true">③</span>공개 보도 링크</li>
-                <li><span class="rc-mark" aria-hidden="true">④</span>요청 내용(제보/정정/비공개)</li>
-              </ul>
-              <p class="notice-caution">피해자 실명·신분증 등 비공개 개인정보는 제외하고 보내 주세요.</p>
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-    <!-- 아카이브 -->
-    <section class="archive" id="archive" aria-labelledby="archive-title">
+    <section class="archive archive--simple" id="archive" aria-labelledby="archive-title">
       <div class="container">
-        <header class="section-head">
-          <div class="section-head-copy">
-            <p class="kicker">사건 추적 · 연대 활동 · 정책·입법 동향</p>
-            <h1 id="archive-title">비호 사법감시 아카이브</h1>
-            <p class="section-desc">
-              비호(庇護) : 비혼호남여성모임은 2024년부터 호남권역을 중심으로 전국 젠더폭력·페미사이드 사건이 수사·재판·선고 과정에서 잊히지 않도록 끝까지 추적합니다.
-              공개된 사실과 무죄추정 원칙 아래 사전 신고 등 전조·유형 기록, 방청·탄원 등 연대 활동, 정책·입법 동향을 한곳에 모은 공익 아카이브입니다.
-            </p>
-          </div>
+
+        <!-- 히어로(슬림): 제목 + 1~2줄 소개 (전체 소개 문단과 안내는 아래 '기록 원칙·제보·안내 보기' 접힘 안에 그대로) -->
+        <header class="hero-slim">
+          <h1 id="archive-title">비호 사법감시 아카이브</h1>
+          <p class="hero-slim-desc">2024년부터 젠더폭력·페미사이드 사건의 수사·재판·선고를 추적합니다. 공개된 사실과 무죄추정 원칙 아래 기록합니다.</p>
+          <p class="hero-updated"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-26">2026. 12. 26.(토)</time></p>
         </header>
 
-        <!-- 처음 오신 분께 — 보는 법 (기본 접힘) -->
-        <details class="guide-box" id="how-to-read">
-          <summary class="guide-summary">
-            <span class="guide-badge">안내</span>
-            <span class="guide-title">처음 오신 분께 — 보는 법</span>
-            <span class="guide-flow-mini" aria-hidden="true">수사 → 기소·재판 → 선고 → 확정</span>
-            <span class="guide-chevron" aria-hidden="true">▾</span>
+        <!-- 기록 원칙 · 제보 · 안내(접힘) — 기존 상단 안내 바 + 전체 소개 문단 + '처음 오신 분께 — 보는 법' -->
+        <details class="fold notice-fold" id="notice">
+          <summary class="fold-summary notice-fold-summary">
+            <span class="notice-fold-title">기록 원칙·제보·안내 보기</span>
+            <span class="fold-chev" aria-hidden="true">▾</span>
+            <span class="notice-fold-preview">공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 피해자 신상 비공개</span>
           </summary>
-          <div class="guide-body">
-            <div class="guide-flow" role="group" aria-label="형사절차 전체 흐름: 수사, 기소·재판, 선고, 확정">
-              <div class="guide-flow-step">
-                <span class="guide-flow-num" aria-hidden="true">1</span>
-                <strong>수사</strong>
-                <span>경찰·중수청 등이 사실 확인</span>
-              </div>
-              <span class="guide-flow-arrow" aria-hidden="true">→</span>
-              <div class="guide-flow-step">
-                <span class="guide-flow-num" aria-hidden="true">2</span>
-                <strong>기소·재판</strong>
-                <span>공소청 검사가 재판 요청 · 법원에서 다툼</span>
-              </div>
-              <span class="guide-flow-arrow" aria-hidden="true">→</span>
-              <div class="guide-flow-step">
-                <span class="guide-flow-num" aria-hidden="true">3</span>
-                <strong>선고</strong>
-                <span>법원이 유·무죄와 처벌 결정</span>
-              </div>
-              <span class="guide-flow-arrow" aria-hidden="true">→</span>
-              <div class="guide-flow-step">
-                <span class="guide-flow-num" aria-hidden="true">4</span>
-                <strong>확정</strong>
-                <span>더 다툴 수 없는 최종 판결</span>
-              </div>
+          <div class="fold-body notice-fold-body">
+            <div class="notice-row notice-meta">
+              <span class="notice-item"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-26">2026. 12. 26.(토)</time></span>
             </div>
-            <ol class="guide-list">
-              <li><strong>익명·피해자 보호</strong> — 생존자·소규모 지역/지인 사건 등 신원이 드러날 수 있으면 이름·나이를 가려 적습니다. <em>(공개 보도된 성인·비성폭력 사건만 ‘20대’ 같은 연령대 표기)</em></li>
-              <li><strong>사실 확인·무죄추정</strong> — 최종 판결 전에는 무죄로 추정합니다. 공개 기록만 적고, 확인 안 된 날짜·결과는 ‘미정’·‘미확인’으로 둡니다. <em>(사실과 ‘비호의 해석’ 구분)</em></li>
-              <li><strong>정정·비공개 요청</strong> — <a href="#report-guide">상단 제보·정정 안내</a>로 알려 주시면 확인 후 고치거나 비공개 처리합니다.</li>
-            </ol>
-            <details class="guide-terms" id="guide-terms">
-              <summary class="guide-terms-summary">처음 보는 사건 용어<span class="guide-terms-chevron" aria-hidden="true">▾</span></summary>
-              <dl class="guide-term-list">
-                <div class="guide-term">
-                  <dt>송치 · 기소</dt>
-                  <dd>사건 넘기기(경찰·중수청 등 → 공소청) / 재판 요청(공소청 검사 → 법원)</dd>
+            <p class="notice-row notice-principle">
+              <strong class="notice-key">기록 원칙</strong>
+              <span>공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 피해자 신상 비공개</span>
+            </p>
+            <div class="notice-row notice-report">
+              <p class="notice-report-line">
+                <strong class="notice-key">제보·정정·비공개·연대 문의</strong>
+                <span>DM·멘션 대신 이메일로 보내 주세요 <span class="notice-muted">(비공개 개인정보 제외)</span></span>
+              </p>
+              <details class="notice-details" id="report-guide">
+                <summary>제보 시 포함 항목 보기</summary>
+                <div class="notice-details-body">
+                  <ul class="notice-checklist" aria-label="보낼 때 포함해 주실 내용">
+                    <li><span class="rc-mark" aria-hidden="true">①</span>사건명/일시</li>
+                    <li><span class="rc-mark" aria-hidden="true">②</span>관할 법원/수사기관</li>
+                    <li><span class="rc-mark" aria-hidden="true">③</span>공개 보도 링크</li>
+                    <li><span class="rc-mark" aria-hidden="true">④</span>요청 내용(제보/정정/비공개)</li>
+                  </ul>
+                  <p class="notice-caution">피해자 실명·신분증 등 비공개 개인정보는 제외하고 보내 주세요.</p>
                 </div>
-                <div class="guide-term">
-                  <dt>구속 · 불구속</dt>
-                  <dd>유치장·구치소에 들어가 조사·재판<strong>(구속)</strong> / 밖에서 일상생활을 하며 조사·재판<strong>(불구속)</strong></dd>
+              </details>
+            </div>
+            <p class="notice-intro-kicker">사건 추적 · 연대 활동 · 정책·입법 동향</p>
+            <p class="notice-intro-full">비호(庇護) : 비혼호남여성모임은 2024년부터 호남권역을 중심으로 전국 젠더폭력·페미사이드 사건이 수사·재판·선고 과정에서 잊히지 않도록 끝까지 추적합니다. 공개된 사실과 무죄추정 원칙 아래 사전 신고 등 전조·유형 기록, 방청·탄원 등 연대 활동, 정책·입법 동향을 한곳에 모은 공익 아카이브입니다.</p>
+        <!-- 처음 오신 분께 — 보는 법 (기본 접힘) -->
+            <details class="guide-box" id="how-to-read">
+              <summary class="guide-summary">
+                <span class="guide-badge">안내</span>
+                <span class="guide-title">처음 오신 분께 — 보는 법</span>
+                <span class="guide-flow-mini" aria-hidden="true">수사 → 기소·재판 → 선고 → 확정</span>
+                <span class="guide-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="guide-body">
+                <div class="guide-flow" role="group" aria-label="형사절차 전체 흐름: 수사, 기소·재판, 선고, 확정">
+                  <div class="guide-flow-step">
+                    <span class="guide-flow-num" aria-hidden="true">1</span>
+                    <strong>수사</strong>
+                    <span>경찰·중수청 등이 사실 확인</span>
+                  </div>
+                  <span class="guide-flow-arrow" aria-hidden="true">→</span>
+                  <div class="guide-flow-step">
+                    <span class="guide-flow-num" aria-hidden="true">2</span>
+                    <strong>기소·재판</strong>
+                    <span>공소청 검사가 재판 요청 · 법원에서 다툼</span>
+                  </div>
+                  <span class="guide-flow-arrow" aria-hidden="true">→</span>
+                  <div class="guide-flow-step">
+                    <span class="guide-flow-num" aria-hidden="true">3</span>
+                    <strong>선고</strong>
+                    <span>법원이 유·무죄와 처벌 결정</span>
+                  </div>
+                  <span class="guide-flow-arrow" aria-hidden="true">→</span>
+                  <div class="guide-flow-step">
+                    <span class="guide-flow-num" aria-hidden="true">4</span>
+                    <strong>확정</strong>
+                    <span>더 다툴 수 없는 최종 판결</span>
+                  </div>
                 </div>
-                <div class="guide-term">
-                  <dt>구형 · 선고 · 확정</dt>
-                  <dd>검사가 요청한 처벌<strong>(구형)</strong> / 법원이 정한 처벌·결과<strong>(선고)</strong> / 더 다툴 수 없는 최종 판결<strong>(확정)</strong></dd>
-                </div>
-                <div class="guide-term">
-                  <dt>피의자 · 피고인</dt>
-                  <dd>재판 전 조사받는 사람<strong>(피의자)</strong> / 재판받는 사람<strong>(피고인)</strong></dd>
-                </div>
-                <div class="guide-term">
-                  <dt>관계 기준 3분류</dt>
-                  <dd>가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나눕니다. 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 두고, 생존자 방어·형사화와 민사·국가·기관 책임은 따로 둡니다.</dd>
-                </div>
-              </dl>
+                <ol class="guide-list">
+                  <li><strong>익명·피해자 보호</strong> — 생존자·소규모 지역/지인 사건 등 신원이 드러날 수 있으면 이름·나이를 가려 적습니다. <em>(공개 보도된 성인·비성폭력 사건만 ‘20대’ 같은 연령대 표기)</em></li>
+                  <li><strong>사실 확인·무죄추정</strong> — 최종 판결 전에는 무죄로 추정합니다. 공개 기록만 적고, 확인 안 된 날짜·결과는 ‘미정’·‘미확인’으로 둡니다. <em>(사실과 ‘비호의 해석’ 구분)</em></li>
+                  <li><strong>정정·비공개 요청</strong> — <a href="#report-guide">상단 제보·정정 안내</a>로 알려 주시면 확인 후 고치거나 비공개 처리합니다.</li>
+                </ol>
+                <details class="guide-terms" id="guide-terms">
+                  <summary class="guide-terms-summary">처음 보는 사건 용어<span class="guide-terms-chevron" aria-hidden="true">▾</span></summary>
+                  <dl class="guide-term-list">
+                    <div class="guide-term">
+                      <dt>송치 · 기소</dt>
+                      <dd>사건 넘기기(경찰·중수청 등 → 공소청) / 재판 요청(공소청 검사 → 법원)</dd>
+                    </div>
+                    <div class="guide-term">
+                      <dt>구속 · 불구속</dt>
+                      <dd>유치장·구치소에 들어가 조사·재판<strong>(구속)</strong> / 밖에서 일상생활을 하며 조사·재판<strong>(불구속)</strong></dd>
+                    </div>
+                    <div class="guide-term">
+                      <dt>구형 · 선고 · 확정</dt>
+                      <dd>검사가 요청한 처벌<strong>(구형)</strong> / 법원이 정한 처벌·결과<strong>(선고)</strong> / 더 다툴 수 없는 최종 판결<strong>(확정)</strong></dd>
+                    </div>
+                    <div class="guide-term">
+                      <dt>피의자 · 피고인</dt>
+                      <dd>재판 전 조사받는 사람<strong>(피의자)</strong> / 재판받는 사람<strong>(피고인)</strong></dd>
+                    </div>
+                    <div class="guide-term">
+                      <dt>관계 기준 3분류</dt>
+                      <dd>가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나눕니다. 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 두고, 생존자 방어·형사화와 민사·국가·기관 책임은 따로 둡니다.</dd>
+                    </div>
+                  </dl>
+                </details>
+                <ul class="guide-notes">
+                  <li>강도·폭행·살인 등 죄명만 보면 젠더폭력으로 보이지 않아도, 여성 표적·관계·스토킹 맥락이 확인되면 해설에 함께 적습니다. <em>(사실과 비호의 해석은 나눠 표시)</em></li>
+                  <li>신상공개가 결정된 <strong><span data-named-count>14</span>건</strong>만 실명으로 적고, 나머지는 <em>A씨</em>(공범·제3자는 B씨)로 씁니다.</li>
+                  <li>지역 칩은 사건 발생지 <strong>6권역</strong>으로 묶었습니다. <em>(민사 #01·#03은 상세에 재판지 서울 함께 표기)</em></li>
+                </ul>
+              </div>
             </details>
-            <ul class="guide-notes">
-              <li>강도·폭행·살인 등 죄명만 보면 젠더폭력으로 보이지 않아도, 여성 표적·관계·스토킹 맥락이 확인되면 해설에 함께 적습니다. <em>(사실과 비호의 해석은 나눠 표시)</em></li>
-              <li>신상공개가 결정된 <strong><span data-named-count>14</span>건</strong>만 실명으로 적고, 나머지는 <em>A씨</em>(공범·제3자는 B씨)로 씁니다.</li>
-              <li>지역 칩은 사건 발생지 <strong>6권역</strong>으로 묶었습니다. <em>(민사 #01·#03은 상세에 재판지 서울 함께 표기)</em></li>
-            </ul>
           </div>
         </details>
 
-        <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 (모바일 B안 2줄 기본) -->
-        <div class="view-tabs" role="tablist" aria-label="아카이브 보기 전환">
+        <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 (모바일 1줄) -->
+        <div class="view-tabs view-tabs--oneline" role="tablist" aria-label="아카이브 보기 전환">
           <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
             <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">53건</span>
           </button>
@@ -181,89 +184,94 @@
 
         <div class="view-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
 
-        <!-- 2단 요약 스트립 (클릭 시 해당 필터로 바로 이동) -->
-        <div class="summary-strip" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
-          <div class="strip-row strip-row--top" role="group" aria-label="상위 분류 합계">
-            <button class="strip-item strip-item--all" type="button" data-strip-type="all">
-              <span class="strip-label">전체</span><strong class="strip-num" data-count="all">0</strong>
-            </button>
-            <button class="strip-item strip-item--criminal" type="button" data-strip-type="criminal">
-              <span class="strip-label">가해사건</span><strong class="strip-num" data-count="criminal">0</strong>
-            </button>
-            <button class="strip-item strip-item--survivor" type="button" data-strip-type="survivor">
-              <span class="strip-label">생존자 연대</span><strong class="strip-num" data-count="survivor">0</strong>
-            </button>
-            <button class="strip-item strip-item--civil" type="button" data-strip-type="civil">
-              <span class="strip-label">민사 · 연대</span><strong class="strip-num" data-count="civil">0</strong>
-            </button>
-          </div>
-          <div class="strip-row strip-row--sub" role="group" aria-label="가해사건(형사) 형사 과정별">
-            <span class="strip-sub-label" aria-hidden="true">가해사건(형사)</span>
-            <button class="strip-item strip-item--stage" type="button" data-strip-stage="investigation">
-              <span class="strip-label">수사 중</span><strong class="strip-num" data-count="stage-investigation">0</strong>
-            </button>
-            <button class="strip-item strip-item--stage" type="button" data-strip-stage="trial">
-              <span class="strip-label">재판 중</span><strong class="strip-num" data-count="stage-trial">0</strong>
-            </button>
-            <button class="strip-item strip-item--stage" type="button" data-strip-stage="sentenced">
-              <span class="strip-label">선고(확정 전)</span><strong class="strip-num" data-count="stage-sentenced">0</strong>
-            </button>
-            <button class="strip-item strip-item--stage" type="button" data-strip-stage="confirmed">
-              <span class="strip-label">최종 확정</span><strong class="strip-num" data-count="stage-confirmed">0</strong>
-            </button>
-          </div>
-        </div>
-
-        <!-- 페미사이드 지표 3종 · 관계 기준 유형별 집계 (접이식 패널, 2026-12-26 관계 기준 3분류) -->
-        <section class="metric-strip" id="metric-strip" aria-label="페미사이드 지표 요약">
-          <div class="metric-row" role="group" aria-label="핵심 지표 필터">
-            <button class="metric-item metric-item--homicide" type="button" data-metric-filter="female-homicide" aria-pressed="false" title="여성살해(사망) 사건만 보기">
-              <span class="metric-label">여성살해(사망)</span><strong class="metric-value" data-metric-count="female-homicide">0</strong>
-            </button>
-            <button class="metric-item metric-item--attempted" type="button" data-metric-filter="attempted" aria-pressed="false" title="살인미수(생존) 사건만 보기">
-              <span class="metric-label">살인미수(생존)</span><strong class="metric-value" data-metric-count="attempted">0</strong>
-            </button>
-            <button class="metric-item metric-item--warning" type="button" data-metric-filter="warning" aria-pressed="false" title="전조 이력이 확인된 사건만 보기">
-              <span class="metric-label">전조 확인</span><strong class="metric-value" data-metric-count="warning">0</strong>
-            </button>
-            <button class="metric-toggle" type="button" id="metric-toggle" aria-expanded="false" aria-controls="metric-details">
-              <span class="metric-toggle-label">유형별 집계</span><span class="metric-caret" aria-hidden="true">▾</span>
-            </button>
-          </div>
-          <details class="metric-details" id="metric-details">
-            <summary class="sr-only">유형별 집계 상세 보기</summary>
-            <div class="metric-panel">
-              <div class="metric-panel-head">
-                <h3 class="metric-panel-title">관계 기준 6개 유형별 집계</h3>
-                <span class="metric-total">합계 <strong data-metric-total>0</strong>건</span>
+          <!-- 요약 스트립(한 줄, 누르면 해당 필터로) + '세부 집계 보기' 접힘 -->
+          <div class="summary-strip summary-strip--compact" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
+            <div class="strip-compact" role="group" aria-label="사건 현황 요약">
+              <button class="sc-item sc-item--all" type="button" data-strip-type="all">
+                <span class="sc-label">전체</span><strong class="sc-num" data-count="all">53</strong>
+                <span class="sc-sub" data-strip-sub>가해 48 · 생존자·민사 5</span>
+              </button>
+              <button class="sc-item sc-item--ongoing" type="button" data-strip-stage="ongoing">
+                <span class="sc-label">진행 중</span><strong class="sc-num" data-count="stage-ongoing">0</strong>
+              </button>
+              <button class="sc-item sc-item--sentenced" type="button" data-strip-stage="sentenced">
+                <span class="sc-label">선고</span><strong class="sc-num" data-count="stage-sentenced">0</strong>
+              </button>
+              <button class="sc-item sc-item--confirmed" type="button" data-strip-stage="confirmed">
+                <span class="sc-label">확정</span><strong class="sc-num" data-count="stage-confirmed">0</strong>
+              </button>
+            </div>
+            <details class="metric-details" id="metric-details">
+              <summary class="metric-toggle" id="metric-toggle" aria-expanded="false" aria-controls="metric-details">
+                <span class="metric-toggle-label">세부 집계 보기</span><span class="metric-caret" aria-hidden="true">▾</span>
+              </summary>
+              <div class="metric-panel metric-panel--simple" id="metric-strip" aria-label="페미사이드 지표·유형별 세부 집계">
+                <div class="metric-grid" role="group" aria-label="사건 분류·형사 과정 세부 집계 (누르면 해당 필터로 이동)">
+                  <button class="mg-item" type="button" data-strip-type="criminal"><span class="mg-label">가해사건</span><strong class="mg-num" data-count="criminal">0</strong></button>
+                  <button class="mg-item" type="button" data-strip-type="survivor"><span class="mg-label">생존자 연대</span><strong class="mg-num" data-count="survivor">0</strong></button>
+                  <button class="mg-item" type="button" data-strip-type="civil"><span class="mg-label">민사·연대</span><strong class="mg-num" data-count="civil">0</strong></button>
+                  <button class="mg-item" type="button" data-strip-stage="investigation"><span class="mg-label">수사 중</span><strong class="mg-num" data-count="stage-investigation">0</strong></button>
+                  <button class="mg-item" type="button" data-strip-stage="trial"><span class="mg-label">재판 중</span><strong class="mg-num" data-count="stage-trial">0</strong></button>
+                </div>
+                <div class="metric-row metric-row--simple" role="group" aria-label="핵심 지표 필터">
+                  <button class="metric-item metric-item--homicide" type="button" data-metric-filter="female-homicide" aria-pressed="false" title="여성살해(사망) 사건만 보기">
+                    <span class="metric-label">여성살해(사망)</span><strong class="metric-value" data-metric-count="female-homicide">0</strong>
+                  </button>
+                  <button class="metric-item metric-item--attempted" type="button" data-metric-filter="attempted" aria-pressed="false" title="살인미수(생존) 사건만 보기">
+                    <span class="metric-label">살인미수(생존)</span><strong class="metric-value" data-metric-count="attempted">0</strong>
+                  </button>
+                  <button class="metric-item metric-item--warning" type="button" data-metric-filter="warning" aria-pressed="false" title="전조 이력이 확인된 사건만 보기">
+                    <span class="metric-label">전조 확인</span><strong class="metric-value" data-metric-count="warning">0</strong>
+                  </button>
+                </div>
+                <div class="metric-panel-head">
+                  <h3 class="metric-panel-title">관계 기준 6개 유형별 집계</h3>
+                  <span class="metric-total">합계 <strong data-metric-total>0</strong>건</span>
+                </div>
+                <ul class="metric-bars" id="metric-bars" aria-label="관계 기준 6개 배타 유형별 사건 수"></ul>
+                <p class="metric-relation-note"><strong>관계 기준 3분류</strong> — 가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나누고, 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 둡니다. <strong>생존자 방어·형사화</strong>, <strong>민사·국가·기관 책임</strong>은 관계와 별개의 예외 범주입니다.</p>
+                <p class="metric-warning-note"><strong>전조 확인 <span data-metric-count="warning">0</span>건</strong> — 공식 신고·보호조치 <span data-metric-warning="official-report">0</span>건 + 형사처분·징계 <span data-metric-warning="criminal-disposition">0</span>건</p>
+                <p class="metric-policy-note">비호는 사건 제목을 사실과 혐의 중심으로 표기하고, 사망이 발생한 여성살해와 생존 미수는 지표·분류로 구분해 집계합니다. 관계 분류는 공개 보도로 확인된 가해자와 피해자의 관계를 기준으로 합니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다.</p>
               </div>
-              <ul class="metric-bars" id="metric-bars" aria-label="관계 기준 6개 배타 유형별 사건 수"></ul>
-              <p class="metric-relation-note"><strong>관계 기준 3분류</strong> — 가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나누고, 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 둡니다. <strong>생존자 방어·형사화</strong>, <strong>민사·국가·기관 책임</strong>은 관계와 별개의 예외 범주입니다.</p>
-              <p class="metric-warning-note"><strong>전조 확인 <span data-metric-count="warning">0</span>건</strong> — 공식 신고·보호조치 <span data-metric-warning="official-report">0</span>건 + 형사처분·징계 <span data-metric-warning="criminal-disposition">0</span>건</p>
-              <p class="metric-policy-note">비호는 사건 제목을 사실과 혐의 중심으로 표기하고, 사망이 발생한 여성살해와 생존 미수는 지표·분류로 구분해 집계합니다. 관계 분류는 공개 보도로 확인된 가해자와 피해자의 관계를 기준으로 합니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다.</p>
+            </details>
+          </div>
+
+          <!-- ✊ 연대 행동(접힘): 실제로 진행·검증된 연대만 표시 -->
+          <details class="fold solidarity-fold" id="solidarity">
+            <summary class="fold-summary">
+              <span class="fold-icon" aria-hidden="true">✊</span>
+              <h3 class="fold-title" id="solidarity-title">연대 행동</h3>
+              <span class="fold-meta" id="solidarity-fold-meta"></span>
+              <span class="fold-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="fold-body">
+              <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
+              <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
+              <p class="solidarity-guide">예정 공판 방청 연대는 아래 <a href="#upcoming-hearings">'다가오는 재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
             </div>
           </details>
-        </section>
 
-        <!-- ✊ 연대 행동 카드: 실제로 진행·검증된 연대만 표시 (다가오는 기일 보드 바로 위) -->
-        <section class="solidarity-band" id="solidarity" aria-labelledby="solidarity-title">
-          <h3 class="solidarity-title" id="solidarity-title"><span class="solidarity-icon" aria-hidden="true">✊</span>연대 행동</h3>
-          <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
-          <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
-          <p class="solidarity-guide">예정 공판 방청 연대는 아래 <a href="#upcoming-hearings">'다가오는 재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
-        </section>
+          <!-- 다가오는 재판 일정(접힘) — data/cases.json 자동 렌더링 -->
+          <details class="fold hearing-fold" id="upcoming-hearings" hidden>
+            <summary class="fold-summary hearing-fold-summary">
+              <span class="hearing-board-dot" aria-hidden="true"></span>
+              <h3 class="fold-title" id="hearing-board-title">다가오는 재판 일정</h3>
+              <span class="hearing-board-count" id="hearing-board-count"></span>
+              <span class="fold-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="fold-body">
+              <ol class="hearing-board-list" id="hearing-board-list"></ol>
+            </div>
+          </details>
 
-        <!-- 다가오는 재판 일정 미니 보드 (data/cases.json 자동 렌더링) -->
-        <section class="hearing-board" id="upcoming-hearings" aria-labelledby="hearing-board-title" hidden>
-          <div class="hearing-board-head">
-            <h3 class="hearing-board-title" id="hearing-board-title">
-              <span class="hearing-board-dot" aria-hidden="true"></span>다가오는 재판 일정
-            </h3>
-            <span class="hearing-board-count" id="hearing-board-count"></span>
-          </div>
-          <ol class="hearing-board-list" id="hearing-board-list"></ol>
-        </section>
-
+          <!-- 검색 · 분류 필터(접힘) -->
+          <details class="fold filter-fold" id="filter-fold">
+            <summary class="fold-summary">
+              <span class="fold-title">검색 · 분류 필터</span>
+              <span class="fold-meta">유형 · 연도 · 권역 · 범죄유형</span>
+              <span class="fold-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="fold-body">
         <div class="toolbar">
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -286,11 +294,15 @@
           <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
           <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 위 ‘유형별 집계’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>53</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
         </div>
+            </div>
+          </details>
 
         <div class="result-row">
           <p class="result-line" id="result-line" role="status" aria-live="polite">사건을 불러오는 중…</p>
           <button class="reset-filters-inline" id="reset-filters-inline" type="button" hidden>↺ 필터 초기화</button>
         </div>
+
+        <p class="list-innocence-note" id="list-innocence-note">※ 수사·재판·선고(확정 전) 사건은 모두 확정 전 무죄추정 원칙을 따릅니다.</p>
 
         <div class="case-list" id="case-list"></div>
 
@@ -739,6 +751,7 @@
       </div>
       <div class="footer-meta">
         <p class="footer-updated">최종 확인 <time id="updated-date" data-updated-date datetime="2026-12-26">2026. 12. 26.(토)</time></p>
+        <p class="footer-contact">제보·정정·비공개 문의 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
         <p class="footer-copy">© 2026 비호(庇護) : 비혼호남여성모임</p>
       </div>
     </div>
@@ -746,6 +759,6 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261226-8" defer></script>
+  <script src="app.js?v=20261226-9" defer></script>
 </body>
 </html>

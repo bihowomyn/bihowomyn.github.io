@@ -19,6 +19,16 @@
     confirmed: { label: "최종 확정" }
   };
   var STAGE_KEYS = ["investigation", "trial", "sentenced", "confirmed"];
+  /* [심플 시안 2026-12-26] 요약 스트립 '진행 중' 전용 필터 라벨(수사 중 + 재판 중) */
+  STAGES.ongoing = { label: "진행 중" };
+
+  /* [표시용] 접힌 카드 한 줄 요약만 간추린 문구 — 원문(c.stageLabel)·펼친 카드·data/cases.json 은 그대로 둡니다.
+     · #47: 같은 모양의 '증인신문(2026. …)' 이 두 번 반복되던 줄을 한 줄로 정리
+     · #50: #49('혐의 인정')와 나란히 '혐의 부인'이 줄 앞쪽에 바로 보이도록 */
+  var ONE_LINE_DISPLAY = {
+    "47": "1심 재판 중 · 증인신문(11.11·12.1)·피고인신문(12.22) 예정",
+    "50": "1심 재판 중 · 혐의 부인 · 첫 공판(2026. 9. 16.)"
+  };
 
   var YEARS = ["2026", "2025", "2024", "pre2023", "unknown"];
   var YEAR_LABELS = { "2026": "2026", "2025": "2025", "2024": "2024", "pre2023": "~2023", "unknown": "연도 미상" };
@@ -128,6 +138,15 @@
   function stageOf(c) {
     if (caseType(c) !== "criminal") return null;
     return STAGES[c.processStage] ? c.processStage : null;
+  }
+
+  /* [심플 시안 2026-12-26] 형사 과정 필터값 일치 여부 — 'ongoing'은 수사 중 + 재판 중 */
+  function stageMatches(c, want) {
+    if (want === "ongoing") {
+      var s0 = stageOf(c);
+      return s0 === "investigation" || s0 === "trial";
+    }
+    return stageOf(c) === want;
   }
 
   function yearOf(c) {
@@ -879,6 +898,11 @@
   }
 
   function buildCard(c, index) {
+    /* [심플 시안 2026-12-26] 사건 카드 기본 접힘
+       - 접힌 카드: 번호 · 상태 배지 · 권역/연도 · 제목 · 한 줄 요약(현재 상황 = c.stageLabel)
+       - 카드 전체(요약줄 summary)를 누르면 펼침: 혐의 부제 · 다음 기일 · 사건일자/신상공개/피의자 정보 ·
+         사건요약 전체 줄 · 형사절차 타임라인 · 재판 기록 · 사법 감시 관점(비호 의견, 확정 6건) · 근거 보도
+       - 기존 카드에 있던 내용은 하나도 빼지 않고 모두 펼친 안쪽에 담습니다. */
     var type = caseType(c);
     var suspect = c.suspect || {};
     var disclosure = c.disclosure || {};
@@ -895,34 +919,41 @@
     }
     var yearBadge = c.incidentYear ? String(c.incidentYear) : "연도 미상";
 
-    /* 한 줄 배지: [#번호 · 단계 · 지역 · 발생연도] */
+    /* 접힌 카드 첫 줄: [유형 배지(비형사만) · #번호 · 상태 배지 — 권역 · 연도] */
     var badgeChildren = [];
     if (type !== "criminal") {
       badgeChildren.push(el("span", { class: "cb-type cb-type--" + type, text: TYPES[type].label }));
     }
     badgeChildren.push(el("span", { class: "cb-num", text: numText }));
-    badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
     badgeChildren.push(el("span", { class: "cb-stage cb-stage--" + (st || type), text: stageLabel }));
-    badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
-    badgeChildren.push(el("span", { class: "cb-region", text: regionOf(c) || shortRegion(c) || "지역 미확인" }));
-    badgeChildren.push(el("span", { class: "cb-sep", "aria-hidden": "true", text: "·" }));
-    badgeChildren.push(el("span", { class: "cb-year", text: yearBadge }));
+    badgeChildren.push(el("span", { class: "cb-loc" }, (regionOf(c) || shortRegion(c) || "지역 미확인") + " · " + yearBadge));
+    var badgeLine = el("span", { class: "card-badge-line" }, badgeChildren);
 
-    var badgeWrap = el("div", { class: "card-badge-wrap" }, el("div", { class: "card-badge-line" }, badgeChildren));
-    if (c.processStageNote) {
-      badgeWrap.appendChild(el("span", { class: "cb-note cb-note--stage", text: c.processStageNote }));
-    }
-    if (!c.incidentDate && c.incidentDateNote) {
-      badgeWrap.appendChild(el("span", { class: "cb-note cb-note--date", text: c.incidentDateNote }));
+    /* 접힌 카드 한 줄 요약: 날짜·결과가 담긴 현재 상황(c.stageLabel). 펼치면 줄 제한 없이 전체가 보입니다. */
+    var summaryAll = c.summary || [];
+    var shortOneLine = ONE_LINE_DISPLAY[String(num)];
+    var oneLineText = c.stageLabel || summaryAll[0] || c.displaySubtitle || "";
+    var oneLine = null;
+    var oneLineFull = null;
+    if (shortOneLine && c.stageLabel) {
+      /* #47·#50: 접힌 카드에서는 간추린 문구, 펼치면 원문(c.stageLabel) 전체를 그대로 보여 줍니다. */
+      oneLine = el("span", { class: "case-oneline case-oneline--short", text: shortOneLine });
+      oneLineFull = el("span", { class: "case-oneline case-oneline--full", text: c.stageLabel });
+    } else if (oneLineText) {
+      oneLine = el("span", { class: "case-oneline", text: oneLineText });
     }
 
     var title = el("h3", { class: "case-title", id: "case-title-" + pad2(num), text: c.title });
     var subtitle = c.displaySubtitle ? el("p", { class: "case-subtitle", text: c.displaySubtitle }) : null;
 
-    /* 핵심 2줄 요약 */
-    var summaryAll = c.summary || [];
-    var coreList = el("ul", { class: "card-summary" });
-    summaryAll.slice(0, 2).forEach(function (line) { coreList.appendChild(el("li", { text: line })); });
+    /* 기존 배지 옆에 붙던 보충 메모(단계·일자 주석)는 펼친 안쪽에 그대로 둡니다 */
+    var cardNotes = el("div", { class: "card-notes" });
+    if (c.processStageNote) {
+      cardNotes.appendChild(el("span", { class: "cb-note cb-note--stage", text: c.processStageNote }));
+    }
+    if (!c.incidentDate && c.incidentDateNote) {
+      cardNotes.appendChild(el("span", { class: "cb-note cb-note--date", text: c.incidentDateNote }));
+    }
 
     /* 다음 기일 — 예정된 기일이 있는 사건만 강조 */
     var nh = getNextHearing(c);
@@ -935,7 +966,7 @@
       );
     }
 
-    /* 카드 안쪽 정보 (접힘) */
+    /* 피고인·피의자·신상공개 정보 */
     var disclosureValue, disclosureNote;
     if (disclosure.status === "공개" && disclosure.dateText) {
       disclosureValue = disclosure.dateText;
@@ -985,10 +1016,23 @@
       el("span", { class: "verified", text: "최종 확인 " + (c.verifiedText || c.verifiedAt || "") })
     );
 
-    var detailsBody = el("div", { class: "case-details-body" }, meta);
-    /* [시안 2026-12-25] 「발생 지역」·「범죄유형」·「진행 현황」 줄과 상단 「판결의 의미」 박스 제거.
-       지역·단계는 카드 상단 배지에, 범죄유형은 상단 필터 칩·검색에 그대로 남습니다.
-       판결의 의미는 재판 기록 아래 「사법 감시 관점 비호 의견」 하나로 통합합니다. */
+    /* 접힌 상태의 제목·배지·한 줄 요약은 <summary> 안에 두고, 나머지 전부를 펼친 안쪽에 담습니다 */
+    var detailsBody = el("div", { class: "case-details-body" });
+
+    if (subtitle) detailsBody.appendChild(subtitle);
+    if (cardNotes.childNodes.length) detailsBody.appendChild(cardNotes);
+    if (nextNode) detailsBody.appendChild(nextNode);
+
+    /* 사건요약 — 기존 핵심 2줄 + '이어서' 줄을 한 묶음으로, 모든 줄을 그대로 표시 */
+    if (summaryAll.length) {
+      var sumList = el("ul", { class: "summary-list" });
+      summaryAll.forEach(function (line) { sumList.appendChild(el("li", { text: line })); });
+      detailsBody.appendChild(el("section", { class: "case-block", "aria-label": "사건요약" },
+        el("h4", { class: "block-title", text: "사건요약" }), sumList));
+    }
+
+    detailsBody.appendChild(meta);
+
     var relatedActs = solidarityForCase(num);
     if (relatedActs.length) {
       detailsBody.appendChild(el("p", { class: "cd-solidarity" },
@@ -1001,27 +1045,22 @@
         }, "연관 연대 활동 " + relatedActs.length + "건", el("span", { "aria-hidden": "true", text: " →" }))
       ));
     }
-    if (summaryAll.length > 2) {
-      var extraList = el("ul", { class: "summary-list" });
-      summaryAll.slice(2).forEach(function (line) { extraList.appendChild(el("li", { text: line })); });
-      detailsBody.appendChild(el("section", { class: "case-block", "aria-label": "사건요약 (이어서)" },
-        el("h4", { class: "block-title", text: "사건요약 (이어서)" }), extraList));
-    }
+
     detailsBody.appendChild(timelineBlock);
     if (trialBlock) detailsBody.appendChild(trialBlock);
-    /* [시안 2026-12-25] 사법 감시 관점 비호 의견 — 재판 기록 바로 아래(재판 기록 없는 선고 건은 타임라인 아래) 단독 섹션 */
+    /* 사법 감시 관점 비호 의견 — 재판 기록 바로 아래(재판 기록 없는 선고 건은 타임라인 아래) 단독 섹션 */
     var justiceBlock = buildJusticeView(c);
     if (justiceBlock) detailsBody.appendChild(justiceBlock);
     detailsBody.appendChild(foot);
 
-    var details = el("details", { class: "case-details" },
-      el("summary", { class: "case-details-summary" },
-        el("span", { class: "cd-label", text: "자세히 보기" }),
-        el("span", { class: "cd-sub", text: "(" + ["타임라인"].concat(c.trialRecord ? ["재판기록"] : []).concat(hasJusticeView(c) ? ["사법 감시 관점"] : []).concat(["출처"]).join("·") + ")" }),
-        el("span", { class: "cd-chevron", "aria-hidden": "true", html: CHEVRON_SVG })
-      ),
-      detailsBody
+    var summary = el("summary", { class: "case-card-summary" },
+      badgeLine,
+      title,
+      [oneLine, oneLineFull],
+      el("span", { class: "cd-chevron", "aria-hidden": "true", html: CHEVRON_SVG })
     );
+
+    var details = el("details", { class: "case-details" }, summary, detailsBody);
 
     return el("article", {
       class: "case-card phase--" + (c.phase || "investigation") + " type--" + type + (st ? " stage--" + st : ""),
@@ -1029,7 +1068,7 @@
       "data-case-number": String(num),
       "aria-labelledby": "case-title-" + pad2(num),
       style: "animation-delay:" + Math.min(index, 6) * 45 + "ms"
-    }, badgeWrap, title, subtitle, nextNode, coreList, details);
+    }, details);
   }
 
   /* ---------- 렌더 ---------- */
@@ -1045,6 +1084,10 @@
       $$('[data-count="' + key + '"]').forEach(function (n) { n.textContent = String(counts[key]); });
     });
     $$('[data-tab-count="cases"]').forEach(function (n) { n.textContent = counts.all + "건"; });
+    /* [심플 시안 2026-12-26] '전체 53' 칸 아래 보조 라벨: 가해 N · 생존자·민사 N */
+    $$("[data-strip-sub]").forEach(function (n) {
+      n.textContent = "가해 " + counts.criminal + " · 생존자·민사 " + (counts.survivor + counts.civil);
+    });
     var stageCounts = { investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
     state.cases.forEach(function (c) {
       var st = stageOf(c);
@@ -1052,6 +1095,10 @@
     });
     STAGE_KEYS.forEach(function (k) {
       $$('[data-count="stage-' + k + '"]').forEach(function (n) { n.textContent = String(stageCounts[k]); });
+    });
+    /* [심플 시안 2026-12-26] 진행 중 = 수사 중 + 재판 중 */
+    $$('[data-count="stage-ongoing"]').forEach(function (n) {
+      n.textContent = String(stageCounts.investigation + stageCounts.trial);
     });
     $$("[data-strip-type]").forEach(function (btn) {
       var active = btn.dataset.stripType === state.type && (state.type !== "criminal" || state.stage === "all");
@@ -1171,7 +1218,7 @@
 
   function matchesFilters(c, q, skip) {
     if (skip !== "type" && state.type !== "all" && caseType(c) !== state.type) return false;
-    if (skip !== "stage" && state.type === "criminal" && state.stage !== "all" && stageOf(c) !== state.stage) return false;
+    if (skip !== "stage" && state.type === "criminal" && state.stage !== "all" && !stageMatches(c, state.stage)) return false;
     if (skip !== "year" && state.year !== "all" && yearOf(c) !== state.year) return false;
     if (skip !== "region" && state.region !== "all" && regionOf(c) !== state.region) return false;
     if (skip !== "crimeType" && state.crimeType !== "all" && crimeTypesOf(c).indexOf(state.crimeType) === -1) return false;
@@ -1193,6 +1240,7 @@
       var counts = { all: baseCriminal.length, investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
       baseCriminal.forEach(function (c) { var st = stageOf(c); if (st) counts[st] += 1; });
       stageWrap.appendChild(buildChip("전체", counts.all, state.stage === "all", { stage: "all" }));
+      stageWrap.appendChild(buildChip("진행 중", counts.investigation + counts.trial, state.stage === "ongoing", { stage: "ongoing" }));
       STAGE_KEYS.forEach(function (k) {
         stageWrap.appendChild(buildChip(STAGES[k].label, counts[k], state.stage === k, { stage: k }));
       });
@@ -1403,6 +1451,16 @@
       if (it.deadline && String(it.deadline) < today) return false;
       return true;
     });
+    /* [심플 시안 2026-12-26] 접힌 '연대 행동' 줄에 모집 현황 한 줄 표시 */
+    var bandMeta = $("#solidarity-fold-meta");
+    if (bandMeta) {
+      if (!actions.length) {
+        bandMeta.textContent = "모집 중 없음";
+      } else {
+        var d0 = actions[0].deadline ? ddayLabel(actions[0].deadline) : "";
+        bandMeta.textContent = "모집 중 " + actions.length + "건" + (d0 ? " · " + d0 : "");
+      }
+    }
     els.solidarityActions.replaceChildren();
     if (!actions.length) {
       els.solidarityActions.hidden = true;
@@ -1858,10 +1916,8 @@
       });
     }
 
+    /* [심플 시안 2026-12-26] '세부 집계 보기'는 네이티브 details/summary로 동작(클릭 핸들러 없음) */
     if (els.metricToggle && els.metricDetails) {
-      els.metricToggle.addEventListener("click", function () {
-        els.metricDetails.open = !els.metricDetails.open;
-      });
       els.metricDetails.addEventListener("toggle", function () {
         var open = els.metricDetails.open;
         els.metricToggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -2027,13 +2083,30 @@
       });
     }
 
-    /* 각주에서 '처음 오신 분께'로 이동할 때 접힌 안내 박스를 펼칩니다 */
+    /* 각주에서 '처음 오신 분께'로 이동할 때 접힌 안내 박스(와 그 바깥 접힘)를 펼칩니다 */
     $$(".footnote-jump").forEach(function (a) {
       a.addEventListener("click", function () {
-        var box = $("#how-to-read");
-        if (box && box.tagName === "DETAILS") box.open = true;
+        openAncestorFolds($("#how-to-read"));
       });
     });
+
+    /* [심플 시안 2026-12-26] 접힌 details 안쪽으로 이동하는 링크(#upcoming-hearings 등)를 누르면 그 접힘을 엽니다 */
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = a.getAttribute("href").slice(1);
+      if (!id) return;
+      openAncestorFolds(document.getElementById(id));
+    });
+  }
+
+  /* 대상 요소와 그 상위의 모든 <details>를 엽니다 */
+  function openAncestorFolds(node) {
+    var p = node;
+    while (p && p !== document.body) {
+      if (p.tagName === "DETAILS" && !p.open) p.open = true;
+      p = p.parentElement;
+    }
   }
 
   function showLoadError(message) {
@@ -2046,11 +2119,12 @@
     els.resetFilters.hidden = true;
   }
 
-  /* 상단 제보·정정 안내(#report-guide <details>)로 해시 이동 시 접힌 항목을 펼칩니다. */
+  /* 해시 이동 시 대상 접힘(#report-guide, #upcoming-hearings 등)과 그 바깥 접힘을 엽니다. */
   function openReportGuideFromHash() {
-    if (location.hash !== "#report-guide") return;
-    var box = $("#report-guide");
-    if (box && box.tagName === "DETAILS" && !box.open) box.open = true;
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    var t = document.getElementById(id);
+    if (t) openAncestorFolds(t);
   }
 
   /* 맨 위로 버튼 — 우측 하단 고정, 스크롤을 내리면 표시 */
@@ -2121,12 +2195,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261226-8", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261226-9", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261226-8", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261226-9", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
