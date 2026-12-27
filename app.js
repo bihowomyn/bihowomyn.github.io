@@ -1897,7 +1897,7 @@
     if (archive.length) {
       host.appendChild(el("div", { class: "pf-archive-head" },
         el("h4", { class: "pf-archive-title", text: pf.sectionTitle || "비호 창립 이전 주요 사건 아카이빙 (2024.08.14 이전 · 직접 연대 아님)" }),
-        el("p", { class: "pf-archive-count", text: pf.sectionCountText || "9건 · 별도 집계 (비호 직접 연대 96건에 합산하지 않음)" })
+        el("p", { class: "pf-archive-count", text: pf.sectionCountText || "9건 · 별도 집계 (비호 직접 연대 98건에 합산하지 않음)" })
       ));
       archive.forEach(function (a, i) { host.appendChild(buildPfArchiveItem(a, i)); });
     }
@@ -2836,12 +2836,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261227-1", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261227-2", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261227-1", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261227-2", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
