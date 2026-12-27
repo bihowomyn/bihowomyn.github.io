@@ -334,8 +334,8 @@
     return shortenCourt(name);
   }
 
-  /* 기일 보드 장소: 재판부가 공개한 구체 법정 호수(예: "201호 형사대법정")가 있으면 그대로,
-     없으면 확인된 법원·재판부명만 보여 주고 "법정 미확인"을 덧붙입니다(호수를 지어내지 않음). */
+  /* 기일 보드 장소: 공개 데이터에 구체 법정 호수 표기가 있으면 그대로 쓰고(현재 데이터에는 없음 —
+     법정 호실 비노출 원칙), 없으면 확인된 법원·재판부명만 보여 주고 "법정 미확인"을 덧붙입니다(호수를 지어내지 않음). */
   function boardCourtInfo(c, note, place) {
     var p = String(place || "").trim();
     if (p && /\d+\s*호/.test(p)) return { text: p.replace(/\s+/g, " "), hasPlace: true };
@@ -2836,12 +2836,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261227-2", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261227-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261227-2", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261227-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
