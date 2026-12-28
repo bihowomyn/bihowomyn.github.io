@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261227-5">
+  <link rel="stylesheet" href="styles.css?v=20261228-ui1">
   <!-- 연구·자료 v1.1 추가분: 모바일 첫 화면의 '연구·자료' 진입 버튼 (PC는 상단 메뉴의 같은 링크를 사용) -->
   <style>
     .research-entry { display: none; }
@@ -45,7 +45,7 @@
         </span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#archive">사건 아카이브</a>
+        <a href="#archive" data-view-link="cases">사건 아카이브</a>
         <a href="./research/">연구·자료</a>
         <a href="#notice">연대·문의</a>
       </nav>
@@ -73,7 +73,7 @@
           <p class="hero-slim-desc">2024년부터 젠더폭력·페미사이드 사건의 수사·재판·선고를 추적합니다. 공개된 사실과 무죄추정 원칙 아래 기록합니다.</p>
           <p class="hero-updated"><strong>최종 갱신</strong> <time data-updated-date datetime="2026-12-28">2026. 12. 28.(월) 21:57</time></p>
           <a class="research-entry" href="./research/">
-            <span class="research-entry-text"><strong>연구·자료</strong><span class="research-entry-sub">검증 탐색처 105곳 · 개념 사전 22 · 기록 원칙</span></span>
+            <span class="research-entry-text"><strong>연구·자료</strong><span class="research-entry-sub">참고자료 · 개념 사전 · 기록 기준</span></span>
             <span class="research-entry-arrow" aria-hidden="true">→</span>
           </a>
         </header>
@@ -201,6 +201,50 @@
         </div>
 
         <div class="view-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
+          <section class="archive-tools" aria-label="사건 검색 및 분류">
+            <div class="archive-search-row" role="search" aria-label="사건 검색">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <label class="sr-only" for="search-input">사건 검색</label>
+            <input id="search-input" type="search" placeholder="사건명·지역·키워드 검색" autocomplete="off" spellcheck="false">
+            <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
+          </div>
+              <a class="results-jump" id="search-results-jump" href="#result-line">결과 보기</a>
+            </div>
+          <!-- 상세 분류 필터(접힘) -->
+          <details class="fold filter-fold" id="filter-fold">
+            <summary class="fold-summary">
+              <span class="fold-title">상세 분류 필터</span>
+              <span class="fold-meta">유형 · 연도 · 권역 · 범죄유형</span>
+              <span class="fold-chev" aria-hidden="true">▾</span>
+            </summary>
+            <div class="fold-body">
+        <!-- [알짜 기능 2026-12-27] 현재 검색·필터 조건을 주소로 복사 -->
+        <div class="filter-share-row">
+          <button class="filter-share-btn" id="share-filter-btn" type="button">현재 조건 링크 복사</button>
+          <span class="filter-share-status" id="share-filter-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="사건 분류 필터">
+            <button class="filter is-active" type="button" data-type="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
+            <button class="filter" type="button" data-type="criminal" aria-pressed="false">가해사건(형사) <span class="count" data-count="criminal">0</span></button>
+            <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="count" data-count="survivor">0</span></button>
+            <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="count" data-count="civil">0</span></button>
+          </div>
+        </div>
+
+        <div class="subfilters">
+          <div class="chip-row" id="stage-chips" data-label="형사 과정" role="group" aria-label="가해사건(형사) 형사 과정 필터" hidden></div>
+          <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
+          <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
+          <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
+          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 위 ‘유형별 집계’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>55</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
+        </div>
+            </div>
+          </details>
+
+
+          </section>
 
           <!-- 요약 스트립(한 줄, 누르면 해당 필터로) + '세부 집계 보기' 접힘 -->
           <div class="summary-strip summary-strip--compact" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
@@ -213,11 +257,24 @@
                 <span class="sc-label">진행 중</span><strong class="sc-num" data-count="stage-ongoing">0</strong>
               </button>
               <button class="sc-item sc-item--sentenced" type="button" data-strip-stage="sentenced">
-                <span class="sc-label">선고</span><strong class="sc-num" data-count="stage-sentenced">0</strong>
+                <span class="sc-label">선고(확정 전)</span><strong class="sc-num" data-count="stage-sentenced">0</strong>
               </button>
               <button class="sc-item sc-item--confirmed" type="button" data-strip-stage="confirmed">
                 <span class="sc-label">확정</span><strong class="sc-num" data-count="stage-confirmed">0</strong>
               </button>
+            </div>
+            <div class="stage-scope">
+              <p>형사 가해사건 <strong data-count="criminal">0</strong>건 기준 · 생존자·민사 제외</p>
+              <div id="stage-distribution" class="stage-distribution" role="img" aria-label="형사절차 집계 불러오는 중">
+                <span data-stage-bar="investigation"></span><span data-stage-bar="trial"></span><span data-stage-bar="sentenced"></span><span data-stage-bar="confirmed"></span><span data-stage-bar="unknown"></span>
+              </div>
+              <div class="stage-legend">
+                <span class="legend-investigation">수사 <b data-count="stage-investigation">0</b></span>
+                <span class="legend-trial">재판 <b data-count="stage-trial">0</b></span>
+                <span class="legend-sentenced">선고 <b data-count="stage-sentenced">0</b></span>
+                <span class="legend-confirmed">확정 <b data-count="stage-confirmed">0</b></span>
+                <span class="legend-unknown" id="stage-unknown" hidden>미분류 <b data-count="stage-unknown">0</b></span>
+              </div>
             </div>
             <details class="metric-details" id="metric-details">
               <summary class="metric-toggle" id="metric-toggle" aria-expanded="false" aria-controls="metric-details">
@@ -254,22 +311,12 @@
             </details>
           </div>
 
-          <!-- ✊ 연대 행동(접힘): 실제로 진행·검증된 연대만 표시 -->
-          <details class="fold solidarity-fold" id="solidarity">
-            <summary class="fold-summary">
-              <span class="fold-icon" aria-hidden="true">✊</span>
-              <h3 class="fold-title" id="solidarity-title">연대 행동</h3>
-              <span class="fold-meta" id="solidarity-fold-meta"></span>
-              <span class="fold-chev" aria-hidden="true">▾</span>
-            </summary>
-            <div class="fold-body">
-              <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
-              <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
-              <p class="solidarity-guide">예정 공판 방청 연대는 아래 <a href="#upcoming-hearings">'다가오는 재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
-            </div>
-          </details>
-
           <!-- 다가오는 재판 일정(접힘) — data/cases.json 자동 렌더링 -->
+          <section id="hearing-preview" class="hearing-preview" aria-labelledby="hearing-preview-title" hidden>
+            <div class="hearing-preview-head"><h2 id="hearing-preview-title">가장 가까운 재판 일정</h2><a href="#upcoming-hearings">전체 일정 보기</a></div>
+            <ul id="hearing-preview-list"></ul>
+            <p class="hearing-preview-note">방청 전 법원에서 기일·시간·장소를 다시 확인해 주세요.</p>
+          </section>
           <details class="fold hearing-fold" id="upcoming-hearings" hidden>
             <summary class="fold-summary hearing-fold-summary">
               <span class="hearing-board-dot" aria-hidden="true"></span>
@@ -296,48 +343,27 @@
             </div>
           </details>
 
-          <!-- 검색 · 분류 필터(접힘) -->
-          <details class="fold filter-fold" id="filter-fold">
+          <!-- ✊ 연대 행동(접힘): 실제로 진행·검증된 연대만 표시 -->
+          <details class="fold solidarity-fold" id="solidarity">
             <summary class="fold-summary">
-              <span class="fold-title">검색 · 분류 필터</span>
-              <span class="fold-meta">유형 · 연도 · 권역 · 범죄유형</span>
+              <span class="fold-icon" aria-hidden="true">✊</span>
+              <h3 class="fold-title" id="solidarity-title">연대 행동</h3>
+              <span class="fold-meta" id="solidarity-fold-meta"></span>
               <span class="fold-chev" aria-hidden="true">▾</span>
             </summary>
             <div class="fold-body">
-        <!-- [알짜 기능 2026-12-27] 현재 검색·필터 조건을 주소로 복사 -->
-        <div class="filter-share-row">
-          <button class="filter-share-btn" id="share-filter-btn" type="button">현재 조건 링크 복사</button>
-          <span class="filter-share-status" id="share-filter-status" role="status" aria-live="polite"></span>
-        </div>
-        <div class="toolbar">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <label class="sr-only" for="search-input">사건 검색</label>
-            <input id="search-input" type="search" placeholder="사건명 · 피의자/피고인 · 사건요약 검색" autocomplete="off" spellcheck="false">
-            <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
-          </div>
-          <div class="filters" role="group" aria-label="사건 분류 필터">
-            <button class="filter is-active" type="button" data-type="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
-            <button class="filter" type="button" data-type="criminal" aria-pressed="false">가해사건(형사) <span class="count" data-count="criminal">0</span></button>
-            <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="count" data-count="survivor">0</span></button>
-            <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="count" data-count="civil">0</span></button>
-          </div>
-        </div>
-
-        <div class="subfilters">
-          <div class="chip-row" id="stage-chips" data-label="형사 과정" role="group" aria-label="가해사건(형사) 형사 과정 필터" hidden></div>
-          <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
-          <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
-          <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
-          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 위 ‘유형별 집계’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>54</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
-          <div class="chip-row" id="sort-chips" data-label="정렬" role="group" aria-label="사건 정렬 순서"></div>
-          <div class="chip-row" id="interest-chips" data-label="관심" role="group" aria-label="관심 사건만 보기"></div>
-        </div>
+              <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
+              <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
+              <p class="solidarity-guide">예정 공판 방청 연대는 <a href="#upcoming-hearings">'다가오는 재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
             </div>
           </details>
 
+        <div class="case-list-tools">
+          <div class="chip-row" id="sort-chips" data-label="정렬" role="group" aria-label="사건 정렬 순서"></div>
+          <div class="chip-row" id="interest-chips" data-label="관심" role="group" aria-label="관심 사건만 보기"></div>
+        </div>
         <div class="result-row">
-          <p class="result-line" id="result-line" role="status" aria-live="polite">사건을 불러오는 중…</p>
+          <p class="result-line" id="result-line" tabindex="-1" role="status" aria-live="polite">사건을 불러오는 중…</p>
           <button class="reset-filters-inline" id="reset-filters-inline" type="button" hidden>↺ 필터 초기화</button>
         </div>
 
@@ -421,6 +447,16 @@
             확인일 2026. 12. 28.(월).
           </p>
 
+          <section class="policy-overview" aria-labelledby="policy-overview-title">
+            <h2 id="policy-overview-title">공개 기록의 성격</h2>
+            <div id="policy-status-summary" class="policy-status-summary"></div>
+            <p>발의·회의·권고는 그 자체로 법률 시행이나 정책 완료를 뜻하지 않습니다. 각 기록의 확인 내용을 기준으로 판단해 주세요.</p>
+          </section>
+          <div class="pol-search" role="search" aria-label="정책·입법 검색">
+            <label for="policy-search">정책·입법 검색</label>
+            <input type="search" id="policy-search" placeholder="법안명·정책명·기관·키워드" autocomplete="off">
+            <button id="policy-search-clear" type="button" hidden>지우기</button>
+          </div>
           <div class="pol-filters" id="policy-filters" role="group" aria-label="정책·입법 동향 2축 필터">
             <div class="pol-chip-row" role="group" aria-label="성격 축: 입법 또는 정책">
               <span class="pol-chip-label" aria-hidden="true">성격</span>
@@ -805,7 +841,7 @@
             </div>
           </section>
 
-          <p class="pol-empty" id="policy-filter-empty" hidden>조건에 맞는 정책·입법 동향이 없습니다. 다른 성격·대상을 눌러 보세요.</p>
+          <p class="pol-empty" id="policy-filter-empty" hidden>조건에 맞는 정책·입법 동향이 없습니다. 검색어 또는 성격·대상을 바꿔 보세요.</p>
 
           <p class="policy-footnote">※ 위 동향은 사건 카드의 ‘사실(재판 기록)’과 구분되는 제도·입법 참고 자료입니다. 발의·계류 중인 법안은 통과 전까지 확정된 제도가 아니며, ‘[비호의 해석]’ 표시 부분은 비호의 해석입니다. 확인일 2026. 12. 24.(목).</p>
         </div><!-- /panel-policy -->
@@ -833,7 +869,7 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261228-dday" defer></script>
+  <script src="app.js?v=20261228-ui1" defer></script>
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
 </body>
 </html>

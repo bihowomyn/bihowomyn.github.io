@@ -94,7 +94,7 @@
     view: "cases",
     solidarity: [], solYear: "all", solType: "all", solCase: null, solQuery: "", solFailed: false,
     preFounding: null,
-    policyKind: "all", policyTarget: "all",
+    policyKind: "all", policyTarget: "all", policyQuery: "",
     hbTab: "upcoming"
   };
 
@@ -554,6 +554,24 @@
     var data = scheduleData();
     state._hb = data;
     var total = data.upcoming.length + data.past.length + data.unknown.length;
+    var preview = $("#hearing-preview"), previewList = $("#hearing-preview-list");
+    if (preview && previewList) {
+      preview.hidden = total === 0;
+      previewList.replaceChildren();
+      if (!data.upcoming.length) {
+        previewList.appendChild(el("li", { class: "hearing-preview-empty", text: "확인된 예정 기일이 없습니다." }));
+      } else data.upcoming.slice(0,2).forEach(function(item) {
+        var c = item.c, h = item.h;
+        var t = boardTimeFrom(h.dateText);
+        previewList.appendChild(el("li", null,
+          el("button", {type:"button", class:"hearing-preview-row", "data-preview-case": String(c.caseNumber)},
+            el("span", {class:"preview-date"}, el("time", {datetime:h.date,text:boardDateText(h.date)}),
+              el("span", {class:"preview-time",text:t || "시간 미확인"})),
+            el("span", {class:"preview-description"}, el("span",{class:"preview-title",text:c.title}),
+              el("span",{class:"preview-place",text:boardKindLabel(h.kind,c) + " · " + (h.court || "법원 미확인")})),
+            el("span", {class:"preview-arrow", "aria-hidden":"true", text:"›"}))));
+      });
+    }
     if (!total) {
       els.hearingBoard.hidden = true;
       return;
@@ -1183,6 +1201,17 @@
     }
 
     var title = el("h3", { class: "case-title", id: "case-title-" + pad2(num), text: c.title });
+    var verifiedDate = validSortDate(c.verifiedAt);
+    var summaryDate = verifiedDate ? el("span", {class:"case-verified-inline"}, "확인 ",
+      el("time",{datetime:verifiedDate,text:verifiedDate.replace(/-/g,".")})) : el("span",{class:"case-verified-inline",text:"확인일 미상"});
+    var procedure = null;
+    if (type === "criminal" && STAGE_KEYS.indexOf(st) !== -1) {
+      procedure = el("div",{class:"case-procedure",role:"group","aria-label":"현재 형사절차: " + STAGES[st].label});
+      STAGE_KEYS.forEach(function(k) {
+        var active = st === k;
+        procedure.appendChild(el("span",{class:"case-step"+(active ? " is-current" : ""),"aria-current": active ? "step" : null,text: active ? STAGES[k].label : ({investigation:"수사",trial:"재판",sentenced:"선고",confirmed:"확정"})[k]}));
+      });
+    }
     var subtitle = c.displaySubtitle ? el("p", { class: "case-subtitle", text: c.displaySubtitle }) : null;
 
     /* 기존 배지 옆에 붙던 보충 메모(단계·일자 주석)는 펼친 안쪽에 그대로 둡니다 */
@@ -1195,13 +1224,14 @@
     }
 
     /* 다음 기일 — 예정된 기일이 있는 사건만 강조 */
-    var nh = getNextHearing(c);
+    var nh = upcomingHearingOf(c);
     var nextNode = null;
     if (nh) {
       nextNode = el("p", { class: "next-hearing" },
         el("span", { class: "nh-label", text: "다음 기일" }),
-        el("time", { class: "nh-date", datetime: nh.date, text: compactDate(nh.date) }),
-        el("span", { class: "nh-kind", text: nh.kind })
+        el("time", { class: "nh-date", datetime: nh.date, text: boardDateText(nh.date) }),
+        el("span", { class: "nh-kind", text: nh.kind + " · " + (boardTimeFrom(nh.dateText) || "시간 미확인") }),
+        el("span", { class: "nh-place", text: (nh.court || "법원 미확인") + (nh.hasPlace ? "" : " · 법정 미확인") })
       );
     }
 
@@ -1259,6 +1289,7 @@
     var detailsBody = el("div", { class: "case-details-body" });
 
     if (subtitle) detailsBody.appendChild(subtitle);
+    if (procedure) detailsBody.appendChild(procedure);
     /* [알짜 기능 2026-12-27] 관심 사건(별표) 버튼 — 상세 안에 두어 접힌 카드의 글줄을 가리지 않습니다. */
     var favorited = favorites.has(Number(num));
     detailsBody.appendChild(el("div", { class: "card-star-row" },
@@ -1308,6 +1339,7 @@
       badgeLine,
       title,
       [oneLine, oneLineFull],
+      summaryDate,
       el("span", { class: "cd-chevron", "aria-hidden": "true", html: CHEVRON_SVG })
     );
 
@@ -1342,11 +1374,29 @@
     var stageCounts = { investigation: 0, trial: 0, sentenced: 0, confirmed: 0 };
     state.cases.forEach(function (c) {
       var st = stageOf(c);
-      if (st) stageCounts[st] += 1;
+      if (STAGE_KEYS.indexOf(st) !== -1) stageCounts[st] += 1;
     });
     STAGE_KEYS.forEach(function (k) {
       $$('[data-count="stage-' + k + '"]').forEach(function (n) { n.textContent = String(stageCounts[k]); });
     });
+    var stageUnknown = Math.max(0, counts.criminal - STAGE_KEYS.reduce(function (n,k) { return n + stageCounts[k]; }, 0));
+    stageCounts.unknown = stageUnknown;
+    var unknown = $("#stage-unknown");
+    if (unknown) unknown.hidden = stageUnknown === 0;
+    $$('[data-count="stage-unknown"]').forEach(function(n) { n.textContent = String(stageUnknown); });
+    var distribution = $("#stage-distribution");
+    if (distribution) {
+      var desc = STAGE_KEYS.concat(["unknown"]).map(function(k) {
+        var label = STAGES[k] ? STAGES[k].label : "미분류";
+        return label + " " + stageCounts[k] + "건";
+      });
+      distribution.setAttribute("aria-label", "형사 가해사건 " + counts.criminal + "건 기준: " + desc.join(", "));
+      $$("[data-stage-bar]", distribution).forEach(function(seg) {
+        var n = stageCounts[seg.dataset.stageBar] || 0;
+        seg.style.flexBasis = counts.criminal ? (100 * n / counts.criminal) + "%" : "0%";
+        seg.hidden = n === 0;
+      });
+    }
     /* [심플 시안 2026-12-26] 진행 중 = 수사 중 + 재판 중 */
     $$('[data-count="stage-ongoing"]').forEach(function (n) {
       n.textContent = String(stageCounts.investigation + stageCounts.trial);
@@ -1354,10 +1404,12 @@
     $$("[data-strip-type]").forEach(function (btn) {
       var active = btn.dataset.stripType === state.type && (state.type !== "criminal" || state.stage === "all");
       btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
     $$("[data-strip-stage]").forEach(function (btn) {
       var active = state.type === "criminal" && btn.dataset.stripStage === state.stage;
       btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
   }
 
@@ -1540,10 +1592,21 @@
   }
 
   /* [알짜 기능 2026-12-27] 정렬 · 관심 사건만 칩 */
+  function validSortDate(value) {
+    return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(String(value || "")) ? String(value) : "";
+  }
+  function compareByDateField(field) {
+    return function(a,b) {
+      var da = validSortDate(a[field]), db = validSortDate(b[field]);
+      return db.localeCompare(da) || (Number(b.caseNumber) || 0) - (Number(a.caseNumber) || 0);
+    };
+  }
+
   function renderToolChips() {
     if (els.sortChips) {
       els.sortChips.replaceChildren(
-        buildChip("최신 사건순", null, state.sort === "default", { sort: "default" }),
+        buildChip("발생일 최신순", null, state.sort === "default", { sort: "default" }),
+        buildChip("최근 확인순", null, state.sort === "verified", { sort: "verified" }),
         buildChip("재판 확인 우선", null, state.sort === "priority", { sort: "priority" })
       );
     }
@@ -1573,7 +1636,14 @@
 
     var usePriority = state.sort === "priority";
     var cardIndex = 0;
-    if (usePriority) {
+    if (state.sort === "verified") {
+      var byVerified = filtered.slice().sort(compareByDateField("verifiedAt"));
+      var verifiedHead = el("h3", { class: "year-heading sort-heading", text: "최근 확인순" });
+      verifiedHead.appendChild(el("span", { class: "year-heading-note", text: "각 사건 최종 확인일 기준 · 확인일 미상은 뒤에 표시" }));
+      var verifiedInner = el("div", { class: "year-cards" });
+      byVerified.forEach(function (c) { verifiedInner.appendChild(buildCard(c, cardIndex++)); });
+      if (byVerified.length) list.appendChild(el("section", { class: "year-section sort-section", "aria-label": "최근 확인순" }, verifiedHead, verifiedInner));
+    } else if (usePriority) {
       /* 재판 확인 우선 순 — 연도 구분 없이 확인 필요한 순서로 평면 정렬 */
       var ordered = filtered.slice().sort(comparePriority);
       var sortHeading = el("h3", { class: "year-heading sort-heading" },
@@ -1599,7 +1669,7 @@
           heading.appendChild(el("span", { class: "year-heading-note", text: "발생일은 확인되지 않아 보도·인지 시점을 함께 표시합니다" }));
         }
         var inner = el("div", { class: "year-cards" });
-        bucket.forEach(function (c) { inner.appendChild(buildCard(c, cardIndex)); cardIndex += 1; });
+        bucket.slice().sort(compareByDateField("incidentDate")).forEach(function (c) { inner.appendChild(buildCard(c, cardIndex)); cardIndex += 1; });
         list.appendChild(el("section", { class: "year-section year-section--" + yb, "aria-label": yearSectionTitle(yb, bucket.length) }, heading, inner));
       });
     }
@@ -1625,7 +1695,9 @@
     if (state.metric !== "all") bits.push(metricLabel());
     if (state.interestOnly) bits.push("관심 사건만");
     if (q) bits.push("검색어 ‘" + state.query.trim() + "’");
-    els.resultLine.textContent = bits.join(" · ") + " · " + (usePriority ? "재판 확인 우선 순" : "최신 사건순");
+    els.resultLine.textContent = bits.join(" · ") + " · " + (usePriority ? "재판 확인 우선 순" : state.sort === "verified" ? "최근 확인순" : "발생일 최신순");
+    var resultJump = $("#search-results-jump");
+    if (resultJump) resultJump.textContent = filtered.length + "건 보기";
 
     syncUrl();
   }
@@ -2013,6 +2085,19 @@
     var panel = els.panelPolicy || $("#panel-policy");
     var count = panel ? panel.querySelectorAll(".policy-card").length : 0;
     $$('[data-tab-count="policy"]').forEach(function (n) { n.textContent = count + "건"; });
+    var overview = $("#policy-status-summary");
+    if (overview && panel) {
+      var categories = new Map();
+      $$(".policy-card .pc-badge", panel).forEach(function (badge) {
+        var label = badge.textContent.trim();
+        categories.set(label, (categories.get(label) || 0) + 1);
+      });
+      overview.replaceChildren();
+      categories.forEach(function (n, label) {
+        overview.appendChild(el("div", {class:"policy-status-cell"},
+          el("span", {text:label}), el("strong", {text:n + "건"})));
+      });
+    }
   }
 
   function initPolicyDeadlines() {
@@ -2062,7 +2147,9 @@
       var okKind = state.policyKind === "all" || policyKindOf(card) === state.policyKind;
       var targets = (card.dataset.policyTarget || "").split(/\s+/).filter(Boolean);
       var okTarget = state.policyTarget === "all" || targets.indexOf(state.policyTarget) !== -1;
-      var show = okKind && okTarget;
+      var query = normalizeQuery(state.policyQuery);
+      var okQuery = !query || normalizeQuery(card.textContent).includes(query);
+      var show = okKind && okTarget && okQuery;
       card.hidden = !show;
       if (show) shown += 1;
     });
@@ -2077,6 +2164,7 @@
       var bits = ["정책·입법 동향 " + shown + "건"];
       if (state.policyKind !== "all") bits.push("성격: " + POLICY_KIND_LABELS[state.policyKind]);
       if (state.policyTarget !== "all") bits.push("대상: " + POLICY_TARGET_LABELS[state.policyTarget]);
+      if (state.policyQuery.trim()) bits.push("검색어: " + state.policyQuery.trim());
       line.textContent = bits.join(" · ");
     }
     $$("[data-policy-kind-filter]", panel).forEach(function (b) {
@@ -2280,7 +2368,7 @@
     if (state.region !== "all") params.set("region", state.region);
     if (state.crimeType !== "all") params.set("crime", state.crimeType);
     if (state.metric !== "all") params.set("metric", state.metric);
-    if (state.sort === "priority") params.set("sort", "priority");
+    if (state.sort !== "default") params.set("sort", state.sort);
     if (state.view === "solidarity") {
       if (state.solQuery.trim()) params.set("solq", state.solQuery.trim());
       if (state.solYear !== "all") params.set("solyear", state.solYear);
@@ -2316,7 +2404,7 @@
     if (cr && CRIME_TYPES.indexOf(cr) !== -1) state.crimeType = cr;
     var m = p.get("metric");
     if (m === "all" || m === "female-homicide" || m === "attempted" || m === "warning" || (m && m.indexOf("cat:") === 0)) state.metric = m;
-    if (p.get("sort") === "priority") state.sort = "priority";
+    if (["priority", "verified"].indexOf(p.get("sort")) !== -1) state.sort = p.get("sort");
     if (state.stage !== "all" && state.type !== "criminal") state.type = "criminal";
     if (p.has("solq")) state.solQuery = p.get("solq") || "";
     var sy = p.get("solyear");
@@ -2349,6 +2437,15 @@
   }
 
   function bindEvents() {
+    $$("[data-view-link]").forEach(function(link) {
+      link.addEventListener("click", function() { showView(link.dataset.viewLink); });
+    });
+    var resultJump = $("#search-results-jump");
+    if (resultJump) resultJump.addEventListener("click",function(ev) {
+      ev.preventDefault();
+      els.resultLine.focus({preventScroll:true});
+      scrollToArchiveList();
+    });
     $$(".filter").forEach(function (btn) {
       btn.addEventListener("click", function () { setType(btn.dataset.type); });
     });
@@ -2435,6 +2532,11 @@
     els.searchInput.addEventListener("input", function () { setQuery(els.searchInput.value); });
 
     els.searchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        els.resultLine.focus({preventScroll:true});
+        scrollToArchiveList();
+      }
       if (ev.key === "Escape") {
         els.searchInput.value = "";
         setQuery("");
@@ -2454,8 +2556,10 @@
       els.sortChips.addEventListener("click", function (ev) {
         var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-sort]") : null;
         if (!btn) return;
-        state.sort = btn.dataset.sort === "priority" ? "priority" : "default";
+        state.sort = ["priority", "verified"].indexOf(btn.dataset.sort) !== -1 ? btn.dataset.sort : "default";
         render();
+        var replacement = $('[data-sort="' + state.sort + '"]', els.sortChips);
+        if (replacement) replacement.focus({preventScroll:true});
       });
     }
     if (els.interestChips) {
@@ -2464,6 +2568,8 @@
         if (!btn) return;
         state.interestOnly = !state.interestOnly;
         render();
+        var replacement = $("[data-interest]", els.interestChips);
+        if (replacement) replacement.focus({preventScroll:true});
       });
     }
 
@@ -2586,6 +2692,30 @@
         var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-case-jump]") : null;
         if (!btn) return;
         jumpToCaseFromSolidarity(btn.dataset.caseJump);
+      });
+    }
+    var preview = $("#hearing-preview");
+    if (preview) {
+      preview.addEventListener("click", function(ev) {
+        var row = ev.target.closest("button[data-preview-case]");
+        if (row) jumpToCase(row.dataset.previewCase);
+        var link = ev.target.closest("a[href='#upcoming-hearings']");
+        if (link && els.hearingBoard) els.hearingBoard.open = true;
+      });
+    }
+    var policySearch = $("#policy-search"), policyClear = $("#policy-search-clear");
+    if (policySearch && policyClear) {
+      policySearch.addEventListener("input", function() {
+        state.policyQuery = policySearch.value;
+        policyClear.hidden = !policySearch.value;
+        renderPolicyFilter();
+      });
+      policyClear.addEventListener("click", function() {
+        policySearch.value = "";
+        state.policyQuery = "";
+        policyClear.hidden = true;
+        renderPolicyFilter();
+        policySearch.focus();
       });
     }
     var polFilters = $("#policy-filters");
