@@ -211,11 +211,11 @@
 
   function todayKST() {
     try {
-      return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
-    } catch (e) {
-      var d = new Date();
-      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
-    }
+      var iso = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+    } catch (e) { /* 시간대 옵션을 지원하지 않는 경우 */ }
+    // 지역별 날짜 형식이 달라도 한국 날짜(UTC+9)를 반환합니다.
+    return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   }
 
   function compactDate(iso) {
@@ -2015,6 +2015,36 @@
     $$('[data-tab-count="policy"]').forEach(function (n) { n.textContent = count + "건"; });
   }
 
+  function initPolicyDeadlines() {
+    var badges = $$("#panel-policy time.pc-dday[datetime]");
+    if (!badges.length) return;
+    var timer;
+
+    function refresh() {
+      // 한국 자정에 한 번만 갱신하고, 탭 복귀 시에는 기존 예약을 교체합니다.
+      window.clearTimeout(timer);
+      var midnight = Date.parse(todayKST() + "T00:00:00+09:00") + 86400000;
+      timer = window.setTimeout(refresh, Math.max(0, midnight - Date.now()));
+
+      badges.forEach(function (badge) {
+        var iso = badge.dateTime;
+        var date = new Date(iso + "T00:00:00Z");
+        if (isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso) return;
+        var label = ddayLabel(iso);
+        if (label.indexOf("D+") === 0) label = "종료";
+        badge.textContent = "입법예고 마감 " + boardDateText(iso) + (label ? " · " + label : "");
+      });
+    }
+
+    refresh();
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refresh();
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) refresh();
+    });
+  }
+
   /* ---------- 정책·입법 동향 2축 필터 (성격 × 대상) ---------- */
   var POLICY_KIND_LABELS = { all: "전체", legis: "입법", policy: "정책" };
   var POLICY_TARGET_LABELS = { all: "전체", punish: "가해자 처벌·교정", victim: "피해자 보호·지원", system: "공통·제도" };
@@ -2824,6 +2854,7 @@
     bindEvents();
     renderPolicyCount();
     renderPolicyFilter();
+    initPolicyDeadlines();
     /* details 토글 시 카드에 상태 클래스를 반영 (:has 미지원 브라우저 대체) */
     document.addEventListener("toggle", function (e) {
       var t = e.target;
