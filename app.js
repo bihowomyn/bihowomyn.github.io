@@ -560,7 +560,7 @@
       previewList.replaceChildren();
       if (!data.upcoming.length) {
         previewList.appendChild(el("li", { class: "hearing-preview-empty", text: "확인된 예정 기일이 없습니다." }));
-      } else data.upcoming.slice(0,2).forEach(function(item) {
+      } else data.upcoming.slice(0,3).forEach(function(item) {
         var c = item.c, h = item.h;
         var t = boardTimeFrom(h.dateText);
         previewList.appendChild(el("li", null,
@@ -3016,6 +3016,17 @@
       .then(function (results) {
         var data = results[0];
         var solid = results[1];
+        var recent = $("#recent");
+        if (recent && Array.isArray(data.cases)) {
+          data.cases.filter(function(c){return validSortDate(c.verifiedAt);})
+            .sort(compareByDateField("verifiedAt")).slice(0,5).forEach(function(c){
+              var date = validSortDate(c.verifiedAt);
+              var row = el("button",{type:"button"},el("time",{datetime:date,text:date.replace(/-/g,".")}),el("span",{text:c.title}));
+              row.addEventListener("click",function(){jumpToCase(c.caseNumber);});
+              recent.appendChild(row);
+              recent.hidden = false;
+            });
+        }
         var cases = Array.isArray(data.cases) ? data.cases.slice() : [];
         cases.sort(function (a, b) {
           var na = Number(a.caseNumber) || 0;
