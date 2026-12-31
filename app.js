@@ -1,8 +1,8 @@
 /* ==========================================================================
    비호 庇護 사법감시 아카이브
-   data/cases.json(사건 440건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 11건) ·
+   data/cases.json(사건 445건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 15건) ·
    data/actions.json(연대서명 7건 · 연대행동 국회청원 9건)을 읽어 첫 화면 · 사건 카드 · 비호 연대 기록 · 연대서명 · 연대행동 · 통계 · 정책·법안을 그립니다.
-   데이터 기준: 440건 병합 반영 (2026-12-31) · 가해자 성별(perpetratorGender) 통계 · 연대서명·연대행동 분리(2026-12-31)
+   데이터 기준: 445건 반영 (2027-01-01) · 가해자 성별(perpetratorGender) 통계 · 연대서명·연대행동 분리(2026-12-31)
    ========================================================================== */
 (function () {
   "use strict";
@@ -1615,10 +1615,10 @@
   /* ---------- 시작 ---------- */
   function loadData() {
     return Promise.all([
-      fetch("data/cases.json?v=7fff17f", {cache:"no-cache"}).then(function (r) { if (!r.ok) throw new Error("cases.json " + r.status); return r.json(); }),
-      fetch("data/solidarity.json").then(function (r) { if (!r.ok) throw new Error("solidarity.json " + r.status); return r.json(); }),
-      fetch("data/policy.json").then(function (r) { if (!r.ok) throw new Error("policy.json " + r.status); return r.json(); }),
-      fetch("data/actions.json").then(function (r) { if (!r.ok) throw new Error("actions.json " + r.status); return r.json(); })
+      fetch("data/cases.json?v=270101-01", {cache:"no-cache"}).then(function (r) { if (!r.ok) throw new Error("cases.json " + r.status); return r.json(); }),
+      fetch("data/solidarity.json?v=270101-01", {cache:"no-cache"}).then(function (r) { if (!r.ok) throw new Error("solidarity.json " + r.status); return r.json(); }),
+      fetch("data/policy.json?v=270101-01", {cache:"no-cache"}).then(function (r) { if (!r.ok) throw new Error("policy.json " + r.status); return r.json(); }),
+      fetch("data/actions.json?v=270101-01", {cache:"no-cache"}).then(function (r) { if (!r.ok) throw new Error("actions.json " + r.status); return r.json(); })
     ]);
   }
   function start() {

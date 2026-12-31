@@ -4,8 +4,8 @@
     "lead": "국회 국민동의청원 목록입니다. 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다. 진행 중인 연대서명·탄원은 연대서명 섹션에서 확인하세요.",
     "signLead": "진행 중인 탄원·서명·연서명 링크를 모았습니다. 각 링크는 주최 측 구글폼으로 연결됩니다.",
     "signNote": "마감일은 주최 측 공지 기준 · 2026. 12. 31. 기준 접수 중 확인",
-    "updatedAt": "2026-12-31",
-    "updatedText": "2026. 12. 31.(목) 06:40",
+    "updatedAt": "2027-01-01",
+    "updatedText": "2027. 1. 1.(금) 02:30",
     "note": "소리내봄(sorinaebom.kr) 참고 · 마감일은 주최 측 공지 기준",
     "counts": {
       "total": 16,
@@ -29,7 +29,7 @@
       "deadlineNote": "1차 마감 2026. 12. 31. · 2차 마감 2심 선고 전까지",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLScPL9gPg_Fpy39aVqzXWC5Yng6lx4aHgljuMnT5sNMlNeqTSg/viewform",
       "relatedCases": [
-        336
+        339
       ]
     },
     {
@@ -55,7 +55,7 @@
       "deadlineNote": "~2026. 12. 31.",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSdAZM-mZBWFd7vlfXnIEESbTwo5XfVO4i2zHUntwih4Mv6PMg/viewform",
       "relatedCases": [
-        275
+        278
       ]
     },
     {
