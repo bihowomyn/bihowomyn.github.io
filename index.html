@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261230-8">
+  <link rel="stylesheet" href="styles.css?v=20261230-9">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -184,11 +184,25 @@
 
       <div class="result-row">
         <p class="result-line" id="result-line" role="status" aria-live="polite">사건을 불러오는 중…</p>
-        <button type="button" class="reset-btn" id="reset-filters" hidden>↺ 조건 초기화</button>
+        <div class="result-tools">
+          <label class="sort-field" for="sort-select">
+            <span class="sort-label">정렬</span>
+            <select class="sort-select" id="sort-select">
+              <option value="latest" selected>최신순</option>
+              <option value="oldest">과거순</option>
+              <option value="hearing">다가오는 재판순</option>
+            </select>
+          </label>
+          <button type="button" class="reset-btn" id="reset-filters" hidden>↺ 조건 초기화</button>
+        </div>
       </div>
       <p class="helper innocence-note">※ 수사·재판·선고(확정 전) 사건은 모두 확정 전 무죄추정 원칙을 따릅니다.</p>
+      <p class="helper followup-note" id="followup-note" hidden>‘후속 미확인’은 수사 중 사건 가운데 마지막 공개 절차 확인 뒤 180일이 지나도록 기소·송치 등 후속 절차가 공개 기록으로 확인되지 않은 사건이에요.</p>
 
       <div class="case-list" id="case-list"></div>
+      <div class="archive-more" id="archive-more" hidden>
+        <button type="button" class="more-btn" id="load-more" aria-controls="case-list">더 보기</button>
+      </div>
       <div class="empty-state" id="empty-state" hidden>
         <p class="empty-title">조건에 맞는 사건이 없어요.</p>
         <p class="helper">검색어를 바꾸거나 다른 분류를 골라 보세요.</p>
@@ -358,6 +372,6 @@
   </nav>
 
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
-  <script src="app.js?v=20261230-8" defer></script>
+  <script src="app.js?v=20261230-9" defer></script>
 </body>
 </html>

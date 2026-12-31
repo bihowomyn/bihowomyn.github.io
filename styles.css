@@ -17,6 +17,11 @@
   --danger-tint: #FDECEA;
   --focus: #B84D12;
 
+  /* 180일+ 후속 미확인 — 차분한 강조색 (라이트) */
+  --followup-bg: #FBF1DC;
+  --followup-ink: #7A4B00;
+  --followup-border: #E3C68C;
+
   /* 데이터 시각화 — 차분한 중립·자연색 (상태는 항상 글자로 함께 표시) */
   --viz-investigation: #6F8091;
   --viz-closed: #9AA3AB;
@@ -55,6 +60,10 @@ html[data-theme="dark"] {
   --danger: #FF8A80;
   --danger-tint: #3B2220;
   --focus: #FFAB70;
+
+  --followup-bg: #3B3222;
+  --followup-ink: #F3D9A4;
+  --followup-border: #6B5731;
 
   --viz-investigation: #9DB0C2;
   --viz-closed: #C3C9CF;
@@ -611,3 +620,48 @@ main { max-width: var(--page-max); margin: 0 auto; padding: 0 16px; }
   .schedule-list { gap: 10px; }
   .nav-inline { display: flex; gap: 14px; }
 }
+
+/* ---------- 2026-12-30 추가: 정렬 · 20건씩 더보기 · 180일+ 후속 미확인 ---------- */
+.result-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sort-field {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-height: 44px; padding: 0 28px 0 12px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--card);
+}
+.sort-field::after {
+  content: ""; position: absolute; right: 13px; top: 50%;
+  width: 7px; height: 7px; margin-top: -5px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); pointer-events: none;
+}
+.sort-field:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sort-label { color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.sort-select {
+  appearance: none; -webkit-appearance: none;
+  min-height: 40px; padding: 0 2px; margin: 0; border: 0; border-radius: 8px;
+  background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 700;
+  cursor: pointer;
+}
+.sort-select:focus { outline: none; }
+
+.followup-note { margin-bottom: 12px; }
+.archive-more { margin-top: 14px; display: flex; justify-content: center; }
+.more-btn {
+  width: 100%; max-width: 420px; min-height: 48px; padding: 8px 16px;
+  border: 1.5px solid var(--primary); border-radius: 12px; background: var(--card);
+  color: var(--primary); font-weight: 800; font-size: 15px;
+}
+.more-btn:hover { background: var(--tint); }
+
+.chip--followup { border-style: dashed; border-color: var(--primary); color: var(--primary); }
+.chip--followup .chip-count { color: inherit; opacity: 0.85; }
+.chip--followup[aria-pressed="true"] { border-style: solid; color: var(--primary-ink); }
+.chip--followup[aria-pressed="true"] .chip-count { color: var(--primary-ink); opacity: 0.9; }
+
+.badge--followup { background: var(--followup-bg); border-color: var(--followup-border); color: var(--followup-ink); }
+.cc-followup {
+  margin-top: 8px; padding: 6px 10px; border-radius: 10px;
+  background: var(--followup-bg); border: 1px solid var(--followup-border); color: var(--followup-ink);
+  font-size: 13.5px; font-weight: 600; line-height: 1.5;
+}
+

@@ -21,6 +21,18 @@
   var STAGE_LABEL = {};
   STAGE_DEFS.forEach(function (s) { STAGE_LABEL[s.key] = s.label; });
 
+  /* 2026-12-30 추가: 정렬 3종 · 20건씩 더보기 · 수사 중 180일+ 후속 미확인 표시 */
+  var ARCHIVE_PAGE = 20;
+  var FOLLOWUP_DAYS = 180;
+  var SORT_DEFS = [
+    { key: "latest", label: "최신순" },
+    { key: "oldest", label: "과거순" },
+    { key: "hearing", label: "다가오는 재판순" }
+  ];
+  var SORT_LABEL = {};
+  SORT_DEFS.forEach(function (s) { SORT_LABEL[s.key] = s.label; });
+  STAGE_LABEL.followup = "수사 중 · 후속 미확인";
+
   var REGION_ORDER = ["강원권", "수도권", "영남권", "제주권", "충청권", "호남권"];
   var YEAR_ORDER = ["2026", "2025", "2024", "pre2023", "unknown"];
   var YEAR_LABEL = { "2026": "2026년", "2025": "2025년", "2024": "2024년", "pre2023": "2023년 이전", "unknown": "연도 미상" };
@@ -32,10 +44,13 @@
     meta: {},
     solidarity: null,
     policy: null,
-    f: { type: "all", stage: "all", crime: [], region: "all", year: "all", relation: "all", query: "" },
+    f: { type: "all", stage: "all", crime: [], region: "all", year: "all", relation: "all", query: "", sort: "latest" },
     sol: { type: "all", year: "all", query: "", caseNum: null },
     policyKind: "all",
     policyQuery: "",
+    visible: ARCHIVE_PAGE,
+    renderedTotal: 0,
+    shownCount: 0,
     today: ""
   };
 
@@ -107,6 +122,17 @@
   }
   function validDate(value) { return /^\d{4}(?:-\d{2})?(?:-\d{2})?$/.test(String(value || "")) ? String(value) : ""; }
   function compactDate(iso) { return String(iso || "").slice(0, 10).replace(/-/g, "."); }
+  function normalizeDay(value) {
+    var s = validDate(value);
+    if (!s) return "";
+    if (s.length === 4) return s + "-01-01";
+    if (s.length === 7) return s + "-01";
+    return s;
+  }
+  function dateDot(iso) {
+    var p = dateParts(iso);
+    return p ? p.y + ". " + pad2(p.m) + ". " + pad2(p.d) + "." : "";
+  }
 
   /* ---------- 분류 도우미 ---------- */
   function typeOf(c) { return TYPE_LABEL[c.caseType] ? c.caseType : "criminal"; }
@@ -116,7 +142,10 @@
   }
   function stageBadgeText(c) {
     var t = typeOf(c);
-    if (t === "criminal") return STAGE_LABEL[stageKeyOf(c)] || c.processStageLabel || c.phaseLabel || "단계 미확인";
+    if (t === "criminal") {
+      var base = STAGE_LABEL[stageKeyOf(c)] || c.processStageLabel || c.phaseLabel || "단계 미확인";
+      return followupInfoOf(c) ? base + " · 후속 미확인" : base;
+    }
     var label = c.phaseLabel || "";
     if (t === "civil") {
       if (/확정/.test(label)) return "민사 확정";
@@ -124,6 +153,27 @@
       return "소송 진행";
     }
     return c.phaseLabel || "생존자 연대";
+  }
+  /* 180일+ 후속 미확인 — 수사 중(investigation) 사건 가운데, 타임라인에 날짜가 적힌
+     마지막 공개 절차(없으면 발생일)로부터 기준일(오늘, KST)까지 FOLLOWUP_DAYS일 이상 지나도록
+     기소·송치 등 후속 절차가 공개 기록으로 확인되지 않은 사건. */
+  function lastPublicStepDate(c) {
+    var latest = "";
+    (c.timeline || []).forEach(function (t) {
+      var d = normalizeDay(t.date);
+      if (d && d > latest) latest = d;
+    });
+    return latest || normalizeDay(c.incidentDate) || normalizeDay(c.verifiedAt);
+  }
+  function followupInfoOf(c) {
+    if (stageKeyOf(c) !== "investigation") return null;
+    var last = lastPublicStepDate(c);
+    if (!last) return null;
+    var diff = daysFrom(last);
+    if (diff === null) return null;
+    var elapsed = -diff;
+    if (elapsed < FOLLOWUP_DAYS) return null;
+    return { last: last, lastText: dateDot(last), days: elapsed };
   }
   /* 심급 — 데이터에 따로 필드가 없어 카드의 진행 단계 표기(stageLabel)·재판 기록(court.instance)·
      타임라인 라벨에서 '표기된 그대로' 읽어 냅니다. 추측으로 만들지 않습니다. */
@@ -425,7 +475,9 @@
   function matchesFilters(c) {
     var f = state.f;
     if (f.type !== "all" && typeOf(c) !== f.type) return false;
-    if (f.stage !== "all") {
+    if (f.stage === "followup") {
+      if (!followupInfoOf(c)) return false;
+    } else if (f.stage !== "all") {
       if (typeOf(c) !== "criminal" || stageKeyOf(c) !== f.stage) return false;
     }
     if (f.crime.length) {
@@ -443,7 +495,8 @@
     return true;
   }
   function resetFilters(silent) {
-    state.f = { type: "all", stage: "all", crime: [], region: "all", year: "all", relation: "all", query: "" };
+    state.f = { type: "all", stage: "all", crime: [], region: "all", year: "all", relation: "all", query: "", sort: "latest" };
+    state.visible = ARCHIVE_PAGE;
     syncSearchInputs();
     if (!silent) renderArchive();
   }
@@ -853,16 +906,19 @@
     var num = c.caseNumber || 0;
     var stageText = stageBadgeText(c);
     var inst = instanceOf(c);
+    var followup = followupInfoOf(c);
 
     var badges = el("div", { class: "cc-badges" },
       el("span", { class: "badge badge--type badge--" + type, text: TYPE_LABEL[type] }),
-      el("span", { class: "badge badge--stage", text: stageText })
+      el("span", { class: "badge badge--stage" + (followup ? " badge--followup" : ""), text: stageText })
     );
     if (inst && inst !== stageText) badges.appendChild(el("span", { class: "badge badge--instance", text: inst }));
 
     var top = el("div", { class: "cc-top" }, badges, el("span", { class: "cc-num", text: "#" + pad2(num) }));
     var title = el("h3", { class: "cc-title", id: "case-title-" + pad2(num), text: c.title });
     var status = el("p", { class: "cc-status", text: c.stageLabel || c.phaseLabel || "" });
+    /* 180일+ 후속 미확인 안내 한 줄 — 무죄추정 원칙은 그대로 둡니다. */
+    var followupNote = followup ? el("p", { class: "cc-followup", text: "마지막 확인 " + followup.lastText + " 이후 공개된 후속 절차 없음" }) : null;
 
     var nextNode = null;
     var nh = upcomingHearingOf(c);
@@ -893,26 +949,75 @@
     var detail = buildCaseDetail(c);
 
     var card = el("article", {
-      class: "case-card type--" + type,
+      class: "case-card type--" + type + (followup ? " is-followup" : ""),
       id: "case-" + pad2(num),
-      dataset: { caseNumber: String(num) },
+      dataset: { caseNumber: String(num), followup: followup ? "1" : null },
       "aria-labelledby": "case-title-" + pad2(num),
       tabindex: "-1"
-    }, top, title, status, nextNode, types, toggle, detail);
+    }, top, title, status, followupNote, nextNode, types, toggle, detail);
     return card;
   }
 
-  function renderArchive() {
-    var list = $("#case-list");
+  /* ---------- 정렬 3종 (기본 최신순은 기존 2748af7 표시 순서와 동일) ---------- */
+  function compareLatestCases(a, b) {
+    var da = validDate(a.incidentDate), db = validDate(b.incidentDate);
+    if (da !== db) return db.localeCompare(da);
+    return (Number(b.caseNumber) || 0) - (Number(a.caseNumber) || 0);
+  }
+  function compareOldestCases(a, b) {
+    var da = validDate(a.incidentDate), db = validDate(b.incidentDate);
+    if (da !== db) {
+      if (!da) return 1;
+      if (!db) return -1;
+      return da.localeCompare(db);
+    }
+    return (Number(a.caseNumber) || 0) - (Number(b.caseNumber) || 0);
+  }
+  /* 다가오는 재판순 — 예정 기일이 있는 사건을 가까운 순(같은 날은 시각 빠른 순)으로 위에,
+     기일이 없는 사건은 그 아래 최신순으로 둡니다. */
+  function compareHearingCases(a, b) {
+    var ha = upcomingHearingOf(a), hb = upcomingHearingOf(b);
+    if (ha && hb) {
+      var byDate = ha.date.localeCompare(hb.date);
+      if (byDate !== 0) return byDate;
+      var ta = timeMinutes(ha.dateText), tb = timeMinutes(hb.dateText);
+      if (ta !== null && tb !== null && ta !== tb) return ta - tb;
+      if (ta !== null && tb === null) return -1;
+      if (ta === null && tb !== null) return 1;
+      return (Number(a.caseNumber) || 0) - (Number(b.caseNumber) || 0);
+    }
+    if (ha) return -1;
+    if (hb) return 1;
+    return compareLatestCases(a, b);
+  }
+  function sortedArchiveCases() {
     var filtered = state.cases.filter(matchesFilters);
-    filtered.sort(function (a, b) {
-      var da = validDate(a.incidentDate), db = validDate(b.incidentDate);
-      if (da !== db) return db.localeCompare(da);
-      return (Number(b.caseNumber) || 0) - (Number(a.caseNumber) || 0);
-    });
+    var cmp = state.f.sort === "oldest" ? compareOldestCases : (state.f.sort === "hearing" ? compareHearingCases : compareLatestCases);
+    return filtered.sort(cmp);
+  }
+
+  function renderArchive(opts) {
+    var keepVisible = !!(opts && opts.keepVisible);
+    if (!keepVisible) state.visible = ARCHIVE_PAGE;
+    var list = $("#case-list");
+    var filtered = sortedArchiveCases();
+    var total = filtered.length;
+    var shownCount = Math.min(state.visible, total);
+    state.renderedTotal = total;
+    state.shownCount = shownCount;
     list.replaceChildren();
-    filtered.forEach(function (c) { list.appendChild(buildCard(c)); });
-    $("#empty-state").hidden = filtered.length > 0;
+    filtered.slice(0, shownCount).forEach(function (c) { list.appendChild(buildCard(c)); });
+    $("#empty-state").hidden = total > 0;
+
+    /* 20건씩 더보기 버튼 — 남은 사건이 있을 때만 보입니다. */
+    var moreBox = $("#archive-more"), moreBtn = $("#load-more");
+    if (moreBox && moreBtn) {
+      var hasMore = shownCount < total;
+      moreBox.hidden = !hasMore;
+      moreBtn.textContent = hasMore ? "더 보기 (현재 " + shownCount + " / 전체 " + total + "건)" : "";
+    }
+    var sortSel = $("#sort-select");
+    if (sortSel && sortSel.value !== state.f.sort) sortSel.value = state.f.sort;
 
     /* 칩 상태 갱신 */
     $$("#stage-chips .chip").forEach(function (b) {
@@ -946,18 +1051,19 @@
       b.setAttribute("aria-pressed", on ? "true" : "false");
     });
 
-    var bits = [filtered.length + "건"];
+    var bits = [total + "건"];
     if (state.f.type !== "all") bits.push(TYPE_LABEL[state.f.type]);
-    if (state.f.stage !== "all") bits.push(STAGE_LABEL[state.f.stage]);
+    if (state.f.stage !== "all") bits.push(STAGE_LABEL[state.f.stage] || state.f.stage);
     if (state.f.crime.length) bits.push("유형 " + state.f.crime.join("·"));
     if (state.f.region !== "all") bits.push(state.f.region);
     if (state.f.year !== "all") bits.push(YEAR_LABEL[state.f.year]);
     if (state.f.relation !== "all") bits.push(((state.meta.relationCategoryLabels || {})[state.f.relation]) || "관계");
     if (normalizeQuery(state.f.query)) bits.push("검색어 ‘" + state.f.query.trim() + "’");
+    if (state.f.sort !== "latest") bits.push(SORT_LABEL[state.f.sort] || "정렬");
     $("#result-line").textContent = bits.join(" · ");
 
     var active = state.f.type !== "all" || state.f.stage !== "all" || state.f.crime.length || state.f.region !== "all" ||
-      state.f.year !== "all" || state.f.relation !== "all" || !!normalizeQuery(state.f.query);
+      state.f.year !== "all" || state.f.relation !== "all" || !!normalizeQuery(state.f.query) || state.f.sort !== "latest";
     $("#reset-filters").hidden = !active;
     $("#archive-total-count").textContent = "전체 " + state.cases.length + "건";
     syncSearchInputs();
@@ -983,6 +1089,17 @@
     STAGE_DEFS.forEach(function (s) {
       stageRow.appendChild(el("button", { type: "button", class: "chip", dataset: { stage: s.key }, "aria-pressed": "false" },
         el("span", { text: s.label }), el("span", { class: "chip-count", text: String(stageCounts[s.key]) })));
+      /* 수사 중 바로 옆에 ‘후속 미확인’(180일+) 작은 필터 — 해당 사건이 있을 때만 표시 */
+      if (s.key === "investigation") {
+        var followupCount = cases.filter(function (c) { return !!followupInfoOf(c); }).length;
+        if (followupCount) {
+          stageRow.appendChild(el("button", { type: "button", class: "chip chip--followup", dataset: { stage: "followup" }, "aria-pressed": "false",
+              title: "수사 중 사건 중 마지막 공개 절차 확인 뒤 " + FOLLOWUP_DAYS + "일 이상 후속 절차가 확인되지 않은 사건" },
+            el("span", { text: "후속 미확인" }), el("span", { class: "chip-count", text: String(followupCount) })));
+        }
+        var fnote = $("#followup-note");
+        if (fnote) fnote.hidden = !followupCount;
+      }
     });
 
     /* 피해 유형 — 여러 개 선택 (OR) */
@@ -1212,7 +1329,13 @@
     var c = state.cases.filter(function (x) { return Number(x.caseNumber) === num; })[0];
     if (!c) return;
     if (!matchesFilters(c)) resetFilters(true);
-    renderArchive();
+    /* 20건씩 더보기 범위 밖의 사건이면 해당 사건이 나올 때까지 노출 범위를 넓힙니다. */
+    var ordered = sortedArchiveCases();
+    var idx = ordered.indexOf(c);
+    if (idx !== -1 && idx >= state.visible) {
+      state.visible = Math.min(ordered.length, Math.ceil((idx + 1) / ARCHIVE_PAGE) * ARCHIVE_PAGE);
+    }
+    renderArchive({ keepVisible: true });
     var card = document.getElementById("case-" + pad2(num));
     if (!card) return;
     setDetailOpen(card, true);
@@ -1221,6 +1344,11 @@
       card.scrollIntoView({ behavior: "smooth", block: "start" });
       try { card.focus({ preventScroll: true }); } catch (e) { /* 무시 */ }
     }, 30);
+  }
+  /* URL 해시(#case-12)로 들어올 때도 같은 점프를 그대로 탑니다. */
+  function handleCaseHash() {
+    var m = String(location.hash || "").match(/^#case-(\d{1,2})$/i);
+    if (m) jumpToCase(m[1]);
   }
 
   /* ---------- 메뉴 패널 ---------- */
@@ -1366,6 +1494,21 @@
     $("#reset-filters").addEventListener("click", function () { resetFilters(); });
     $("#empty-reset").addEventListener("click", function () { resetFilters(); });
 
+    /* 정렬 전환 · 20건씩 더보기 */
+    var sortSel = $("#sort-select");
+    if (sortSel) sortSel.addEventListener("change", function () {
+      state.f.sort = SORT_LABEL[sortSel.value] ? sortSel.value : "latest";
+      renderArchive();
+    });
+    var loadMore = $("#load-more");
+    if (loadMore) loadMore.addEventListener("click", function () {
+      state.visible += ARCHIVE_PAGE;
+      renderArchive({ keepVisible: true });
+      var live = $("#live-status");
+      if (live) live.textContent = "사건 " + state.shownCount + " / " + state.renderedTotal + "건을 표시했습니다.";
+    });
+    window.addEventListener("hashchange", handleCaseHash);
+
     /* 사건 카드 자세히 보기 / 사건 이동 / 연관 연대 */
     document.addEventListener("click", function (e) {
       var tg = e.target.closest("[data-case-toggle]");
@@ -1476,6 +1619,8 @@
       var live = $("#live-status");
       if (live) live.textContent = "사건 " + state.cases.length + "건 · 연대 기록 " + state.solidarity.items.length + "건을 불러왔습니다.";
       document.documentElement.setAttribute("data-loaded", "1");
+      /* #case-NN 해시로 들어온 경우 해당 사건 카드로 이동 */
+      handleCaseHash();
     }).catch(function (err) {
       $("#result-line").textContent = "데이터를 불러오지 못했어요: " + err.message;
     });
