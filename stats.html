@@ -291,7 +291,7 @@
       <img src="./assets/biho-logo.png" alt="비호 로고" width="52" height="52">
       <span>비호 사법감시 아카이브</span>
     </div>
-    <span class="asof"><span class="long">기록 기준 2027. 1. 1.</span><span class="short">2027. 1. 1. 기준</span></span>
+    <span class="asof"><span class="long" id="asof-long">기록 기준 2027. 1. 1.</span><span class="short" id="asof-short">2027. 1. 1. 기준</span></span>
   </header>
 
   <section class="hero">
@@ -306,10 +306,10 @@
       <div class="panel-head">
         <span class="idx">01</span>
         <h2 id="s1">사건이 어디서 멈춰 있나</h2>
-        <span class="basis">형사사건 437건</span>
+        <span class="basis" id="s1-basis">형사사건 437건</span>
       </div>
 
-      <div class="stack" role="img" aria-label="형사사건 437건의 진행 단계: 수사 중 115건 26.3%, 수사 종결 11건 2.5%, 재판 중 87건 19.9%, 선고(확정 전) 176건 40.3%, 최종 확정 48건 11.0%">
+      <div class="stack" id="s1-stack" role="img" aria-label="형사사건 437건의 진행 단계: 수사 중 115건 26.3%, 수사 종결 11건 2.5%, 재판 중 87건 19.9%, 선고(확정 전) 176건 40.3%, 최종 확정 48건 11.0%">
         <div class="seg investigation" style="flex:115" title="수사 중 115건 (26.3%)"><span class="inner">26.3%</span></div>
         <div class="seg closed" style="flex:11" title="수사 종결 11건 (2.5%)"></div>
         <div class="seg trial" style="flex:87" title="재판 중 87건 (19.9%)"><span class="inner">19.9%</span></div>
@@ -317,7 +317,7 @@
         <div class="seg confirmed" style="flex:48" title="최종 확정 48건 (11.0%)"><span class="inner">11.0%</span></div>
       </div>
 
-      <ul class="legend" style="list-style:none;margin:0;padding:0;">
+      <ul class="legend" id="s1-legend" style="list-style:none;margin:0;padding:0;">
         <li class="lg"><span class="chip investigation"></span><span><span class="name">수사 중</span><span class="val"><b>115건</b> · 26.3%</span></span></li>
         <li class="lg"><span class="chip closed"></span><span><span class="name">수사 종결</span><span class="val"><b>11건</b> · 2.5%</span></span></li>
         <li class="lg"><span class="chip trial"></span><span><span class="name">재판 중</span><span class="val"><b>87건</b> · 19.9%</span></span></li>
@@ -325,7 +325,7 @@
         <li class="lg"><span class="chip confirmed"></span><span><span class="name">최종 확정</span><span class="val"><b>48건</b> · 11.0%</span></span></li>
       </ul>
 
-      <p class="read">최종 확정된 사건은 <b>48건(11.0%)</b>뿐이고, 수사·재판 단계 <b>213건(48.7%)</b>과 선고 뒤 확정 전 <b>176건(40.3%)</b>이 아직 진행 중입니다.</p>
+      <p class="read" id="s1-read">최종 확정된 사건은 <b>48건(11.0%)</b>뿐이고, 수사·재판 단계 <b>213건(48.7%)</b>과 선고 뒤 확정 전 <b>176건(40.3%)</b>이 아직 진행 중입니다.</p>
     </section>
 
     <!-- 02 사건 전부터 경고가 있었나 -->
@@ -333,15 +333,15 @@
       <div class="panel-head">
         <span class="idx">02</span>
         <h2 id="s2">사건 전부터 경고가 있었나</h2>
-        <span class="basis">전체 445건</span>
+        <span class="basis" id="s2-basis">전체 445건</span>
       </div>
 
       <div class="prior">
         <div class="bignum">
-          <span class="n">43건</span>
-          <span class="cap">전체 445건의 <b>9.7%</b></span>
+          <span class="n" id="s2-n">43건</span>
+          <span class="cap" id="s2-cap">전체 445건의 <b>9.7%</b></span>
         </div>
-        <div class="bars">
+        <div class="bars" id="s2-bars">
           <div class="brow">
             <div class="top">
               <span class="lab">공식 신고·보호조치</span>
@@ -358,9 +358,9 @@
           </div>
         </div>
       </div>
-      <p class="caption">막대는 사전 이력이 확인된 43건의 구성 비율입니다. 전체 445건 기준으로는 공식 신고·보호조치 7.6%, 형사처분·징계 2.0%입니다.</p>
+      <p class="caption" id="s2-caption">막대는 사전 이력이 확인된 43건의 구성 비율입니다. 전체 445건 기준으로는 공식 신고·보호조치 7.6%, 형사처분·징계 2.0%입니다.</p>
 
-      <p class="read">공개 기록에서 사건 전 신고·보호조치나 형사처분 이력이 확인된 사건은 전체 445건 중 <b>43건(9.7%)</b>입니다.</p>
+      <p class="read" id="s2-read">공개 기록에서 사건 전 신고·보호조치나 형사처분 이력이 확인된 사건은 전체 445건 중 <b>43건(9.7%)</b>입니다.</p>
     </section>
 
     <!-- 03 어떤 폭력이 함께 기록됐나 -->
@@ -368,20 +368,20 @@
       <div class="panel-head">
         <span class="idx">03</span>
         <h2 id="s3">어떤 폭력이 함께 기록됐나</h2>
-        <span class="basis">형사사건 437건</span>
+        <span class="basis" id="s3-basis">형사사건 437건</span>
       </div>
 
       <div class="lead">
-        <span class="n">302건</span>
-        <span class="desc">형사사건 437건의 <b>69.1%</b>에 두 가지 이상의 폭력 유형이 함께 기록됐습니다.</span>
+        <span class="n" id="s3-lead-n">302건</span>
+        <span class="desc" id="s3-lead-desc">형사사건 437건의 <b>69.1%</b>에 두 가지 이상의 폭력 유형이 함께 기록됐습니다.</span>
       </div>
 
       <div class="subblock">
         <div class="subhead">
           <h3>함께 기록된 폭력 유형</h3>
-          <span class="unit">막대 길이는 가장 많이 기록된 조합 기준 · 형사사건 437건 대비</span>
+          <span class="unit" id="s3-pairs-unit">막대 길이는 가장 많이 기록된 조합 기준 · 형사사건 437건 대비</span>
         </div>
-        <div class="bars">
+        <div class="bars" id="s3-pairs-bars">
           <div class="brow">
             <div class="top">
               <span class="lab"><span class="rank">1</span>가정폭력<span class="plus">+</span>살인·살인미수</span>
@@ -424,9 +424,9 @@
       <div class="subblock">
         <div class="subhead">
           <h3>가해자와 피해자의 관계</h3>
-          <span class="unit">형사사건 437건 대비</span>
+          <span class="unit" id="s3-rel-unit">형사사건 437건 대비</span>
         </div>
-        <div class="bars">
+        <div class="bars" id="s3-rel-bars">
           <div class="brow">
             <div class="top">
               <span class="lab">친밀한 관계</span>
@@ -459,7 +459,7 @@
         <p class="caption">친밀한 관계에는 배우자·전 연인·가족이 포함됩니다. 관계 분포는 형사사건만 셌습니다.</p>
       </div>
 
-      <p class="read">형사사건 437건 중 <b>302건(69.1%)</b>에 폭력이 두 가지 이상 겹쳤고, 가해자와 피해자가 <b>친밀한 관계</b>인 사건이 <b>192건(43.9%)</b>으로 가장 많았습니다.</p>
+      <p class="read" id="s3-read">형사사건 437건 중 <b>302건(69.1%)</b>에 폭력이 두 가지 이상 겹쳤고, 가해자와 피해자가 <b>친밀한 관계</b>인 사건이 <b>192건(43.9%)</b>으로 가장 많았습니다.</p>
     </section>
 
     <!-- 숫자 뒤의 실제 사건 보기 -->
@@ -494,8 +494,8 @@
     <details class="limits">
       <summary>기록 기준과 한계</summary>
       <div class="body">
-        <p>기록 기준일 2027. 1. 1. · 공개 수사기관 발표와 언론 보도, 공개 판결로 확인된 사건 445건(형사 437 · 생존자 형사화 5 · 민사 3)을 사건 ID마다 한 번씩 셉니다. 진행 단계는 사건의 현재 분류를 따릅니다.</p>
-        <p>진행 단계·폭력 유형 조합·관계 분포는 형사사건 437건 기준이고, 사전 이력 43건은 전체 445건 기준입니다. 한 사건이 여러 폭력 유형과 조합에 포함될 수 있습니다.</p>
+        <p id="limits-p1">기록 기준일 2027. 1. 1. · 공개 수사기관 발표와 언론 보도, 공개 판결로 확인된 사건 445건(형사 437 · 생존자 형사화 5 · 민사 3)을 사건 ID마다 한 번씩 셉니다. 진행 단계는 사건의 현재 분류를 따릅니다.</p>
+        <p id="limits-p2">진행 단계·폭력 유형 조합·관계 분포는 형사사건 437건 기준이고, 사전 이력 43건은 전체 445건 기준입니다. 한 사건이 여러 폭력 유형과 조합에 포함될 수 있습니다.</p>
         <p>기록이 없다는 것이 신고나 폭력이 없었다는 뜻은 아닙니다. 비호가 수집한 공개 사건은 전국 발생 사건 전체를 대표하지 않으며, 판결이 확정되기 전에는 무죄로 추정합니다.</p>
       </div>
     </details>
@@ -512,5 +512,194 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  'use strict';
+  var STAGES = [
+    { key: 'investigation', label: '수사 중' },
+    { key: 'closed', label: '수사 종결' },
+    { key: 'trial', label: '재판 중' },
+    { key: 'sentenced', label: '선고(확정 전)' },
+    { key: 'confirmed', label: '최종 확정' }
+  ];
+  var PRIOR_TYPES = [
+    { key: 'official-report', label: '공식 신고·보호조치', fill: '' },
+    { key: 'criminal-disposition', label: '형사처분·징계', fill: ' ink' }
+  ];
+  var RELATIONS = [
+    { key: 'intimate', label: '친밀한 관계', fill: '' },
+    { key: 'unknown', label: '관계 미확인', fill: ' ink' },
+    { key: 'acquainted', label: '면식 관계', fill: ' ink' },
+    { key: 'stranger', label: '일면식 없는 관계', fill: ' ink' }
+  ];
+  var MIN_PRIOR_COUNT = 5;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function pct(n, d) {
+    return d > 0 ? (n / d * 100).toFixed(1) : '0.0';
+  }
+  function widthPct(n, d) {
+    if (!(d > 0)) return '0';
+    var v = n / d * 100;
+    if (v >= 99.95) return '100';
+    return v.toFixed(1);
+  }
+  function fmtDate(iso) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(iso || ''));
+    if (!m) return '';
+    return m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '.';
+  }
+  function byId(id) { return document.getElementById(id); }
+  function setText(id, text) { var el = byId(id); if (el) el.textContent = text; }
+  function setHTML(id, html) { var el = byId(id); if (el) el.innerHTML = html; }
+
+  function render(data) {
+    var meta = (data && data.meta) || {};
+    var cases = (data && Array.isArray(data.cases)) ? data.cases : [];
+    if (!cases.length) return;
+
+    var date = fmtDate(meta.updatedAt);
+    if (date) {
+      setText('asof-long', '기록 기준 ' + date);
+      setText('asof-short', date + ' 기준');
+    }
+
+    var total = cases.length;
+    var criminal = cases.filter(function (c) { return c && c.caseType === 'criminal'; });
+    var criminalN = criminal.length;
+    var survivorN = cases.filter(function (c) { return c && c.caseType === 'survivor'; }).length;
+    var civilN = cases.filter(function (c) { return c && c.caseType === 'civil'; }).length;
+
+    /* ---------- 01 진행 단계 ---------- */
+    var stageCounts = {};
+    STAGES.forEach(function (s) { stageCounts[s.key] = 0; });
+    criminal.forEach(function (c) {
+      var key = c.processStage || c.phase;
+      if (Object.prototype.hasOwnProperty.call(stageCounts, key)) stageCounts[key] += 1;
+    });
+
+    setText('s1-basis', '형사사건 ' + criminalN + '건');
+    var stack = byId('s1-stack');
+    if (stack) {
+      stack.innerHTML = STAGES.map(function (s) {
+        var n = stageCounts[s.key];
+        var p = pct(n, criminalN);
+        var inner = (criminalN > 0 && (n / criminalN * 100) >= 5) ? '<span class="inner">' + p + '%</span>' : '';
+        return '<div class="seg ' + s.key + '" style="flex:' + n + ';width:' + p + '%" title="' + s.label + ' ' + n + '건 (' + p + '%)">' + inner + '</div>';
+      }).join('');
+      stack.setAttribute('aria-label', '형사사건 ' + criminalN + '건의 진행 단계: ' + STAGES.map(function (s) {
+        return s.label + ' ' + stageCounts[s.key] + '건 ' + pct(stageCounts[s.key], criminalN) + '%';
+      }).join(', '));
+    }
+    setHTML('s1-legend', STAGES.map(function (s) {
+      var n = stageCounts[s.key];
+      return '<li class="lg"><span class="chip ' + s.key + '"></span><span><span class="name">' + s.label + '</span><span class="val"><b>' + n + '건</b> · ' + pct(n, criminalN) + '%</span></span></li>';
+    }).join(''));
+
+    var confirmedN = stageCounts.confirmed;
+    var inProgressN = stageCounts.investigation + stageCounts.closed + stageCounts.trial;
+    var sentencedN = stageCounts.sentenced;
+    setHTML('s1-read', '최종 확정된 사건은 <b>' + confirmedN + '건(' + pct(confirmedN, criminalN) + '%)</b>뿐이고, 수사·재판 단계 <b>' + inProgressN + '건(' + pct(inProgressN, criminalN) + '%)</b>과 선고 뒤 확정 전 <b>' + sentencedN + '건(' + pct(sentencedN, criminalN) + '%)</b>이 아직 진행 중입니다.');
+
+    /* ---------- 02 사전 이력 ---------- */
+    var priorCases = cases.filter(function (c) { return c && c.priorWarning === true; });
+    var priorN = priorCases.length;
+    var priorCounts = {};
+    PRIOR_TYPES.forEach(function (t) { priorCounts[t.key] = 0; });
+    priorCases.forEach(function (c) {
+      if (Object.prototype.hasOwnProperty.call(priorCounts, c.priorWarningType)) priorCounts[c.priorWarningType] += 1;
+    });
+
+    setText('s2-basis', '전체 ' + total + '건');
+    setText('s2-n', priorN + '건');
+    setHTML('s2-cap', '전체 ' + total + '건의 <b>' + pct(priorN, total) + '%</b>');
+    var shownPrior = PRIOR_TYPES.filter(function (t) { return priorCounts[t.key] >= MIN_PRIOR_COUNT; });
+    setHTML('s2-bars', shownPrior.map(function (t) {
+      var n = priorCounts[t.key];
+      var p = pct(n, priorN);
+      return '<div class="brow" data-prior="' + t.key + '"><div class="top"><span class="lab">' + t.label + '</span><span class="v"><b>' + n + '건</b> · ' + p + '%</span></div><div class="track" aria-hidden="true"><div class="fill' + t.fill + '" style="width:' + p + '%"></div></div></div>';
+    }).join(''));
+    setHTML('s2-caption', '막대는 사전 이력이 확인된 ' + priorN + '건의 구성 비율입니다. 전체 ' + total + '건 기준으로는 ' + shownPrior.map(function (t) {
+      return t.label + ' ' + pct(priorCounts[t.key], total) + '%';
+    }).join(', ') + '입니다.');
+    setHTML('s2-read', '공개 기록에서 사건 전 신고·보호조치나 형사처분 이력이 확인된 사건은 전체 ' + total + '건 중 <b>' + priorN + '건(' + pct(priorN, total) + '%)</b>입니다.');
+
+    /* ---------- 03 복합 폭력 ---------- */
+    var typeSets = criminal.map(function (c) {
+      var arr = Array.isArray(c.crimeTypes) ? c.crimeTypes : [];
+      var uniq = [];
+      arr.forEach(function (t) { if (t && uniq.indexOf(t) < 0) uniq.push(t); });
+      return uniq;
+    });
+    var multiN = typeSets.filter(function (a) { return a.length >= 2; }).length;
+    var pairCounts = {};
+    typeSets.forEach(function (a) {
+      if (a.length < 2) return;
+      var sorted = a.slice().sort(function (x, y) { return x.localeCompare(y, 'ko'); });
+      for (var i = 0; i < sorted.length; i++) {
+        for (var j = i + 1; j < sorted.length; j++) {
+          var key = sorted[i] + '\u0000' + sorted[j];
+          pairCounts[key] = (pairCounts[key] || 0) + 1;
+        }
+      }
+    });
+    var pairs = Object.keys(pairCounts).map(function (k) {
+      var parts = k.split('\u0000');
+      return { a: parts[0], b: parts[1], n: pairCounts[k] };
+    });
+    pairs.sort(function (x, y) {
+      if (y.n !== x.n) return y.n - x.n;
+      var lx = x.a + '+' + x.b;
+      var ly = y.a + '+' + y.b;
+      var cmp = lx.localeCompare(ly, 'ko');
+      if (cmp) return cmp;
+      return lx < ly ? -1 : lx > ly ? 1 : 0;
+    });
+    var topPairs = pairs.slice(0, 5);
+    var maxPair = topPairs.length ? topPairs[0].n : 0;
+
+    setText('s3-basis', '형사사건 ' + criminalN + '건');
+    setText('s3-lead-n', multiN + '건');
+    setHTML('s3-lead-desc', '형사사건 ' + criminalN + '건의 <b>' + pct(multiN, criminalN) + '%</b>에 두 가지 이상의 폭력 유형이 함께 기록됐습니다.');
+    setText('s3-pairs-unit', '막대 길이는 가장 많이 기록된 조합 기준 · 형사사건 ' + criminalN + '건 대비');
+    setHTML('s3-pairs-bars', topPairs.map(function (p, i) {
+      return '<div class="brow"><div class="top"><span class="lab"><span class="rank">' + (i + 1) + '</span>' + esc(p.a) + '<span class="plus">+</span>' + esc(p.b) + '</span><span class="v"><b>' + p.n + '건</b> · ' + pct(p.n, criminalN) + '%</span></div><div class="track" aria-hidden="true"><div class="fill' + (i === 0 ? ' coral' : '') + '" style="width:' + widthPct(p.n, maxPair) + '%"></div></div></div>';
+    }).join(''));
+    setText('s3-rel-unit', '형사사건 ' + criminalN + '건 대비');
+
+    var relCounts = {};
+    RELATIONS.forEach(function (r) { relCounts[r.key] = 0; });
+    criminal.forEach(function (c) {
+      if (Object.prototype.hasOwnProperty.call(relCounts, c.relationCategory)) relCounts[c.relationCategory] += 1;
+    });
+    setHTML('s3-rel-bars', RELATIONS.map(function (r) {
+      var n = relCounts[r.key];
+      var p = pct(n, criminalN);
+      return '<div class="brow"><div class="top"><span class="lab">' + r.label + '</span><span class="v"><b>' + n + '건</b> · ' + p + '%</span></div><div class="track" aria-hidden="true"><div class="fill' + r.fill + '" style="width:' + p + '%"></div></div></div>';
+    }).join(''));
+
+    var topRel = RELATIONS[0];
+    RELATIONS.forEach(function (r) { if (relCounts[r.key] > relCounts[topRel.key]) topRel = r; });
+    setHTML('s3-read', '형사사건 ' + criminalN + '건 중 <b>' + multiN + '건(' + pct(multiN, criminalN) + '%)</b>에 폭력이 두 가지 이상 겹쳤고, 가해자와 피해자가 <b>' + topRel.label + '</b>인 사건이 <b>' + relCounts[topRel.key] + '건(' + pct(relCounts[topRel.key], criminalN) + '%)</b>으로 가장 많았습니다.');
+
+    /* ---------- 기록 기준과 한계 ---------- */
+    if (date) {
+      setHTML('limits-p1', '기록 기준일 ' + date + ' · 공개 수사기관 발표와 언론 보도, 공개 판결로 확인된 사건 ' + total + '건(형사 ' + criminalN + ' · 생존자 형사화 ' + survivorN + ' · 민사 ' + civilN + ')을 사건 ID마다 한 번씩 셉니다. 진행 단계는 사건의 현재 분류를 따릅니다.');
+    }
+    setHTML('limits-p2', '진행 단계·폭력 유형 조합·관계 분포는 형사사건 ' + criminalN + '건 기준이고, 사전 이력 ' + priorN + '건은 전체 ' + total + '건 기준입니다. 한 사건이 여러 폭력 유형과 조합에 포함될 수 있습니다.');
+  }
+
+  try {
+    fetch('./data/cases.json?ts=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+      .then(render)
+      .catch(function () { /* 정적 폴백 유지 */ });
+  } catch (e) { /* 정적 폴백 유지 */ }
+})();
+</script>
 </body>
 </html>
