@@ -1659,7 +1659,7 @@
   /* ---------- 시작 ---------- */
   function loadData() {
     return Promise.all([
-      fetch("data/cases.json").then(function (r) { if (!r.ok) throw new Error("cases.json " + r.status); return r.json(); }),
+      fetch("data/cases.json?v=7fff17f", {cache:"no-cache"}).then(function (r) { if (!r.ok) throw new Error("cases.json " + r.status); return r.json(); }),
       fetch("data/solidarity.json").then(function (r) { if (!r.ok) throw new Error("solidarity.json " + r.status); return r.json(); }),
       fetch("data/policy.json").then(function (r) { if (!r.ok) throw new Error("policy.json " + r.status); return r.json(); }),
       fetch("data/actions.json").then(function (r) { if (!r.ok) throw new Error("actions.json " + r.status); return r.json(); })
