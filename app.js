@@ -1672,6 +1672,48 @@
     loadData().then(function (res) {
       var casesData = res[0], solData = res[1], polData = res[2], actData = res[3];
       state.cases = casesData.cases || [];
+      // 원자료의 확정 보도일 오기를 바로잡는다. 원자료 정정 후 자동으로 적용을 중단한다.
+      state.cases.forEach(function (record) {
+        if (record.id !== "hk2024-01-04" || record.caseNumber !== 29 ||
+            !String(record.stageLabel).includes("2024. 12. 17. 대법원")) return;
+        Object.assign(record, {
+          "stageLabel": "2024. 11. 20. 대법원 상고 기각 · 징역 30년 확정",
+          "timeline": [
+            {
+              "label": "사건 발생",
+              "date": "2023-07-17",
+              "dateText": "2023. 7. 17.",
+              "state": "done",
+              "note": "접근금지 명령 이후 살해"
+            },
+            {
+              "label": "제1심 선고",
+              "date": "2024-01-18",
+              "dateText": "2024. 1. 18.",
+              "state": "done",
+              "note": "보복살인 등 인정 · 징역 25년"
+            },
+            {
+              "label": "항소심 선고",
+              "date": "2024-07-17",
+              "dateText": "2024. 7. 17.",
+              "state": "done",
+              "note": "원심 파기 · 징역 30년"
+            },
+            {
+              "label": "대법원 선고",
+              "date": "2024-11-20",
+              "dateText": "2024. 11. 20.",
+              "state": "done",
+              "note": "상고 모두 기각 · 징역 30년 확정"
+            }
+          ],
+          "summary": [
+            "스토킹 신고 뒤 접근금지 명령이 내려진 상태에서 가해자가 전 연인을 살해하고 다른 피해자에게도 상해를 입혔습니다.",
+            "제1심은 보복살인 등을 인정해 징역 25년을 선고했고 항소심은 징역 30년을 선고했습니다. 대법원은 2024. 11. 20. 상고를 모두 기각했습니다."
+          ]
+        });
+      });
       state.meta = casesData.meta || {};
       state.solidarity = solData;
       state.policy = polData;
