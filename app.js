@@ -27,6 +27,7 @@
   var SORT_DEFS = [
     { key: "latest", label: "최신순" },
     { key: "oldest", label: "과거순" },
+    { key: "checked", label: "최근 확인순" },
     { key: "hearing", label: "다가오는 재판순" }
   ];
   var SORT_LABEL = {};
@@ -358,23 +359,8 @@
   }
   function renderUpcoming() {
     var data = scheduleData();
-    var list = $("#upcoming-list");
-    var countEl = $("#upcoming-count");
-    var note = $("#upcoming-note");
-    list.replaceChildren();
     var upcoming = data.upcoming;
-    countEl.textContent = upcoming.length ? upcoming.length + "건 예정" : "";
-    if (!upcoming.length) {
-      list.appendChild(el("li", { class: "plain-empty", text: "지금 기준으로 확인된 다가오는 재판 일정이 없어요. 새 일정이 확인되면 여기에 표시됩니다." }));
-    } else {
-      upcoming.slice(0, 3).forEach(function (entry) { list.appendChild(scheduleItemNode(entry)); });
-      if (upcoming.length > 3) {
-        note.textContent = "가까운 3건만 먼저 보여 드려요. 전체 " + upcoming.length + "건은 아래 ‘전체 재판 일정 보기’에서 볼 수 있어요. 방청 전 해당 법원에서 기일·시간·장소를 다시 확인해 주세요.";
-      } else {
-        note.textContent = "방청 전 해당 법원에서 기일·시간·장소를 다시 확인해 주세요. 법정 호실은 공개된 곳만 적었습니다.";
-      }
-    }
-    /* 전체 일정 접힘 */
+    $("#upcoming-count").textContent = "예정 " + upcoming.length + "건";
     var allUp = $("#schedule-all-upcoming");
     allUp.replaceChildren();
     if (!upcoming.length) allUp.appendChild(el("li", { class: "plain-empty", text: "예정된 기일이 없어요." }));
@@ -412,7 +398,7 @@
         el("span", { class: "pi-meta", text: c.stageLabel || "" })
       ));
     });
-    $("#all-schedule-count").textContent = "예정 " + upcoming.length + " · 지난 미확인 " + data.past.length + " · 미정 " + data.unknown.length;
+
   }
 
   /* ---------- 첫 화면: 최근 바뀐 사건 (확인일 최신 → 번호 최신) ---------- */
@@ -501,8 +487,7 @@
     if (!silent) renderArchive();
   }
   function syncSearchInputs() {
-    var hs = $("#hero-search"), as = $("#archive-search");
-    if (hs && hs.value !== state.f.query) hs.value = state.f.query;
+    var as = $("#archive-search");
     if (as && as.value !== state.f.query) as.value = state.f.query;
     var clr = $("#archive-search-clear");
     if (clr) clr.hidden = !state.f.query;
@@ -954,7 +939,11 @@
       dataset: { caseNumber: String(num), followup: followup ? "1" : null },
       "aria-labelledby": "case-title-" + pad2(num),
       tabindex: "-1"
-    }, top, title, status, followupNote, nextNode, types, toggle, detail);
+    }, title, top, followupNote, nextNode,
+       !nh && !followup && validDate(c.verifiedAt) ? el("p",{class:"last-check",text:"최근 확인  "+compactDate(c.verifiedAt)}) : null,
+       status, types, toggle, detail);
+    toggle.setAttribute("aria-label",c.title+" 상세 내용");
+
     return card;
   }
 
@@ -993,6 +982,9 @@
   function sortedArchiveCases() {
     var filtered = state.cases.filter(matchesFilters);
     var cmp = state.f.sort === "oldest" ? compareOldestCases : (state.f.sort === "hearing" ? compareHearingCases : compareLatestCases);
+    if(state.f.sort==="checked") cmp=function(a,b){
+      return validDate(b.verifiedAt).localeCompare(validDate(a.verifiedAt)) || compareLatestCases(a,b);
+    };
     return filtered.sort(cmp);
   }
 
@@ -1065,6 +1057,7 @@
     var active = state.f.type !== "all" || state.f.stage !== "all" || state.f.crime.length || state.f.region !== "all" ||
       state.f.year !== "all" || state.f.relation !== "all" || !!normalizeQuery(state.f.query) || state.f.sort !== "latest";
     $("#reset-filters").hidden = !active;
+    $("#side-total").textContent = "전체 "+state.cases.length+"건 →";
     $("#archive-total-count").textContent = "전체 " + state.cases.length + "건";
     syncSearchInputs();
   }
@@ -1375,7 +1368,7 @@
   var THEME_KEY = "biho-theme";
   var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function currentPref() {
-    try { var p = localStorage.getItem(THEME_KEY) || "auto"; return (p === "light" || p === "dark") ? p : "auto"; } catch (e) { return "auto"; }
+    try { var p = localStorage.getItem(THEME_KEY) || localStorage.getItem("biho-appearance") || "auto"; return (p === "light" || p === "dark") ? p : "auto"; } catch (e) { return "auto"; }
   }
   function applyTheme(pref, persist) {
     if (pref !== "light" && pref !== "dark") pref = "auto";
@@ -1389,18 +1382,19 @@
     });
     var meta = $("#meta-theme-color");
     if (meta) meta.setAttribute("content", dark ? "#191B1E" : "#F8F7F4");
-    if (persist) { try { localStorage.setItem(THEME_KEY, pref); } catch (e) { /* 무시 */ } }
+    if (persist) { try { localStorage.setItem(THEME_KEY, pref); localStorage.setItem("biho-appearance",pref); } catch (e) { /* 무시 */ } }
   }
 
   /* ---------- 모바일 하단 탭 활성 표시 ---------- */
   function updateActiveTab() {
     var y = window.scrollY + 140;
-    var ids = [["schedule", "schedule"], ["archive", "archive"]];
+    var ids = [["archive", "archive"]];
     var current = "home";
     ids.forEach(function (pair) {
       var sec = document.getElementById(pair[0]);
       if (sec && y >= sec.offsetTop) current = pair[1];
     });
+    if ($("#all-schedule").open && $("#schedule").getBoundingClientRect().bottom>120) current="schedule";
     $$(".btab[data-btab]").forEach(function (tab) {
       var on = tab.dataset.btab === current;
       tab.classList.toggle("is-active", on);
@@ -1428,29 +1422,30 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
     $$("[data-menu-link]").forEach(function (a) { a.addEventListener("click", function () { closeMenu(); }); });
 
-    /* 검색 — 첫 화면과 아카이브의 입력을 같은 값으로 맞춥니다 */
-    var heroForm = $("#hero-search-form"), heroInput = $("#hero-search"), archInput = $("#archive-search"), archClear = $("#archive-search-clear");
-    function setQuery(v, from) {
-      state.f.query = v;
-      if (from !== heroInput) heroInput.value = v;
-      if (from !== archInput) archInput.value = v;
-      archClear.hidden = !v;
+    var archInput = $("#archive-search"), archClear = $("#archive-search-clear");
+    function updateSearch(){
+      state.f.query=archInput.value;
+      state.visible=ARCHIVE_PAGE;
+      archClear.hidden=!state.f.query;
       renderArchive();
     }
-    heroInput.addEventListener("input", function () { setQuery(heroInput.value, heroInput); });
-    archInput.addEventListener("input", function () { setQuery(archInput.value, archInput); });
-    heroForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      setQuery(heroInput.value, heroInput);
-      var sec = document.getElementById("archive");
-      if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    archInput.addEventListener("input", updateSearch);
+    archClear.addEventListener("click",function(){archInput.value="";updateSearch();archInput.focus();});
+    function openSection(){
+      if(location.hash==="#schedule" || location.hash==="#all-schedule") $("#all-schedule").open=true;
+    }
+    openSection();
+    $("#all-schedule").addEventListener("toggle",function(){
+      if(this.open && this.getBoundingClientRect().top<60) this.scrollIntoView({block:"start"});
     });
-    archClear.addEventListener("click", function () { setQuery("", null); archInput.focus(); });
-
-    /* 빠른 이동: 사건 찾기 → 아카이브 검색으로 초점 */
-    $("#qa-find").addEventListener("click", function () {
-      setTimeout(function () { try { archInput.focus({ preventScroll: true }); } catch (e) { archInput.focus(); } }, 350);
-    });
+    window.addEventListener("hashchange",openSection);
+    $$('a[href="#schedule"]').forEach(function(a){a.addEventListener("click",function(){$("#all-schedule").open=true;});});
+    var side=$(".side"), compact=matchMedia("(max-width: 899px)");
+    function placeRecent(){
+      if(compact.matches) $("#archive").after(side);
+      else $("#archive").before(side);
+    }
+    placeRecent();compact.addEventListener("change",placeRecent);
 
     /* 사건 구분 탭 */
     $("#type-tabs").addEventListener("click", function (e) {

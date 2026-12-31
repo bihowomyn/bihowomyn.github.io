@@ -1,7 +1,7 @@
 (()=>{
  const key='biho-appearance', system=matchMedia('(prefers-color-scheme: dark)');
  let mode='auto';
- try{mode=localStorage.getItem(key)||mode}catch{}
+ try{mode=localStorage.getItem("biho-theme")||localStorage.getItem(key)||mode}catch{}
  function paint(){
  const night=mode==='dark'||(mode==='auto'&&system.matches);
  document.documentElement.toggleAttribute('data-night',night);
@@ -11,7 +11,7 @@
  document.addEventListener('DOMContentLoaded',()=>{
  const select=document.querySelector('#appearance');
  select.value=mode;
- select.onchange=()=>{mode=select.value;paint();try{localStorage.setItem(key,mode)}catch{}};
+ select.onchange=()=>{mode=select.value;paint();try{localStorage.setItem(key,mode);localStorage.setItem("biho-theme",mode)}catch{}};
  document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{
  const id=b.dataset.go;
  if(id!=="notice" && document.querySelector("#panel-cases").hidden)document.querySelector('#tab-cases').click();

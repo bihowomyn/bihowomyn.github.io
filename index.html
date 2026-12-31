@@ -18,7 +18,7 @@
   <script>
     (function () {
       try {
-        var p = localStorage.getItem("biho-theme") || "auto";
+        var p = localStorage.getItem("biho-theme") || localStorage.getItem("biho-appearance") || "auto";
         if (p !== "auto" && p !== "light" && p !== "dark") p = "auto";
         var d = p === "dark" || (p === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
         document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261230-11">
+  <link rel="stylesheet" href="styles.css?v=20261230-12">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -40,13 +40,13 @@
         <img class="brand-logo" src="assets/biho-logo.png" alt="" width="34" height="34" decoding="async">
         <span class="brand-name">비호 <span class="brand-hanja">庇護</span></span>
       </a>
-      <div class="header-tools">
+      <nav class="desk" aria-label="주요 메뉴"><a href="#top">홈</a><a href="#schedule">재판 일정</a></nav><div class="header-tools">
         <div class="theme-switch" role="group" aria-label="화면 색상">
           <button type="button" class="theme-btn" data-theme-pref-btn="auto" aria-pressed="true">자동</button>
           <button type="button" class="theme-btn" data-theme-pref-btn="light" aria-pressed="false">밝게</button>
           <button type="button" class="theme-btn" data-theme-pref-btn="dark" aria-pressed="false">어둡게</button>
         </div>
-        <button type="button" class="menu-btn" id="menu-open" aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog">
+        <button type="button" class="menu-btn" aria-label="전체 메뉴" id="menu-open" aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog">
           <span class="menu-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </span>
@@ -65,7 +65,7 @@
     <ul class="menu-list">
       <li><a href="#top" data-menu-link>홈</a></li>
       <li><a href="#schedule" data-menu-link>다가오는 재판</a></li>
-      <li><a href="#recent" data-menu-link>최근 바뀐 사건</a></li>
+      <li><a href="#recent" data-menu-link>최근 확인한 사건</a></li>
       <li><a href="#archive" data-menu-link>사건 아카이브 <span class="menu-count">102건</span></a></li>
       <li><a href="#solidarity" data-menu-link>비호 연대 기록 <span class="menu-count">98건</span></a></li>
       
@@ -81,37 +81,22 @@
 
   <main id="top">
     <!-- ① 첫 화면: 제목 · 한 줄 소개 · 검색 · 빠른 이동 -->
-    <section class="hero" aria-labelledby="page-title">
-      <p class="hero-eyebrow">비혼호남여성모임 · 공익 사법감시 아카이브</p>
+    <div class="home-grid"><section class="hero" aria-labelledby="page-title">
       <h1 class="page-title" id="page-title">비호 사법감시 아카이브</h1>
       <p class="hero-tagline">여성폭력 사건의 수사부터 판결까지 기록합니다.</p>
-      <p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 20:53</time></p>
-
-      <form class="hero-search" id="hero-search-form" role="search" aria-label="사건 검색">
+      <div class="archive-search" role="search" aria-label="사건 아카이브 검색">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="sr-only" for="hero-search">사건명·지역·법원으로 검색</label>
-        <input id="hero-search" type="search" placeholder="사건명·지역·법원으로 검색" autocomplete="off" spellcheck="false" enterkeyhint="search">
-        <button type="submit" class="search-submit">검색</button>
-      </form>
-
-      <div class="quick-actions" aria-label="빠른 이동">
-        <a class="qa-btn qa-btn--primary" id="qa-find" href="#archive">사건 찾기</a>
-        <a class="qa-btn" href="#schedule">재판 일정</a>
-        
+        <label class="sr-only" for="archive-search">사건 아카이브 검색</label>
+        <input id="archive-search" type="search" placeholder="사건명·지역·법원으로 검색" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="archive-search-clear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
-    </section>
 
-    <!-- ② 다가오는 재판 -->
-    <section class="section" id="schedule" aria-labelledby="schedule-title">
-      <div class="section-head">
-        <h2 class="section-title" id="schedule-title">다가오는 재판</h2>
-        <span class="section-count" id="upcoming-count"></span>
-      </div>
-      <ol class="schedule-list" id="upcoming-list" aria-live="polite"></ol>
-      <p class="helper" id="upcoming-note">방청 전 해당 법원에서 기일·시간·장소를 다시 확인해 주세요. 법정 호실은 공개된 곳만 적었습니다.</p>
+      </section>
+<section class="section" id="schedule" aria-labelledby="schedule-title">
       <details class="more-fold" id="all-schedule">
-        <summary>전체 재판 일정 보기 <span class="fold-count" id="all-schedule-count"></span></summary>
+        <summary><span id="schedule-title">재판 일정</span><span id="upcoming-count"></span></summary>
         <div class="fold-body">
+          <p class="helper">방청 전 법원에서 시간과 장소를 다시 확인해 주세요.</p>
           <h3 class="sub-title">예정 기일</h3>
           <ol class="schedule-list schedule-list--compact" id="schedule-all-upcoming"></ol>
           <h3 class="sub-title">지난 미확인 기일</h3>
@@ -122,21 +107,19 @@
       </details>
     </section>
 
-    <!-- ③ 최근 바뀐 사건 -->
-    <section class="section" id="recent" aria-labelledby="recent-title">
+    <!-- ③ 최근 확인한 사건 -->
+    <aside class="side"><section class="section" id="recent" aria-labelledby="recent-title">
       <div class="section-head">
-        <h2 class="section-title" id="recent-title">최근 바뀐 사건</h2>
-        <span class="section-count">최근 확인 5건</span>
-      </div>
+        <h2 class="section-title" id="recent-title">최근 확인한 사건</h2>
+        </div>
       <ul class="recent-list" id="recent-list"></ul>
-      <p class="helper">확인일이 가장 최근인 사건부터 보여 드려요. 누르면 사건 자세히 보기로 이동합니다.</p>
-    </section>
+    </section><nav class="side-links" aria-label="자료 바로가기"><a href="#archive">사건 아카이브 <span id="side-total"></span></a><a href="#policy">법안과 정책 동향 <span>↗</span></a></nav><p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 20:53</time></p>
 
-    <!-- ④ 사건 아카이브 -->
-    <section class="section" id="archive" aria-labelledby="archive-title">
+      </aside>
+<section class="section" id="archive" aria-labelledby="archive-title">
       <div class="section-head">
-        <h2 class="section-title" id="archive-title">사건 아카이브</h2>
-        <span class="section-count" id="archive-total-count"></span>
+        <h2 class="sr-only" id="archive-title">사건 아카이브</h2>
+        <span class="sr-only" id="archive-total-count"></span>
       </div>
 
       <div class="type-tabs" id="type-tabs" role="group" aria-label="사건 구분">
@@ -146,16 +129,11 @@
         <button type="button" class="type-tab" data-type-filter="civil" aria-pressed="false">민사 <span class="tab-count" data-type-count="civil">3</span></button>
       </div>
 
-      <div class="archive-search" role="search" aria-label="사건 아카이브 검색">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <label class="sr-only" for="archive-search">사건 아카이브 검색</label>
-        <input id="archive-search" type="search" placeholder="사건명·지역·법원으로 검색" autocomplete="off" spellcheck="false">
-        <button type="button" class="search-clear" id="archive-search-clear" aria-label="검색어 지우기" hidden>✕</button>
-      </div>
-
-      <div class="filter-block">
+      <details class="more-fold" id="more-filters">
+        <summary>필터</summary>
+        <div class="fold-body"><div class="filter-block">
         <p class="filter-label">진행 단계 <span class="filter-hint">형사 기준</span></p>
-        <div class="chip-row" id="stage-chips" role="group" aria-label="진행 단계 필터"></div>
+        <div class="chip-row" id="stage-chips" role="group" aria-label="진행 단계 필터"></div><p class="helper followup-note" id="followup-note" hidden>‘후속 미확인’은 수사 중 사건 가운데 마지막 공개 절차 확인 뒤 180일이 지나도록 기소·송치 등 후속 절차가 공개 기록으로 확인되지 않은 사건이에요.</p>
       </div>
 
       <div class="filter-block">
@@ -164,9 +142,7 @@
         <p class="chip-note">한 사건이 여러 유형에 포함될 수 있어요.</p>
       </div>
 
-      <details class="more-fold" id="more-filters">
-        <summary>지역·발생 연도로 더 좁히기</summary>
-        <div class="fold-body">
+      
           <div class="filter-block">
             <p class="filter-label">지역</p>
             <div class="chip-row" id="region-chips" role="group" aria-label="지역 필터"></div>
@@ -187,17 +163,17 @@
         <div class="result-tools">
           <label class="sort-field" for="sort-select">
             <span class="sort-label">정렬</span>
-            <select class="sort-select" id="sort-select">
+            <select class="sort-select" aria-label="사건 정렬" id="sort-select">
               <option value="latest" selected>최신순</option>
-              <option value="oldest">과거순</option>
+              <option value="checked">최근 확인순</option><option value="oldest">과거순</option>
               <option value="hearing">다가오는 재판순</option>
             </select>
           </label>
           <button type="button" class="reset-btn" id="reset-filters" hidden>↺ 조건 초기화</button>
         </div>
       </div>
-      <p class="helper innocence-note">※ 수사·재판·선고(확정 전) 사건은 모두 확정 전 무죄추정 원칙을 따릅니다.</p>
-      <p class="helper followup-note" id="followup-note" hidden>‘후속 미확인’은 수사 중 사건 가운데 마지막 공개 절차 확인 뒤 180일이 지나도록 기소·송치 등 후속 절차가 공개 기록으로 확인되지 않은 사건이에요.</p>
+      <p class="helper innocence-note">판결이 확정되기 전에는 무죄로 추정합니다.</p>
+      
 
       <div class="case-list" id="case-list"></div>
       <div class="archive-more" id="archive-more" hidden>
@@ -211,7 +187,7 @@
       <noscript><p class="helper">이 아카이브는 JavaScript로 data/cases.json의 사건을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
     </section>
 
-    <!-- ⑤ 비호 연대 기록 -->
+    </div><!-- ⑤ 비호 연대 기록 -->
     <section class="section" id="solidarity" aria-labelledby="solidarity-title">
       <div class="section-head">
         <h2 class="section-title" id="solidarity-title">비호 연대 기록</h2>
@@ -356,14 +332,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
       <span>홈</span>
     </a>
-    <a class="btab" href="#archive" data-btab="archive">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
-      <span>사건</span>
-    </a>
     <a class="btab" href="#schedule" data-btab="schedule">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5V7M16 3.5V7"/></svg>
-      <span>재판 일정</span>
+      <span>재판</span>
     </a>
+    
     
     <button class="btab" type="button" id="more-tab" aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
@@ -372,6 +345,6 @@
   </nav>
 
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
-  <script src="app.js?v=20261230-11" defer></script>
+  <script src="app.js?v=20261230-12" defer></script>
 </body>
 </html>
