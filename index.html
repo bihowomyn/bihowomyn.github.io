@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light" data-theme-pref="auto">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>비호(庇護) : 비혼호남여성모임 · 사법감시 아카이브</title>
   <meta name="description" content="비호(庇護) : 비혼호남여성모임 공식 홈페이지. 성인지 관점 사법감시와 피해생존자 연대, 가정폭력·성폭력·스토킹·교제폭력 등 여성폭력과 일면식 없는 남성에 의한 여성대상 살인·살인미수·중상해 등 형사사건을 기록하고, 수사와 재판의 진행 단계를 추적합니다.">
-  <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="비호(庇護) : 비혼호남여성모임 · 사법감시 아카이브">
   <meta property="og:description" content="비호(庇護) : 비혼호남여성모임(@biho_womyn) — 성인지 관점 사법감시와 피해생존자 연대. 여성폭력·여성대상 살인 등 형사사건의 수사·기소·재판·선고 절차를 공개된 기록으로 추적합니다.">
@@ -13,864 +12,352 @@
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://bihowomyn.github.io/assets/biho-logo.png">
   <meta property="og:image:alt" content="비호(庇護) : 비혼호남여성모임 로고">
-  <link rel="icon" type="image/png" href="assets/biho-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261230-5">
-  <!-- 연구·자료 v1.1 추가분: 모바일 첫 화면의 '연구·자료' 진입 버튼 (PC는 상단 메뉴의 같은 링크를 사용) -->
-  <style>
-    .research-entry { display: none; }
-    @media (max-width: 800px) {
-      .research-entry { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; min-height: 52px; padding: 9px 14px; border: 1px solid var(--brand-tint-border); border-left: 4px solid var(--brand-deep); border-radius: 14px; background: var(--brand-tint); color: var(--brand-deep-hover); text-decoration: none; box-shadow: 0 1px 2px rgba(35,31,29,.05); }
-      .research-entry:active { background: #FFE6D2; }
-      .research-entry-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-      .research-entry strong { font-size: 15px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; color: var(--brand-deep-hover); }
-      .research-entry-sub { font-size: 11.5px; font-weight: 600; line-height: 1.4; color: var(--text-secondary); }
-      .research-entry-arrow { flex: none; font-size: 18px; font-weight: 800; line-height: 1; color: var(--brand-deep); }
-      .research-entry:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 2px; }
-    }
-  </style>
-<link rel="stylesheet" href="design.css?v=303">
-<script src="appearance.js?v=302"></script>
+  <meta name="theme-color" content="#F8F7F4" id="meta-theme-color">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="assets/biho-logo.png" type="image/png">
+  <script>
+    (function () {
+      try {
+        var p = localStorage.getItem("biho-theme") || "auto";
+        if (p !== "auto" && p !== "light" && p !== "dark") p = "auto";
+        var d = p === "dark" || (p === "auto" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", d ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme-pref", p);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.setAttribute("data-theme-pref", "auto");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261230-8">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="비호(庇護) : 비혼호남여성모임 홈">
-        <img class="brand-logo" src="assets/biho-logo.png" alt="비호(庇護) : 비혼호남여성모임 로고" width="42" height="42" decoding="async">
-        <span class="brand-text">
-          <span class="brand-name">비호(庇護) : 비혼호남여성모임</span>
-          <span class="brand-sub">사법감시 아카이브</span>
-        </span>
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="비호 庇護 — 맨 위로">
+        <img class="brand-logo" src="assets/biho-logo.png" alt="" width="34" height="34" decoding="async">
+        <span class="brand-name">비호 <span class="brand-hanja">庇護</span></span>
       </a>
-      <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#archive" data-view-link="cases">사건 아카이브</a>
-        <a href="./research/">연구·자료</a>
-        <a href="#notice">연대·문의</a>
-      </nav>
-      <select id="appearance" aria-label="화면 밝기"><option value="auto">자동</option><option value="light">밝게</option><option value="dark">어둡게</option></select><div class="header-links">
-        <a class="header-icon" href="https://x.com/biho_womyn" target="_blank" rel="noopener" aria-label="X @biho_womyn" title="X @biho_womyn">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.9 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.9 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.2 14.5z" fill="currentColor"/></svg>
-        </a>
-        <a class="header-icon" href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener" aria-label="Instagram @biho_womyn" title="Instagram @biho_womyn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
-        </a>
-        <a class="header-icon" href="mailto:biho240816@gmail.com" aria-label="이메일 biho240816@gmail.com" title="이메일 biho240816@gmail.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
-        </a>
+      <div class="header-tools">
+        <div class="theme-switch" role="group" aria-label="화면 색상">
+          <button type="button" class="theme-btn" data-theme-pref-btn="auto" aria-pressed="true">자동</button>
+          <button type="button" class="theme-btn" data-theme-pref-btn="light" aria-pressed="false">밝게</button>
+          <button type="button" class="theme-btn" data-theme-pref-btn="dark" aria-pressed="false">어둡게</button>
+        </div>
+        <button type="button" class="menu-btn" id="menu-open" aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog">
+          <span class="menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </span>
+          <span class="menu-btn-label">메뉴</span>
+        </button>
       </div>
     </div>
   </header>
 
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <nav class="menu-panel" id="menu-panel" aria-label="전체 메뉴" hidden>
+    <div class="menu-panel-head">
+      <strong class="menu-panel-title">비호 庇護 메뉴</strong>
+      <button type="button" class="menu-close" id="menu-close" aria-label="메뉴 닫기">✕</button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="#top" data-menu-link>홈</a></li>
+      <li><a href="#schedule" data-menu-link>다가오는 재판</a></li>
+      <li><a href="#recent" data-menu-link>최근 바뀐 사건</a></li>
+      <li><a href="#archive" data-menu-link>사건 아카이브 <span class="menu-count">64건</span></a></li>
+      <li><a href="#solidarity" data-menu-link>연대 기록 <span class="menu-count">98건</span></a></li>
+      
+      <li><a href="#policy" data-menu-link>새로 발의된 법안 <span class="menu-count">11건</span></a></li>
+      <li><a href="./research/index.html" data-menu-link>연구·자료</a></li>
+      <li><a href="#about" data-menu-link>기록 기준과 문의 방법</a></li>
+    </ul>
+    <div class="menu-foot">
+      <p>마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 15:40</time></p>
+      <p><a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
+    </div>
+  </nav>
+
   <main id="top">
-    <section class="archive archive--simple" id="archive" aria-labelledby="archive-title">
-      <div class="container">
+    <!-- ① 첫 화면: 제목 · 한 줄 소개 · 검색 · 빠른 이동 -->
+    <section class="hero" aria-labelledby="page-title">
+      <p class="hero-eyebrow">비혼호남여성모임 · 공익 사법감시 아카이브</p>
+      <h1 class="page-title" id="page-title">비호 사법감시 아카이브</h1>
+      <p class="hero-tagline">여성폭력 사건의 수사부터 판결까지 기록합니다.</p>
+      <p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 15:40</time></p>
 
-        <!-- 히어로(슬림): 제목 + 1~2줄 소개 (전체 소개 문단과 안내는 아래 '기록 기준과 문의 방법' 접힘 안에 그대로) -->
-        <header class="hero-slim">
-          <h1 id="archive-title">비호 사법감시 아카이브</h1>
-          <p class="hero-slim-desc">2024년부터 여성폭력 사건의 수사와 재판 과정을 기록합니다. 확정 전에는 무죄로 추정합니다.</p>
-          <p class="hero-updated"><strong>마지막 업데이트</strong> <time data-updated-date datetime="2026-12-30">2026. 12. 30.(수) 15:10</time></p>
-          </header>
+      <form class="hero-search" id="hero-search-form" role="search" aria-label="사건 검색">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="hero-search">사건명·지역·법원으로 검색</label>
+        <input id="hero-search" type="search" placeholder="사건명·지역·법원으로 검색" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="submit" class="search-submit">검색</button>
+      </form>
 
-        <!-- 기록 원칙 · 제보 · 안내(접힘) — 기존 상단 안내 바 + 전체 소개 문단 + '처음 오신 분께 — 보는 법' -->
-        <nav class="quick" aria-label="바로 가기"><button data-go="top">홈</button><button data-go="search-input">사건</button><button data-go="upcoming-hearings">재판 일정</button><button data-go="notice">더보기</button></nav>
- <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 (모바일 1줄) -->
-        <div class="view-tabs view-tabs--oneline" role="tablist" aria-label="아카이브 보기 전환">
-          <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
-            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">64건</span>
-          </button>
-          <button class="view-tab" type="button" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-solidarity" data-view="solidarity" tabindex="-1">
-            <span class="view-tab-label">연대 기록</span><span class="view-tab-count" data-tab-count="solidarity">98건</span>
-          </button>
-          <button class="view-tab" type="button" role="tab" id="tab-policy" aria-selected="false" aria-controls="panel-policy" data-view="policy" tabindex="-1">
-            <span class="view-tab-label">정책·입법</span><span class="view-tab-count" data-tab-count="policy">11건</span>
-          </button>
-        </div>
-
-        <div class="view-panel" id="panel-cases" role="tabpanel" aria-labelledby="tab-cases">
-          <div class="home-updates"><details class="fold hearing-fold" id="upcoming-hearings" hidden>
-            <summary class="fold-summary hearing-fold-summary">
-              <span class="hearing-board-dot" aria-hidden="true"></span>
-              <h3 class="fold-title" id="hearing-board-title">재판 일정</h3>
-              <span class="hearing-board-count" id="hearing-board-count"></span>
-              <span class="fold-chev" aria-hidden="true">▾</span>
-            </summary>
-            <div class="fold-body">
-              <!-- [알짜 기능 2026-12-27] 예정 기일 / 결과 미확인 / 기일 미정 3분류 탭 + .ics 저장 -->
-              <div class="hb-tabs" id="hb-tabs" role="tablist" aria-label="재판 일정 분류">
-                <button class="hb-tab is-active" type="button" role="tab" id="hb-tab-upcoming" data-hb-tab="upcoming" aria-selected="true" aria-controls="hb-panel-upcoming">예정 기일 <span class="hb-tab-count" data-hb-count="upcoming">0</span></button>
-                <button class="hb-tab" type="button" role="tab" id="hb-tab-past" data-hb-tab="past" aria-selected="false" aria-controls="hb-panel-past" tabindex="-1">결과 미확인 <span class="hb-tab-count" data-hb-count="past">0</span></button>
-                <button class="hb-tab" type="button" role="tab" id="hb-tab-unknown" data-hb-tab="unknown" aria-selected="false" aria-controls="hb-panel-unknown" tabindex="-1">기일 미정 <span class="hb-tab-count" data-hb-count="unknown">0</span></button>
-              </div>
-              <p class="hb-note" id="hb-note">방청 전 해당 법원에서 다시 확인해 주세요 · 실제 공판 시간이 아닌 종일 확인 알림</p>
-              <div class="hb-actions" id="hb-actions">
-                <button class="hb-ics-all" id="hb-ics-all" type="button" aria-label="예정 기일 전체를 달력 종일 확인 알림(.ics)으로 저장">예정 기일 전체 .ics 저장</button>
-              </div>
-              <div class="hb-panel" id="hb-panel-upcoming" role="tabpanel" aria-labelledby="hb-tab-upcoming">
-                <ol class="hearing-board-list" id="hearing-board-list"></ol>
-              </div>
-              <div class="hb-panel" id="hb-panel-past" role="tabpanel" aria-labelledby="hb-tab-past" hidden></div>
-              <div class="hb-panel" id="hb-panel-unknown" role="tabpanel" aria-labelledby="hb-tab-unknown" hidden></div>
-            </div>
-          </details>
-
-          <details class="fold" id="recent" hidden>
- <summary class="fold-summary"><span class="fold-title">최근 확인한 사건</span><span class="fold-chev" aria-hidden="true">▾</span></summary>
- <div id="recent-items"></div>
-</details><!-- ✊ 연대 행동(접힘): 실제로 진행·검증된 연대만 표시 -->
-          <details class="fold solidarity-fold" id="solidarity">
-            <summary class="fold-summary">
-              <span class="fold-icon" aria-hidden="true">✊</span>
-              <h3 class="fold-title" id="solidarity-title">연대 행동</h3>
-              <span class="fold-meta" id="solidarity-fold-meta"></span>
-              <span class="fold-chev" aria-hidden="true">▾</span>
-            </summary>
-            <div class="fold-body">
-              <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
-              <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
-              <p class="solidarity-guide">예정 공판 방청 연대는 <a href="#upcoming-hearings">'재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
-            </div>
-          </details>
-
-        </div>
-<section class="archive-tools" aria-label="사건 검색 및 분류">
-            <div class="archive-search-row" role="search" aria-label="사건 검색">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-            <label class="sr-only" for="search-input">사건 검색</label>
-            <input id="search-input" type="search" placeholder="사건명·지역 검색" autocomplete="off" spellcheck="false">
-            <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
-          </div>
-              <a class="results-jump" id="search-results-jump" href="#result-line">결과 보기</a>
-            </div>
-          <!-- 사건 필터(접힘) -->
-          <details class="fold filter-fold" id="filter-fold">
-            <summary class="fold-summary">
-              <span class="fold-title">사건 필터</span>
-              <span class="fold-meta">절차 · 연도 · 지역 · 유형</span>
-              <span class="fold-chev" aria-hidden="true">▾</span>
-            </summary>
-            <div class="fold-body">
-        <!-- [알짜 기능 2026-12-27] 현재 검색·필터 조건을 주소로 복사 -->
-        <div class="filter-share-row">
-          <button class="filter-share-btn" id="share-filter-btn" type="button">현재 조건 링크 복사</button>
-          <span class="filter-share-status" id="share-filter-status" role="status" aria-live="polite"></span>
-        </div>
-        <div class="toolbar">
-          <div class="filters" role="group" aria-label="사건 분류 필터">
-            <button class="filter is-active" type="button" data-type="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
-            <button class="filter" type="button" data-type="criminal" aria-pressed="false">형사사건 <span class="count" data-count="criminal">0</span></button>
-            <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="count" data-count="survivor">0</span></button>
-            <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="count" data-count="civil">0</span></button>
-          </div>
-        </div>
-
-        <div class="subfilters">
-          <div class="chip-row" id="stage-chips" data-label="형사 과정" role="group" aria-label="형사사건 형사 과정 필터" hidden></div>
-          <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
-          <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
-          <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
-          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 아래 ‘지표별로 사건 찾기’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>64</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
-        </div>
-<!-- 요약 스트립(한 줄, 누르면 해당 필터로) + '지표별로 사건 찾기' 접힘 -->
-          <div class="summary-strip summary-strip--compact" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
-            <div class="strip-compact" role="group" aria-label="사건 현황 요약">
-              <button class="sc-item sc-item--all" type="button" data-strip-type="all">
-                <span class="sc-label">전체</span><strong class="sc-num" data-count="all">64</strong>
-                <span class="sc-sub" data-strip-sub>가해 57 · 생존자·민사 7</span>
-              </button>
-              <button class="sc-item sc-item--ongoing" type="button" data-strip-stage="ongoing">
-                <span class="sc-label">진행 중</span><strong class="sc-num" data-count="stage-ongoing">0</strong>
-              </button>
-              <button class="sc-item sc-item--sentenced" type="button" data-strip-stage="sentenced">
-                <span class="sc-label">선고(확정 전)</span><strong class="sc-num" data-count="stage-sentenced">0</strong>
-              </button>
-              <button class="sc-item sc-item--confirmed" type="button" data-strip-stage="confirmed">
-                <span class="sc-label">확정</span><strong class="sc-num" data-count="stage-confirmed">0</strong>
-              </button>
-            </div>
-            <div class="stage-scope">
-              <p>형사사건 <strong data-count="criminal">0</strong>건 기준 · 생존자·민사 별도</p>
-              <div id="stage-distribution" class="stage-distribution" role="img" aria-label="형사절차 집계 불러오는 중">
-                <span data-stage-bar="investigation"></span><span data-stage-bar="trial"></span><span data-stage-bar="sentenced"></span><span data-stage-bar="confirmed"></span><span data-stage-bar="unknown"></span>
-              </div>
-              <div class="stage-legend">
-                <span class="legend-investigation">수사 <b data-count="stage-investigation">0</b></span>
-                <span class="legend-trial">재판 <b data-count="stage-trial">0</b></span>
-                <span class="legend-sentenced">선고 <b data-count="stage-sentenced">0</b></span>
-                <span class="legend-confirmed">확정 <b data-count="stage-confirmed">0</b></span>
-                <span class="legend-unknown" id="stage-unknown" hidden>미분류 <b data-count="stage-unknown">0</b></span>
-              </div>
-            </div>
-            <details class="metric-details" id="metric-details">
-              <summary class="metric-toggle" id="metric-toggle" aria-expanded="false" aria-controls="metric-details">
-                <span class="metric-toggle-label">지표별로 사건 찾기</span><span class="metric-caret" aria-hidden="true">▾</span>
-              </summary>
-              <div class="metric-panel metric-panel--simple" id="metric-strip" aria-label="페미사이드 지표·유형별 세부 집계">
-                <div class="metric-grid" role="group" aria-label="사건 분류·형사 과정 세부 집계 (누르면 해당 필터로 이동)">
-                  <button class="mg-item" type="button" data-strip-type="criminal"><span class="mg-label">형사사건</span><strong class="mg-num" data-count="criminal">0</strong></button>
-                  <button class="mg-item" type="button" data-strip-type="survivor"><span class="mg-label">생존자 연대</span><strong class="mg-num" data-count="survivor">0</strong></button>
-                  <button class="mg-item" type="button" data-strip-type="civil"><span class="mg-label">민사·연대</span><strong class="mg-num" data-count="civil">0</strong></button>
-                  <button class="mg-item" type="button" data-strip-stage="investigation"><span class="mg-label">수사 중</span><strong class="mg-num" data-count="stage-investigation">0</strong></button>
-                  <button class="mg-item" type="button" data-strip-stage="trial"><span class="mg-label">재판 중</span><strong class="mg-num" data-count="stage-trial">0</strong></button>
-                </div>
-                <div class="metric-row metric-row--simple" role="group" aria-label="핵심 지표 필터">
-                  <button class="metric-item metric-item--homicide" type="button" data-metric-filter="female-homicide" aria-pressed="false" title="여성살해(사망) 사건만 보기">
-                    <span class="metric-label">여성살해(사망)</span><strong class="metric-value" data-metric-count="female-homicide">0</strong>
-                  </button>
-                  <button class="metric-item metric-item--attempted" type="button" data-metric-filter="attempted" aria-pressed="false" title="살인미수(생존) 사건만 보기">
-                    <span class="metric-label">살인미수(생존)</span><strong class="metric-value" data-metric-count="attempted">0</strong>
-                  </button>
-                  <button class="metric-item metric-item--warning" type="button" data-metric-filter="warning" aria-pressed="false" title="전조 이력이 확인된 사건만 보기">
-                    <span class="metric-label">전조 확인</span><strong class="metric-value" data-metric-count="warning">0</strong>
-                  </button>
-                </div>
-                <div class="metric-panel-head">
-                  <h3 class="metric-panel-title">가해자와 피해자의 관계</h3>
-                  <span class="metric-total">합계 <strong data-metric-total>0</strong>건</span>
-                </div>
-                <ul class="metric-bars" id="metric-bars" aria-label="관계 기준 6개 배타 유형별 사건 수"></ul>
-                <p class="metric-relation-note"><strong>관계 기준 3분류</strong> — 가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나누고, 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 둡니다. <strong>생존자 방어·형사화</strong>, <strong>민사·국가·기관 책임</strong>은 관계와 별개의 예외 범주입니다.</p>
-                <p class="metric-warning-note"><strong>전조 확인 <span data-metric-count="warning">0</span>건</strong> — 공식 신고·보호조치 <span data-metric-warning="official-report">0</span>건 + 형사처분·징계 <span data-metric-warning="criminal-disposition">0</span>건</p>
-                <p class="metric-policy-note">비호는 사건 제목을 사실과 혐의 중심으로 표기하고, 사망이 발생한 여성살해와 생존 미수는 지표·분류로 구분해 집계합니다. 관계 분류는 공개 보도로 확인된 가해자와 피해자의 관계를 기준으로 합니다. 이 표기는 사법감시 분류이며 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다. 모든 수치는 사건 건수입니다.</p>
-              </div>
-            </details>
-          </div>
-
-          
-            </div>
-          </details>
-
-
-          </section>
-
-          
-          <div class="case-list-tools">
-          <div class="chip-row" id="sort-chips" data-label="정렬" role="group" aria-label="사건 정렬 순서"></div>
-          <div class="chip-row" id="interest-chips" data-label="관심" role="group" aria-label="관심 사건만 보기"></div>
-        </div>
-        <div class="result-row">
-          <p class="result-line" id="result-line" tabindex="-1" role="status" aria-live="polite">사건을 불러오는 중…</p>
-          <button class="reset-filters-inline" id="reset-filters-inline" type="button" hidden>↺ 필터 초기화</button>
-        </div>
-
-        <p class="list-innocence-note" id="list-innocence-note">※ 수사·재판·선고(확정 전) 사건은 모두 확정 전 무죄추정 원칙을 따릅니다.</p>
-
-        <div class="case-list" id="case-list"></div>
-
-        <div class="empty-state" id="empty-state" hidden>
-          <p class="empty-title">조건에 맞는 사건이 없습니다.</p>
-          <p class="empty-desc">검색어를 바꾸거나 다른 분류를 선택해 보세요.</p>
-          <button class="btn btn-outline" type="button" id="reset-filters">검색·필터 초기화</button>
-        </div>
-
-        <noscript>
-          <p class="noscript-note">이 아카이브는 JavaScript로 <code>data/cases.json</code>의 사건을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p>
-        </noscript>
-
-        <p class="archive-footnote">
-          <span class="footnote-mark" aria-hidden="true">※</span>
-          분류·표기 원칙과 용어는 위 <a href="#how-to-read" class="footnote-jump">'처음 오신 분께'</a>에서 확인할 수 있습니다.
-        </p>
-
-
-        </div><!-- /panel-cases -->
-
-        <!-- 연대 기록 뷰 -->
-        <div class="view-panel view-panel--solidarity" id="panel-solidarity" role="tabpanel" aria-labelledby="tab-solidarity" hidden>
-          <p class="sol-lead">
-            비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록(X·인스타그램·외부 보도)으로 확인된 범위에서 모았습니다.
-          </p>
-
-          <!-- [알짜 기능 2026-12-27] 연대 기록 키워드 검색 -->
-          <div class="sol-search" role="search" aria-label="연대 기록 검색">
-            <div class="search-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-              <label class="sr-only" for="sol-search-input">연대 기록 검색</label>
-              <input id="sol-search-input" type="search" placeholder="활동명 · 내용 검색" autocomplete="off" spellcheck="false">
-              <button id="sol-search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
-            </div>
-          </div>
-
-          <div class="sol-summary" id="sol-summary" aria-label="연대 활동 유형별 요약 · 클릭하면 해당 유형으로 이동"></div>
-          <p class="sol-summary-note">공개 기록 확인분 (2024.08~) · 중복 유형 포함</p>
-
-          <div class="subfilters sol-filters">
-            <div class="chip-row" id="sol-year-chips" data-label="연도" role="group" aria-label="연대 활동 연도 필터"></div>
-            <div class="chip-row" id="sol-type-chips" data-label="유형" role="group" aria-label="연대 활동 유형 필터"></div>
-            <div class="chip-row" id="sol-case-chips" data-label="선택한 사건" role="group" aria-label="선택한 사건 필터" hidden></div>
-          </div>
-
-          <div class="result-row">
-            <p class="result-line" id="sol-result-line" role="status" aria-live="polite">연대 기록을 불러오는 중…</p>
-            <button class="reset-filters-inline" id="sol-reset-inline" type="button" hidden>↺ 필터 초기화</button>
-          </div>
-
-          <div class="sol-list" id="sol-list"></div>
-
-          <div class="empty-state" id="sol-empty" hidden>
-            <p class="empty-title">조건에 맞는 연대 활동이 없습니다.</p>
-            <p class="empty-desc">다른 연도나 유형을 선택해 보세요.</p>
-            <button class="btn btn-outline" type="button" id="sol-reset">검색·필터 초기화</button>
-          </div>
-
-          <noscript>
-            <p class="noscript-note">이 목록은 JavaScript로 <code>data/solidarity.json</code>의 활동을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p>
-          </noscript>
-
-          <p class="archive-footnote">
-            <span class="footnote-mark" aria-hidden="true">※</span>
-            연대 기록은 비호의 X·인스타그램 공개 기록과 외부 보도로 확인된 활동만 싣고, 확인되지 않은 내용은 넣지 않습니다. 날짜는 게시·진행일을 따르며, 원문 링크가 확인되지 않은 항목은 그대로 표시했습니다.
-          </p>
-        </div><!-- /panel-solidarity -->
-
-        <!-- 정책·입법 뷰 -->
-        <div class="view-panel view-panel--policy" id="panel-policy" role="tabpanel" aria-labelledby="tab-policy" hidden>
-          <p class="policy-lead">
-            국회 의안정보시스템·성평등가족부·법무부 등 공식 발표와 보도자료 원문으로 확인한 내용만 정리했습니다.
-            발의·계류 중인 법안은 아직 확정된 제도가 아니며, <strong>‘사실’</strong>과 비호의 <strong>‘비호의 해석’</strong>은 라벨로 구분했습니다.
-            확인일 2026. 12. 28.(월).
-          </p>
-
-          <section class="policy-overview" aria-labelledby="policy-overview-title">
-            <h2 id="policy-overview-title">공개 기록의 성격</h2>
-            <div id="policy-status-summary" class="policy-status-summary"></div>
-            <p>발의·회의·권고는 그 자체로 법률 시행이나 정책 완료를 뜻하지 않습니다. 각 기록의 확인 내용을 기준으로 판단해 주세요.</p>
-          </section>
-          <div class="pol-search" role="search" aria-label="정책·입법 검색">
-            <label for="policy-search">정책·입법 검색</label>
-            <input type="search" id="policy-search" placeholder="법안명·정책명·기관·키워드" autocomplete="off">
-            <button id="policy-search-clear" type="button" hidden>지우기</button>
-          </div>
-          <div class="pol-filters" id="policy-filters" role="group" aria-label="정책·입법 동향 2축 필터">
-            <div class="pol-chip-row" role="group" aria-label="성격 축: 입법 또는 정책">
-              <span class="pol-chip-label" aria-hidden="true">성격</span>
-              <button type="button" class="pol-chip is-active" data-policy-kind-filter="all" aria-pressed="true">전체</button>
-              <button type="button" class="pol-chip" data-policy-kind-filter="legis" aria-pressed="false">입법</button>
-              <button type="button" class="pol-chip" data-policy-kind-filter="policy" aria-pressed="false">정책</button>
-            </div>
-            <div class="pol-chip-row" role="group" aria-label="대상 축: 가해자 처벌·교정, 피해자 보호·지원, 공통·제도">
-              <span class="pol-chip-label" aria-hidden="true">대상</span>
-              <button type="button" class="pol-chip is-active" data-policy-target-filter="all" aria-pressed="true">전체</button>
-              <button type="button" class="pol-chip" data-policy-target-filter="punish" aria-pressed="false">가해자 처벌·교정</button>
-              <button type="button" class="pol-chip" data-policy-target-filter="victim" aria-pressed="false">피해자 보호·지원</button>
-              <button type="button" class="pol-chip" data-policy-target-filter="system" aria-pressed="false">공통·제도</button>
-            </div>
-            <p class="pol-result-line" id="policy-filter-result" role="status" aria-live="polite">정책·입법 동향</p>
-            <p class="pol-note">입법 = 국회 발의·입법예고·시행령 / 정책 = 행정·실태조사·평가·예산. 처벌과 보호가 함께 든 항목은 두 대상에 함께 셉니다.</p>
-          </div>
-
-          <section class="policy-group" aria-labelledby="policy-legis-title">
-            <h3 class="policy-group-title" id="policy-legis-title">핵심 입법 동향 — 국회 발의 <span class="policy-group-sub">통과 전 미확정</span></h3>
-            <div class="policy-cards">
-
-              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--legis">입법·발의</span>
-                  <span class="pc-fact">사실</span>
-                  <time class="pc-dday" datetime="2026-12-27">입법예고 마감 2026. 12. 27.(일)</time>
-                </div>
-                <h4 class="pc-title"><span class="pc-billno">[2224051]</span> 형사소송법 일부개정법률안 — 보석 조건에 ‘피해자 등의 보호’·전자장치 부착 명시</h4>
-                <p class="pc-meta">손솔 의원 등 11인 · 2026. 12. 17. 발의 · 12. 18. 법제사법위원회 회부 · 안 제98조 · 함께 바뀌어야 하는 법: 전자장치 부착 등에 관한 법률 일부개정법률안(의안번호 24050)</p>
-                <p class="pc-summary">보석 허가 조건에 ‘피해자 등의 보호’와 전자장치 부착을 명시하는 형사소송법 개정안(안 제98조). 국회 입법예고 의견 제출 기간은 <strong>2026. 12. 27.까지</strong>입니다.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">통과 전 미확정</span></div>
-                <ol class="pc-tracker" aria-label="진행 단계: 발의, 상임위, 법사위, 본회의, 공포, 시행">
-                  <li class="is-done">발의</li>
-                  <li class="is-done">상임위</li>
-                  <li class="is-current">법사위</li>
-                  <li>본회의</li>
-                  <li>공포</li>
-                  <li>시행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">통과·시행 시 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 보석으로 구속을 면할 때 법원이 붙일 수 있는 조건에 피해자 보호와 전자장치 부착이 법에 적혀 있지 않음(안 제98조 개정 대상).</p>
-                  <p><span class="pc-after">바뀌면</span> 보석 조건에 ‘피해자 등의 보호’·전자장치 부착이 명시되어, 구속기간이 끝나 보석으로 전환된 뒤에도 피해자 접근을 조건과 기술로 통제할 근거가 생김.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>보석은 ‘구속 대신 조건으로 위험을 관리’하는 제도입니다. 피해자 보호와 전자장치 부착이 조건으로 명시되면 스토킹·교제폭력처럼 재범 위험이 큰 사건에서 ‘조건 없는 석방’으로 생기는 보호 공백을 줄이는 출발점이 될 수 있습니다. 다만 조건을 붙일지는 법원의 판단이어서 실제 활용률이 관건입니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://thestance.kr/b/2224051" target="_blank" rel="noopener noreferrer">의안 정보(2224051) ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim system">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--legis">입법·발의</span>
-                  <span class="pc-fact">사실</span>
-                  <time class="pc-dday" datetime="2027-01-04">입법예고 마감 2027. 1. 4.(월)</time>
-                </div>
-                <h4 class="pc-title"><span class="pc-billno">[2224093]</span> 가정폭력범죄의 처벌 등에 관한 특례법 전부개정법률안 — 법 이름 「친밀관계폭력범죄의 처벌 및 피해자 권리보장에 관한 특례법」</h4>
-                <p class="pc-meta">손솔 의원 등 10인 · 2026. 12. 18. 발의 · 12. 21. 법제사법위원회 회부</p>
-                <p class="pc-summary">가정폭력처벌법을 「친밀관계폭력범죄의 처벌 및 피해자 권리보장에 관한 특례법」으로 전부개정하는 안. 현재·과거의 친밀관계 폭력을 한데 묶어 다루고 비혼 동거·비동거 교제관계를 포함하며, 교제 기간·동거·성관계를 필수요건으로 요구하지 않습니다. 국회 입법예고 의견은 <strong>2027. 1. 4.까지</strong>.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">통과 전 미확정</span></div>
-                <ol class="pc-tracker" aria-label="진행 단계: 발의, 상임위, 법사위, 본회의, 공포, 시행">
-                  <li class="is-done">발의</li>
-                  <li class="is-done">상임위</li>
-                  <li class="is-current">법사위</li>
-                  <li>본회의</li>
-                  <li>공포</li>
-                  <li>시행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">통과·시행 시 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 혼인·사실혼 등 ‘가족’ 관계를 중심으로 다뤄, 헤어진 연인·비혼 동거 관계의 폭력은 보호와 처벌의 사각지대가 되고, 일부 범죄에는 반의사불벌 규정이 적용돼 피해자 의사와 무관하게 처벌이 막히는 구조.</p>
-                  <p><span class="pc-after">바뀌면</span> 전·현 연인·비혼 동거를 포함한 친밀관계 폭력을 한 법에서 다룸. 감시·연락/금전 통제 등 강압적 통제·목조름·질식 행위 정의, 친밀관계폭력범죄는 피해자가 처벌을 원하지 않거나 합의하더라도 처벌할 수 있음 (반의사불벌 배제), 급박한 재발 위험을 현행범 체포 사유로 인정, 접근금지 범위 확대·위치추적 전자장치 부착·피해자 동의 접근경보, 형사절차와 독립된 피해자보호명령·임시보호명령, 피해자 국선변호사 지원 의무화, 친밀관계폭력 사망사건 검토체계 도입.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>연인·비혼 동거 관계의 폭력까지 ‘집안일’이 아닌 처벌·보호의 대상으로 법에 명시하고, 합의로 사건이 덮이는 구조를 끊는 것이 핵심입니다. 형사절차와 독립한 피해자보호명령·임시보호명령은 처벌 결과와 별개로 피해자의 신변을 지키는 장치이고, 사망사건 검토체계는 사망으로 이어진 여성대상범죄에서 수사·대응의 공백을 되짚는 장치가 될 수 있습니다. 접근금지·전자장치 부착이 현장에서 실제 이행되는지가 관건입니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_81421ABBF2AB476880E4B40442B959" target="_blank" rel="noopener noreferrer">국회 의안정보(2224093) ↗</a>
-                  <a class="policy-src" href="https://thestance.kr/b/2224093" target="_blank" rel="noopener noreferrer">의안 정보(2224093) ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim system">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--legis">입법·발의</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">입법예고 종료(2026. 11. 26.~12. 10.)</span>
-                </div>
-                <h4 class="pc-title"><span class="pc-billno">[2223256]</span> 가정폭력범죄의 처벌 등에 관한 특례법 전부개정법률안 — 법 이름 「친밀관계폭력범죄의 처벌 등에 관한 특례법」</h4>
-                <p class="pc-meta">남인순 의원 등 12인 · 2026. 11. 25. 발의 · 11. 26. 법제사법위원회 회부 · 함께 바뀌어야 하는 법: 스토킹처벌법 개정안(23257)·전자장치부착법 개정안(23255)</p>
-                <p class="pc-summary">손솔 의원안(2224093)보다 먼저 발의된 친밀관계폭력 통합 전부개정안. 법 이름을 「친밀관계폭력범죄의 처벌 등에 관한 특례법」으로 바꾸고, 가정폭력처벌법의 적용 대상을 친밀관계 전반으로 재구성합니다.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">통과 전 미확정</span></div>
-                <ol class="pc-tracker" aria-label="진행 단계: 발의, 상임위, 법사위, 본회의, 공포, 시행">
-                  <li class="is-done">발의</li>
-                  <li class="is-done">상임위</li>
-                  <li class="is-current">법사위</li>
-                  <li>본회의</li>
-                  <li>공포</li>
-                  <li>시행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">통과·시행 시 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 법 이름과 적용 범위가 ‘가정폭력’에 묶여 있어, 혼인·사실혼 밖 친밀관계의 폭력은 다른 법·개별 대응으로 흩어짐.</p>
-                  <p><span class="pc-after">바뀌면</span> 법 이름과 적용 대상을 ‘친밀관계폭력’으로 바꿔 연인·비혼 동거 관계의 폭력을 하나의 체계에서 다룸. 같은 방향의 손솔 의원안(2224093)과 함께 올라와 있음. 법사위 심사에서 통합·조정이 필요.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>손솔 의원안(2224093)과 사실상 같은 방향의 전부개정안이 먼저 발의돼 함께 올라와 있음. 법사위 심사에서 두 안이 어떻게 통합·조정되는지가 관건이며, 어느 쪽이 통과되든 전·현 연인과 비혼 동거 폭력이 ‘가정’이라는 테두리 밖에 있다는 이유로 보호에서 밀려나는 일을 줄이는 의미가 있습니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://pal.assembly.go.kr/napal/lgsltpa/lgsltpaOngoing/view.do?lgsltPaId=PRC_FA52516788F54FCAB91DF61E7E09BF" target="_blank" rel="noopener noreferrer">국회 의안 진행정보(2223256) ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card" data-policy-kind="legis" data-policy-target="punish victim">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--legis">입법·발의</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">의안번호 미확인</span>
-                </div>
-                <h4 class="pc-title">곽규택 의원 「형사소송법 일부개정법률안」 — 피해자·중요 참고인 위해 우려를 구속 사유로 인정, 구속기간 연장</h4>
-                <p class="pc-meta">곽규택 의원 대표발의 · 2026. 12. 23. 발의 보도(의안번호 공개 확인 전)</p>
-                <p class="pc-summary">피해자와 중요 참고인 등의 생명·신체에 대한 중대한 위해 우려만으로도 구속 사유 인정 (구속 검토 가능). 기본 구속기간을 2개월→3개월로 늘리고, 3개월 단위 갱신(1심 1차례, 항소심·상고심 각 2차례)과 재범 위험성·피해자 위해 우려 등 특별한 필요성이 인정될 때 각 심급 3개월씩 2차례 추가 갱신을 허용(항소심·상고심 구속기간은 상소제기일부터 1년 초과 불가).</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">통과 전 미확정</span></div>
-                <ol class="pc-tracker" aria-label="진행 단계: 발의, 상임위, 법사위, 본회의, 공포, 시행">
-                  <li class="is-current">발의</li>
-                  <li>상임위</li>
-                  <li>법사위</li>
-                  <li>본회의</li>
-                  <li>공포</li>
-                  <li>시행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">통과·시행 시 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 피해자·중요 참고인에 대한 위해 우려는 구속 사유로 정해져 있지 않고, 기본 구속기간은 2개월.</p>
-                  <p><span class="pc-after">바뀌면</span> 피해자·중요 참고인 위해 우려 자체를 구속 사유로 인정받을 수 있게 되고(입증 부담이 줄고), 기본 구속기간 3개월·단계별 갱신으로 구속기간이 정비됨(항소·상고심 최대 1년).</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>재판 중 구속기간 만료로 고위험 가해자가 조건 없이 풀려나는 공백을 줄이려는 법안입니다. 다만 구속기간 연장은 신체구속 장기화라는 반대 논거도 함께 가진 만큼, ‘피해자 위해 우려’ 요건이 얼마나 엄격하게 심사되는지가 중요합니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://www.fnnews.com/news/202612231131069544" target="_blank" rel="noopener noreferrer">보도(파이낸셜뉴스 2026. 12. 23.) ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card policy-card--sub" data-policy-kind="legis" data-policy-target="punish victim">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--legis">입법·발의</span>
-                  <span class="pc-fact">사실</span>
-                </div>
-                <h4 class="pc-title"><span class="pc-billno">[2223459]</span> 형사소송법 일부개정법률안 — 동일 피해자에 대한 재범 위험성만으로도 구속 사유로 인정하는 규정 신설</h4>
-                <p class="pc-meta">양부남 의원 등 10인 · 2026. 12. 1. 발의 · 소관 법제사법위원회</p>
-                <p class="pc-summary">스토킹·교제폭력·가정폭력 등 여성대상범죄에서 도주·증거인멸에 대한 입증 부담이 줄고, 동일 피해자에 대한 재범 위험성만으로도 구속 사유 인정 (구속 검토 가능)이 이뤄지는 내용(안 제70조 제1항 제4호 신설).</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">통과 전 미확정</span></div>
-                <ol class="pc-tracker" aria-label="진행 단계: 발의, 상임위, 법사위, 본회의, 공포, 시행">
-                  <li class="is-done">발의</li>
-                  <li>상임위</li>
-                  <li>법사위</li>
-                  <li>본회의</li>
-                  <li>공포</li>
-                  <li>시행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">통과·시행 시 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 재범 위험성은 구속 판단의 고려사항에 머물고, 구속영장 청구·발부에서는 도주·증거인멸 우려를 입증하는 것이 중심.</p>
-                  <p><span class="pc-after">바뀌면</span> 동일 피해자에 대한 재범 위험성만으로도 형소법 제70조 제1항 제4호의 구속 사유로 인정 (구속 검토 가능)되어, 여성대상범죄에서 구속 필요성의 근거가 분명해짐.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>스토킹·교제폭력처럼 ‘도망칠 이유는 없지만 다시 찾아갈 위험’이 큰 사건에서 구속 사유 입증 부담이 줄어드는 의미가 있습니다. 동시에 ‘재범 위험성’은 추정에 기대기 쉬워, 구체적 증거 요건과 조건을 걸고 풀어주는 제도(조건부 석방)·접근금지 같은 대안 수단이 함께 정비돼야 실효성이 있습니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_12338A65CB4245A0B07623AA9979D3" target="_blank" rel="noopener noreferrer">국회 의안정보(2223459) ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card policy-card--sub" data-policy-kind="legis" data-policy-target="punish victim">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--legis">입법·발의</span>
-                  <span class="pc-fact">사실</span>
-                </div>
-                <h4 class="pc-title"><span class="pc-billno">[2223473]</span> 형사소송법 일부개정법률안 — 재범 위험성·피해자 위해 가능성을 구속 사유에 포함·조건을 걸고 풀어주는 제도(조건부 석방) 도입</h4>
-                <p class="pc-meta">서영교 의원 등 10인 · 2026. 12. 1. 발의 · 소관 법제사법위원회</p>
-                <p class="pc-summary">현행법상 ‘고려사항’인 재범 위험성과 피해자 등에 대한 위해 가능성을 구속 사유에 포함해 재범·위해 우려만으로도 구속 사유 인정 (구속 검토 가능), 구속영장 심사 단계에서 접근금지·위치추적 전자장치 부착 등의 조건을 걸고 풀어주는 제도(조건부 석방)를 도입하는 내용(안 제70조 등).</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">통과 전 미확정</span></div>
-                <ol class="pc-tracker" aria-label="진행 단계: 발의, 상임위, 법사위, 본회의, 공포, 시행">
-                  <li class="is-done">발의</li>
-                  <li>상임위</li>
-                  <li>법사위</li>
-                  <li>본회의</li>
-                  <li>공포</li>
-                  <li>시행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">통과·시행 시 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 재범 위험성·피해자 위해 가능성은 구속 판단의 ‘고려사항’에 머물고, 구속영장 심사 단계에서 조건을 걸고 풀어주는 제도는 마련돼 있지 않음.</p>
-                  <p><span class="pc-after">바뀌면</span> 두 요소가 구속 사유에 포함되고, 구속 대신 접근금지·위치추적 전자장치 부착 등의 조건을 걸고 풀어주는 제도(조건부 석방)가 도입됨.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>‘구속 아니면 무조건 석방’이 아니라 조건을 걸고 풀어주는 제도적 틀을 만드는 시도입니다. 피해자 보호 조건이 종이 위 선언에 그치지 않도록 전자장치 부착·접근금지 이행을 감독하는 장치가 함께 작동해야 합니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_9C3FA43D0D8344BE9422922BB04582" target="_blank" rel="noopener noreferrer">국회 의안정보(2223473) ↗</a>
-                </footer>
-              </article>
-
-            </div>
-          </section>
-
-          <section class="policy-group" aria-labelledby="policy-admin-title">
-            <h3 class="policy-group-title" id="policy-admin-title">행정·시행 — 법무부 <span class="policy-group-sub">이미 시행 중</span></h3>
-            <div class="policy-cards">
-
-              <article class="policy-card" data-policy-kind="admin" data-policy-target="victim">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--admin">행정·시행</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">2026. 12. 22. 시행</span>
-                </div>
-                <h4 class="pc-title">법무부 — 범죄피해자 ‘24시간 지원’ 연락체계·긴급 지원 24시간 내 결정 · 결정 당일 지급</h4>
-                <p class="pc-meta">법무부 · 범죄피해자 지원 신속화 (2026. 12. 22.)</p>
-                <p class="pc-summary">공소청 「범죄피해자에 대한 경제적 지원 업무처리지침」을 개정해 치료비·생계비·긴급생활안정비·장례비·학자금 등 긴급 지원은 24시간 내 결정하고 결정 당일 지급(이전비는 다음 날까지 결정 후 당일 지급). 야간·휴일에도 피해자국선변호사 선정이 가능하도록 전국 경찰·공소청 연락망을 구축하고, 경찰·공소청·범죄피해자지원센터·성평등가족부 등 지원기관을 잇는 ‘핫라인 연락망’과 안내서를 마련했습니다.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">행정 지침</span></div>
-                <ol class="pc-tracker pc-tracker--3" aria-label="진행 단계: 발표, 지침 개정, 시행 중">
-                  <li class="is-done">발표</li>
-                  <li class="is-done">지침 개정</li>
-                  <li class="is-current">시행 중</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">시행으로 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 긴급 지원의 결정·지급까지 며칠이 걸리고, 야간·휴일에는 피해자국선변호사 연결이 어려움.</p>
-                  <p><span class="pc-after">바뀌면</span> 긴급 지원은 24시간 내 결정 · 결정 당일 지급, 야간·휴일에도 피해자국선변호사 선정 가능, 기관 간 ‘핫라인 연락망’으로 연결.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>피해 직후 가장 취약한 시점에 비용과 법률 조력을 당일에 받을 수 있다는 것은 2차 피해와 사건 포기를 줄이는 기초 안전망입니다. 제도가 현장에서 작동하려면 안내를 받을 경로(경찰·공소청·지원센터·핫라인)가 실제로 끊기지 않아야 합니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://www.newsis.com/view/NISX20261222_0003918933" target="_blank" rel="noopener noreferrer">뉴시스 2026. 12. 22. ↗</a>
-                  <a class="policy-src" href="https://www.lawissue.co.kr/view.php?ud=2026122210132860719a8c8bf58f_12" target="_blank" rel="noopener noreferrer">로이슈 2026. 12. 22. ↗</a>
-                </footer>
-              </article>
-
-            </div>
-          </section>
-
-          <section class="policy-group" aria-labelledby="policy-rec-title">
-            <h3 class="policy-group-title" id="policy-rec-title">개선 권고 — 성평등가족부 <span class="policy-group-sub">30일 안에 고칠 계획 내기</span></h3>
-            <div class="policy-cards">
-
-              <article class="policy-card" data-policy-kind="recommend" data-policy-target="victim system">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--recommend">개선 권고</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">2026. 12. 23. 보도자료</span>
-                </div>
-                <h4 class="pc-title">성평등가족부 — 2025년 특정성별영향평가 결과반영 주요 정책 개선안 권고</h4>
-                <p class="pc-meta">성평등가족부 · 2026. 12. 23. 보도자료 · 4개 정책</p>
-                <p class="pc-summary">4개 정책(사업장 위험성평가·직장 내 젠더폭력(스토킹) 예방·대응 체계·지역 청년 일자리 사업·보건소 지역주민 건강증진 사업) 개선 권고. 직장 내 스토킹은 여성폭력실태조사 직장 관련 문항 보완, 공공기관의 「스토킹 예방지침 표준안」 반영 점검, 고충상담원 업무매뉴얼·교육과정에 스토킹 대응·잠정조치 안내 포함, 고용노동부의 스토킹 피해 근로자 실업급여 수급자격 인정 요건 및 직장 내 성희롱·괴롭힘 조치 안내 명확화. 개선 권고 기관은 30일 안에 개선계획을 제출해야 합니다.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">30일 안에 고칠 계획 내기</span></div>
-                <ol class="pc-tracker pc-tracker--4" aria-label="진행 단계: 평가, 권고, 30일 안에 고칠 계획 내기, 이행">
-                  <li class="is-done">평가</li>
-                  <li class="is-current">권고</li>
-                  <li>계획 제출</li>
-                  <li>이행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">권고가 이행되면 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 직장 내 스토킹은 실태조사 문항이 부족하고, 공공기관 예방지침·고충상담원 매뉴얼에 스토킹 대응이 빠져 있으며, 스토킹 피해 근로자의 실업급여 수급 인정 요건이 불명확.</p>
-                  <p><span class="pc-after">바뀌면</span> 실태조사 문항 보완, 스토킹 예방지침 표준안 반영 점검, 고충상담원 매뉴얼·교육과정에 스토킹 대응·잠정조치 안내 포함, 실업급여 수급자격 인정 요건 및 성희롱·괴롭힘 조치 안내 명확화.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>직장 내 스토킹을 ‘개인 사이의 감정 문제’가 아니라 사업장이 관리해야 할 젠더폭력으로 다루기 시작한 출발점입니다. 권고가 30일 안에 고칠 계획을 내는 것과 실제 이행, 나아가 피해 근로자의 실업급여·전직 지원으로 이어지는지가 관건입니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://www.mogef.go.kr/nw/rpd/nw_rpd_s001d.do?bbtSn=711616&mid=news405" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
-                  <a class="policy-src" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795154" target="_blank" rel="noopener noreferrer">정책브리핑 보도자료 ↗</a>
-                </footer>
-              </article>
-
-            </div>
-          </section>
-
-          <section class="policy-group" aria-labelledby="policy-press-title">
-            <h3 class="policy-group-title" id="policy-press-title">관련 보도자료 · 후속 동향 — 성평등가족부 <span class="policy-group-sub">2026. 12. 9.~23.</span></h3>
-            <div class="policy-cards">
-
-              <article class="policy-card" data-policy-kind="admin" data-policy-target="punish victim">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--admin">행정·시행</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">2026. 12. 22. 보도자료</span>
-                </div>
-                <h4 class="pc-title">성평등가족부 — 불법사이트 통합 대응 추진 실적·주요 성과</h4>
-                <p class="pc-meta">성평등가족부 · 2026. 12. 22. 보도자료</p>
-                <p class="pc-summary">운영자 검거·사이트 폐쇄에도 도메인을 바꿔 되살아나는 불법사이트를 추적해 태국 경찰과 공범 6명을 추가 검거(누적 운영자 41명·구속 19명, 76개 사이트 운영 중단). 해외 호스팅 18개사에 199개 사이트 호스팅 중단·삭제를 요청해 6개 사이트 폐쇄·성착취물 16,607건 삭제, 6,683개 사이트 접속 차단 완료. 활성화된 불법 음란사이트 31.9% 감소, 국내망 접속 가능 도메인 80.6% 감소. 아동·청소년 성착취물 유통 목적 불법사이트 개설죄를 신설하는 청소년성보호법 개정안이 12. 8. 법사위 통과, 원격접근수사 도입 등 7개 법안 발의.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">집행·입법 병행</span></div>
-                <ol class="pc-tracker pc-tracker--3" aria-label="진행 단계: 단속·삭제, 국외 공조, 법·제도 보완">
-                  <li class="is-done">단속·삭제</li>
-                  <li class="is-done">국외 공조</li>
-                  <li class="is-current">법·제도 보완</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">성과로 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 불법사이트는 도메인을 바꿔가며 재생산되고, 해외 호스팅·국외 운영자에 대한 차단·삭제가 어려움.</p>
-                  <p><span class="pc-after">바뀌면</span> 해외 호스팅사 삭제 요청·국외 공조로 사이트 폐쇄·성착취물 삭제·접속 차단이 이뤄지고, 불법사이트 개설죄 신설·원격접근수사 도입 등 입법 보완이 추진 중.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>디지털성폭력물은 지워도 도메인을 바꿔 다시 살아납니다. 삭제·차단 수치를 넘어, 피해자가 재유포 불안에서 벗어나도록 지속 추적·국외 공조·입법 보완이 함께 가야 효과가 남습니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://www.mogef.go.kr/nw/rpd/nw_rpd_s001d.do?bbtSn=711614&mid=news405" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
-                  <a class="policy-src" href="https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794948" target="_blank" rel="noopener noreferrer">정책브리핑 브리핑 ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card" data-policy-kind="admin" data-policy-target="victim system">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--admin">행정·시행</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">2026. 12. 22. 배포 · 12. 23. 제10차 관계기관 회의</span>
-                </div>
-                <h4 class="pc-title">성평등가족부 — 구글 디지털성범죄 피해자 정보 유출 후속조치 이행현황 점검</h4>
-                <p class="pc-meta">성평등가족부 · 2026. 12. 22. 배포 · 12. 23. 제10차 관계기관 회의</p>
-                <p class="pc-summary">플랫폼 사업자 책임성 강화를 위해 성폭력처벌법(업무상 취득 정보 유출 시 종업원·담당자 위반 시 법인·회사까지 함께 처벌(양벌규정))·전기통신사업법(피해자 신상정보 포함·신고 정보 제3자 제공 금지)·방송미디어통신위원회 설치법(빠르게 검토하는 우선 심사 대상에 피해자 신상정보 포함) 등 3개 법률 7건의 개정안이 발의됨. 해외 플랫폼에서의 피해 정보 유출에 대비한 범정부 대응매뉴얼 추진(긴급 삭제·차단 우선 원칙, 사고 인지부터 해외 공조·재발 방지까지 단계별 표준 절차).</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">후속조치·입법 병행</span></div>
-                <ol class="pc-tracker pc-tracker--4" aria-label="진행 단계: 사고 인지, 후속조치 발표, 관계기관 점검, 법 개정·매뉴얼 추진">
-                  <li class="is-done">사고 인지</li>
-                  <li class="is-done">후속조치 발표</li>
-                  <li class="is-current">관계기관 점검</li>
-                  <li>법 개정·매뉴얼</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">후속조치로 현장에서 바뀌는 것 <span class="pc-fact">사실</span></h5>
-                  <p><span class="pc-before">지금은</span> 플랫폼이 업무상 취득한 피해자 정보가 유출돼도 사업자 처벌·신속 삭제·해외 플랫폼 대응 절차가 빠져 있음.</p>
-                  <p><span class="pc-after">바뀌면</span> 종업원·담당자 위반 시 법인·회사까지 함께 처벌(양벌규정)·제3자 제공 금지·빠르게 검토하는 우선 심사 대상 포함 등 3개 법률 7건 개정안이 발의되고, 긴급 삭제·차단 우선의 범정부 대응매뉴얼이 추진됨.</p>
-                </div>
-                <div class="pc-block pc-meaning">
-                  <h5 class="pc-block-title">무엇이 달라지나? <span class="pc-opinion">비호의 해석</span></h5>
-                  <p>디지털성폭력 피해자의 신상이 플랫폼을 통해 다시 노출되는 ‘2차 유출’은 피해 회복 자체를 막습니다. 사업자 책임을 법으로 묻고(종업원·담당자 위반 시 법인·회사까지 함께 처벌하는 양벌규정 등), 해외 플랫폼까지 미치는 삭제·차단 절차를 표준화하는 것이 핵심입니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://www.mogef.go.kr/nw/rpd/nw_rpd_s001d.do?bbtSn=711613&mid=news405" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
-                  <a class="policy-src" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794928" target="_blank" rel="noopener noreferrer">정책브리핑 보도자료 ↗</a>
-                </footer>
-              </article>
-
-              <article class="policy-card" data-policy-kind="admin" data-policy-target="punish victim system">
-                <div class="pc-top">
-                  <span class="pc-badge pc-badge--admin">정책·회의</span>
-                  <span class="pc-fact">사실</span>
-                  <span class="pc-chip">2026. 12. 9. 배포 · 12. 10. 개최</span>
-                </div>
-                <h4 class="pc-title">성평등가족부 — 제17차 여성폭력방지위원회 개최</h4>
-                <p class="pc-meta">성평등가족부(권익정책과) · 2026. 12. 9. 보도자료 · 12. 10. 개최</p>
-                <p class="pc-summary">정부·민간위원이 참석한 회의에서 반사회적 강력범죄 대응, 젠더폭력 범죄 양형기준 개선안, 디지털성범죄 대응과 형사절차상 피해자 권리보호 강화 방안을 논의했습니다. 보도자료는 “관계성 범죄 등”(비호 표기: 친밀관계·젠더폭력) 대응과 관련해 피해자 안전장비 지원, 친밀관계폭력 사망검토제 도입, 가정폭력 범죄의 반의사불벌 적용 배제 추진 과제를 제시했습니다.</p>
-                <div class="pc-step-head"><span>진행 단계</span><span class="pc-step-note">정책 논의 · 제도 시행과 구분</span></div>
-                <ol class="pc-tracker pc-tracker--3" aria-label="진행 단계: 보도자료 발표, 위원회 개최, 후속 이행">
-                  <li class="is-done">발표</li>
-                  <li class="is-current">위원회 개최</li>
-                  <li>후속 이행</li>
-                </ol>
-                <div class="pc-block pc-change">
-                  <h5 class="pc-block-title">주요 논의 과제 <span class="pc-fact">사실</span></h5>
-                  <p>허위영상물 범죄의 상향된 법정형을 반영한 양형기준 개선의견, 디지털성범죄 피해자 지원 정보 유출에 대한 삭제·차단 및 재발 방지 조치, 플랫폼 책임 강화를 위한 법령 개정 추진 등을 점검했습니다. 논의·추진 단계이며 법령 개정이나 시행 완료를 의미하지 않습니다.</p>
-                </div>
-                <footer class="pc-foot">
-                  <a class="policy-src" href="https://www.mogef.go.kr/nw/enw/nw_enw_s001d.do?bbtSn=714545&amp;mid=mda700" target="_blank" rel="noopener noreferrer">성평등가족부 보도자료 ↗</a>
-                  <a class="policy-src" href="https://m.korea.kr/briefing/pressReleaseView.do?newsId=156792926" target="_blank" rel="noopener noreferrer">정책브리핑 보도자료 ↗</a>
-                </footer>
-              </article>
-
-            </div>
-          </section>
-
-          <p class="pol-empty" id="policy-filter-empty" hidden>조건에 맞는 정책·입법 동향이 없습니다. 검색어 또는 성격·대상을 바꿔 보세요.</p>
-
-          <p class="policy-footnote">※ 위 동향은 사건 카드의 ‘사실(재판 기록)’과 구분되는 제도·입법 참고 자료입니다. 발의·계류 중인 법안은 통과 전까지 확정된 제도가 아니며, ‘[비호의 해석]’ 표시 부분은 비호의 해석입니다. 확인일 2026. 12. 24.(목).</p>
-        </div><!-- /panel-policy -->
-      <a class="research-entry" href="./research/">
-            <span class="research-entry-text"><strong>연구·자료</strong><span class="research-entry-sub">참고자료 · 개념 사전 · 기록 기준</span></span>
-            <span class="research-entry-arrow" aria-hidden="true">→</span>
-          </a>
-        <details class="fold notice-fold" id="notice">
-          <summary class="fold-summary notice-fold-summary">
-            <span class="notice-fold-title">기록 기준과 문의 방법</span>
-            <span class="fold-chev" aria-hidden="true">▾</span>
-            <span class="notice-fold-preview">공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 피해자 신상 비공개</span>
-          </summary>
-          <div class="fold-body notice-fold-body">
-            <div class="notice-row notice-meta">
-              <span class="notice-item"><strong>마지막 업데이트</strong> <time data-updated-date datetime="2026-12-30">2026. 12. 30.(수) 15:10</time></span>
-            </div>
-            <p class="notice-row notice-principle">
-              <strong class="notice-key">기록 원칙</strong>
-              <span>공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 피해자 신상 비공개</span>
-            </p>
-            <div class="notice-row notice-report">
-              <p class="notice-report-line">
-                <strong class="notice-key">제보·정정·비공개·연대 문의</strong>
-                <span>DM·멘션 대신 이메일로 보내 주세요 <span class="notice-muted">(비공개 개인정보 제외)</span></span>
-              </p>
-              <details class="notice-details" id="report-guide">
-                <summary>제보 시 포함 항목 보기</summary>
-                <div class="notice-details-body">
-                  <ul class="notice-checklist" aria-label="보낼 때 포함해 주실 내용">
-                    <li><span class="rc-mark" aria-hidden="true">①</span>사건명/일시</li>
-                    <li><span class="rc-mark" aria-hidden="true">②</span>관할 법원/수사기관</li>
-                    <li><span class="rc-mark" aria-hidden="true">③</span>공개 보도 링크</li>
-                    <li><span class="rc-mark" aria-hidden="true">④</span>요청 내용(제보/정정/비공개)</li>
-                  </ul>
-                  <p class="notice-caution">피해자 실명·신분증 등 비공개 개인정보는 제외하고 보내 주세요.</p>
-                </div>
-              </details>
-            </div>
-            <p class="notice-intro-kicker">사건 추적 · 연대 활동 · 정책·입법 동향</p>
-            <p class="notice-intro-full">비호(庇護) : 비혼호남여성모임은 2024년부터 호남권역을 중심으로 전국 젠더폭력·페미사이드 사건이 수사·재판·선고 과정에서 잊히지 않도록 끝까지 추적합니다. 공개된 사실과 무죄추정 원칙 아래 사전 신고 등 전조·유형 기록, 방청·탄원 등 연대 활동, 정책·입법 동향을 한곳에 모은 공익 아카이브입니다.</p>
-        <!-- 처음 오신 분께 — 보는 법 (기본 접힘) -->
-            <details class="guide-box" id="how-to-read">
-              <summary class="guide-summary">
-                <span class="guide-badge">안내</span>
-                <span class="guide-title">처음 오신 분께 — 보는 법</span>
-                <span class="guide-flow-mini" aria-hidden="true">수사 → 기소·재판 → 선고 → 확정</span>
-                <span class="guide-chevron" aria-hidden="true">▾</span>
-              </summary>
-              <div class="guide-body">
-                <div class="guide-flow" role="group" aria-label="형사절차 전체 흐름: 수사, 기소·재판, 선고, 확정">
-                  <div class="guide-flow-step">
-                    <span class="guide-flow-num" aria-hidden="true">1</span>
-                    <strong>수사</strong>
-                    <span>경찰·중수청 등이 사실 확인</span>
-                  </div>
-                  <span class="guide-flow-arrow" aria-hidden="true">→</span>
-                  <div class="guide-flow-step">
-                    <span class="guide-flow-num" aria-hidden="true">2</span>
-                    <strong>기소·재판</strong>
-                    <span>공소청 검사가 재판 요청 · 법원에서 다툼</span>
-                  </div>
-                  <span class="guide-flow-arrow" aria-hidden="true">→</span>
-                  <div class="guide-flow-step">
-                    <span class="guide-flow-num" aria-hidden="true">3</span>
-                    <strong>선고</strong>
-                    <span>법원이 유·무죄와 처벌 결정</span>
-                  </div>
-                  <span class="guide-flow-arrow" aria-hidden="true">→</span>
-                  <div class="guide-flow-step">
-                    <span class="guide-flow-num" aria-hidden="true">4</span>
-                    <strong>확정</strong>
-                    <span>더 다툴 수 없는 최종 판결</span>
-                  </div>
-                </div>
-                <ol class="guide-list">
-                  <li><strong>익명·피해자 보호</strong> — 생존자·소규모 지역/지인 사건 등 신원이 드러날 수 있으면 이름·나이를 가려 적습니다. <em>(공개 보도된 성인·비성폭력 사건만 ‘20대’ 같은 연령대 표기)</em></li>
-                  <li><strong>사실 확인·무죄추정</strong> — 최종 판결 전에는 무죄로 추정합니다. 공개 기록만 적고, 확인 안 된 날짜·결과는 ‘미정’·‘미확인’으로 둡니다. <em>(사실과 ‘비호의 해석’ 구분)</em></li>
-                  <li><strong>정정·비공개 요청</strong> — <a href="#report-guide">상단 제보·정정 안내</a>로 알려 주시면 확인 후 고치거나 비공개 처리합니다.</li>
-                </ol>
-                <details class="guide-terms" id="guide-terms">
-                  <summary class="guide-terms-summary">처음 보는 사건 용어<span class="guide-terms-chevron" aria-hidden="true">▾</span></summary>
-                  <dl class="guide-term-list">
-                    <div class="guide-term">
-                      <dt>송치 · 기소</dt>
-                      <dd>사건 넘기기(경찰·중수청 등 → 공소청) / 재판 요청(공소청 검사 → 법원)</dd>
-                    </div>
-                    <div class="guide-term">
-                      <dt>구속 · 불구속</dt>
-                      <dd>유치장·구치소에 들어가 조사·재판<strong>(구속)</strong> / 밖에서 일상생활을 하며 조사·재판<strong>(불구속)</strong></dd>
-                    </div>
-                    <div class="guide-term">
-                      <dt>구형 · 선고 · 확정</dt>
-                      <dd>검사가 요청한 처벌<strong>(구형)</strong> / 법원이 정한 처벌·결과<strong>(선고)</strong> / 더 다툴 수 없는 최종 판결<strong>(확정)</strong></dd>
-                    </div>
-                    <div class="guide-term">
-                      <dt>피의자 · 피고인</dt>
-                      <dd>재판 전 조사받는 사람<strong>(피의자)</strong> / 재판받는 사람<strong>(피고인)</strong></dd>
-                    </div>
-                    <div class="guide-term">
-                      <dt>관계 기준 3분류</dt>
-                      <dd>가해자와 피해자의 관계로 <strong>친밀한 관계</strong>(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · <strong>면식 관계</strong>(아는 사이 — 친구·선후배·동료·지인 등) · <strong>일면식 없는 관계</strong>(모르는 사이)로 나눕니다. 관계가 공개 보도로 확인되지 않은 사건은 <strong>관계 미확인</strong>으로 두고, 생존자 방어·형사화와 민사·국가·기관 책임은 따로 둡니다.</dd>
-                    </div>
-                  </dl>
-                </details>
-                <ul class="guide-notes">
-                  <li>강도·폭행·살인 등 죄명만 보면 젠더폭력으로 보이지 않아도, 여성 표적·관계·스토킹 맥락이 확인되면 해설에 함께 적습니다. <em>(사실과 비호의 해석은 나눠 표시)</em></li>
-                  <li>신상공개가 결정됐거나 실명이 공개된 <strong><span data-named-count>19</span>건</strong>만 실명으로 적고, 나머지는 <em>A씨</em>(공범·제3자는 B씨)로 씁니다.</li>
-                  <li>지역 칩은 사건 발생지 <strong>6권역</strong>으로 묶었습니다. <em>(민사 #02·#09는 상세에 재판지 서울 함께 표기)</em></li>
-                </ul>
-              </div>
-            </details>
-          </div>
-        </details>
-
-        </div>
+      <div class="quick-actions" aria-label="빠른 이동">
+        <a class="qa-btn qa-btn--primary" id="qa-find" href="#archive">사건 찾기</a>
+        <a class="qa-btn" href="#schedule">재판 일정</a>
+        
+      </div>
     </section>
 
+    <!-- ② 다가오는 재판 -->
+    <section class="section" id="schedule" aria-labelledby="schedule-title">
+      <div class="section-head">
+        <h2 class="section-title" id="schedule-title">다가오는 재판</h2>
+        <span class="section-count" id="upcoming-count"></span>
+      </div>
+      <ol class="schedule-list" id="upcoming-list" aria-live="polite"></ol>
+      <p class="helper" id="upcoming-note">방청 전 해당 법원에서 기일·시간·장소를 다시 확인해 주세요. 법정 호실은 공개된 곳만 적었습니다.</p>
+      <details class="more-fold" id="all-schedule">
+        <summary>전체 재판 일정 보기 <span class="fold-count" id="all-schedule-count"></span></summary>
+        <div class="fold-body">
+          <h3 class="sub-title">예정 기일</h3>
+          <ol class="schedule-list schedule-list--compact" id="schedule-all-upcoming"></ol>
+          <h3 class="sub-title">지난 미확인 기일</h3>
+          <ul class="plain-list" id="schedule-past"></ul>
+          <h3 class="sub-title">기일 미정</h3>
+          <ul class="plain-list" id="schedule-unknown"></ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ③ 최근 바뀐 사건 -->
+    <section class="section" id="recent" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 class="section-title" id="recent-title">최근 바뀐 사건</h2>
+        <span class="section-count">최근 확인 5건</span>
+      </div>
+      <ul class="recent-list" id="recent-list"></ul>
+      <p class="helper">확인일이 가장 최근인 사건부터 보여 드려요. 누르면 사건 자세히 보기로 이동합니다.</p>
+    </section>
+
+    <!-- ④ 사건 아카이브 -->
+    <section class="section" id="archive" aria-labelledby="archive-title">
+      <div class="section-head">
+        <h2 class="section-title" id="archive-title">사건 아카이브</h2>
+        <span class="section-count" id="archive-total-count"></span>
+      </div>
+
+      <div class="type-tabs" id="type-tabs" role="group" aria-label="사건 구분">
+        <button type="button" class="type-tab is-active" data-type-filter="all" aria-pressed="true">전체 <span class="tab-count" data-type-count="all">64</span></button>
+        <button type="button" class="type-tab" data-type-filter="criminal" aria-pressed="false">형사사건 <span class="tab-count" data-type-count="criminal">57</span></button>
+        <button type="button" class="type-tab" data-type-filter="civil" aria-pressed="false">민사 <span class="tab-count" data-type-count="civil">3</span></button>
+        <button type="button" class="type-tab" data-type-filter="survivor" aria-pressed="false">생존자 연대 <span class="tab-count" data-type-count="survivor">4</span></button>
+      </div>
+
+      <div class="archive-search" role="search" aria-label="사건 아카이브 검색">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="archive-search">사건 아카이브 검색</label>
+        <input id="archive-search" type="search" placeholder="사건명·지역·법원으로 검색" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="archive-search-clear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+
+      <div class="filter-block">
+        <p class="filter-label">진행 단계 <span class="filter-hint">형사사건 기준</span></p>
+        <div class="chip-row" id="stage-chips" role="group" aria-label="진행 단계 필터"></div>
+      </div>
+
+      <div class="filter-block">
+        <p class="filter-label">피해 유형 <span class="filter-hint">여러 유형을 함께 고를 수 있어요</span></p>
+        <div class="chip-row" id="crime-chips" role="group" aria-label="피해 유형 필터 (여러 개 선택)"></div>
+        <p class="chip-note">한 사건이 여러 유형에 포함될 수 있어요.</p>
+      </div>
+
+      <details class="more-fold" id="more-filters">
+        <summary>지역·발생 연도로 더 좁히기</summary>
+        <div class="fold-body">
+          <div class="filter-block">
+            <p class="filter-label">지역</p>
+            <div class="chip-row" id="region-chips" role="group" aria-label="지역 필터"></div>
+          </div>
+          <div class="filter-block">
+            <p class="filter-label">발생 연도</p>
+            <div class="chip-row" id="year-chips" role="group" aria-label="발생 연도 필터"></div>
+          </div>
+          <div class="filter-block">
+            <p class="filter-label">가해자와 피해자의 관계</p>
+            <div class="chip-row" id="relation-chips" role="group" aria-label="관계 필터"></div>
+          </div>
+        </div>
+      </details>
+
+      <div class="result-row">
+        <p class="result-line" id="result-line" role="status" aria-live="polite">사건을 불러오는 중…</p>
+        <button type="button" class="reset-btn" id="reset-filters" hidden>↺ 조건 초기화</button>
+      </div>
+      <p class="helper innocence-note">※ 수사·재판·선고(확정 전) 사건은 모두 확정 전 무죄추정 원칙을 따릅니다.</p>
+
+      <div class="case-list" id="case-list"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <p class="empty-title">조건에 맞는 사건이 없어요.</p>
+        <p class="helper">검색어를 바꾸거나 다른 분류를 골라 보세요.</p>
+        <button type="button" class="reset-btn" id="empty-reset">검색·조건 초기화</button>
+      </div>
+      <noscript><p class="helper">이 아카이브는 JavaScript로 data/cases.json의 사건을 표시합니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+    </section>
+
+    <!-- ⑤ 연대 기록 -->
+    <section class="section" id="solidarity" aria-labelledby="solidarity-title">
+      <div class="section-head">
+        <h2 class="section-title" id="solidarity-title">연대 기록</h2>
+        <span class="section-count" id="solidarity-total-count">98건</span>
+      </div>
+      <p class="lead-text">비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록으로 확인된 범위에서 모았습니다.</p>
+      <div class="archive-search" role="search" aria-label="연대 기록 검색">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="solidarity-search">연대 기록 검색</label>
+        <input id="solidarity-search" type="search" placeholder="활동명·내용으로 검색" autocomplete="off" spellcheck="false">
+        <button type="button" class="search-clear" id="solidarity-search-clear" aria-label="검색어 지우기" hidden>✕</button>
+      </div>
+      <div class="filter-block">
+        <p class="filter-label">활동 유형</p>
+        <div class="chip-row" id="sol-type-chips" role="group" aria-label="연대 활동 유형 필터"></div>
+      </div>
+      <div class="filter-block">
+        <p class="filter-label">연도</p>
+        <div class="chip-row" id="sol-year-chips" role="group" aria-label="연대 활동 연도 필터"></div>
+      </div>
+      <p class="result-line" id="sol-result-line" role="status" aria-live="polite">연대 기록을 불러오는 중…</p>
+      <div class="sol-list" id="sol-list"></div>
+    </section>
+
+    <!-- ⑦ 정책·법안 -->
+    <section class="section" id="policy" aria-labelledby="policy-title">
+      <div class="section-head">
+        <h2 class="section-title" id="policy-title">새로 발의된 법안과 정책 동향</h2>
+        <span class="section-count" id="policy-total-count">11건</span>
+      </div>
+      <p class="lead-text" id="policy-lead"></p>
+      <div class="archive-search" role="search" aria-label="정책·법안 검색">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <label class="sr-only" for="policy-search">정책·법안 검색</label>
+        <input id="policy-search" type="search" placeholder="법안명·정책명·기관으로 검색" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="chip-row" id="policy-kind-chips" role="group" aria-label="정책·법안 구분 필터"></div>
+      <p class="result-line" id="policy-result-line" role="status" aria-live="polite"></p>
+      <div class="policy-list" id="policy-list"></div>
+      <p class="helper" id="policy-footnote"></p>
+    </section>
+
+    <!-- ⑧ 연구·자료 -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 class="section-title" id="research-title">연구·자료</h2>
+      </div>
+      <a class="link-card" href="./research/index.html">
+        <span class="link-card-body">
+          <strong>연구·자료 보기</strong>
+          <span class="helper">참고자료 · 개념 사전 · 기록 기준 · 판결 비평 기준</span>
+        </span>
+        <span class="link-card-arrow" aria-hidden="true">〉</span>
+      </a>
+    </section>
+
+    <!-- ⑨ 기록 기준과 문의 방법 -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <h2 class="section-title" id="about-title">기록 기준과 문의 방법</h2>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="card-title">기록 원칙</h3>
+        <p class="principle-line">공개된 사실만 기록 · 사실과 해석 분리 · 확정 전 무죄 · 피해자 신상 비공개</p>
+        <p>비호(庇護) : 비혼호남여성모임은 2024년부터 호남권역을 중심으로 전국 젠더폭력·페미사이드 사건이 수사·재판·선고 과정에서 잊히지 않도록 끝까지 추적합니다. 공개된 사실과 무죄추정 원칙 아래 사전 신고 등 전조·유형 기록, 방청·탄원 등 연대 활동, 정책·입법 동향을 한곳에 모은 공익 아카이브입니다.</p>
+      </div>
+
+      <div class="stat-card">
+        <h3 class="card-title">처음 오신 분께 — 보는 법</h3>
+        <ol class="stage-guide" id="stage-guide">
+          <li><strong>수사 중</strong><span>경찰·검찰이 아직 사실을 확인하고 있어요.</span></li>
+          <li><strong>수사 종결</strong><span>수사가 끝나 기소 여부가 정해지는 단계예요.</span></li>
+          <li><strong>재판 중</strong><span>법원에서 유죄·무죄와 양형을 다투고 있어요.</span></li>
+          <li><strong>선고</strong><span>판결이 나왔지만 아직 최종 확정 전이에요.</span></li>
+          <li><strong>확정</strong><span>더 다툴 수 없는 최종 판결이에요.</span></li>
+        </ol>
+        <ul class="guide-list">
+          <li><strong>익명·피해자 보호</strong> — 생존자·소규모 지역/지인 사건 등 신원이 드러날 수 있으면 이름·나이를 가려 적습니다. (공개 보도된 성인·비성폭력 사건만 ‘20대’ 같은 연령대 표기)</li>
+          <li><strong>사실 확인·무죄추정</strong> — 최종 판결 전에는 무죄로 추정합니다. 공개 기록만 적고, 확인 안 된 날짜·결과는 ‘미정’·‘미확인’으로 둡니다. (사실과 ‘비호의 해석’ 구분)</li>
+          <li><strong>정정·비공개 요청</strong> — 아래 문의 방법으로 알려 주시면 확인 후 고치거나 비공개 처리합니다.</li>
+        </ul>
+        <details class="more-fold" id="guide-terms">
+          <summary>처음 보는 사건 용어</summary>
+          <div class="fold-body">
+            <dl class="term-list">
+              <div><dt>송치 · 기소</dt><dd>사건 넘기기(경찰·중수청 등 → 공소청) / 재판 요청(공소청 검사 → 법원) · 재판에 넘김(기소)</dd></div>
+              <div><dt>구속 · 불구속</dt><dd>유치장·구치소에 들어가 조사·재판(구속) / 밖에서 일상생활을 하며 조사·재판(불구속)</dd></div>
+              <div><dt>구형 · 선고 · 확정</dt><dd>검사가 요청한 처벌(구형) / 법원이 정한 처벌·결과(선고) / 더 다툴 수 없는 최종 판결(확정)</dd></div>
+              <div><dt>피의자 · 피고인</dt><dd>재판 전 조사받는 사람(피의자) / 재판받는 사람(피고인)</dd></div>
+              <div><dt>다시 재판하도록 돌려보냄(파기환송)</dt><dd>상급 법원이 원심 판결을 취소하고 사건을 다시 심리하게 돌려보내는 것</dd></div>
+              <div><dt>기소할 수 없어 수사 종결</dt><dd>공소권 없음 등으로 재판에 넘기지 않고 수사를 마치는 것</dd></div>
+              <div><dt>관계 기준 3분류</dt><dd>가해자와 피해자의 관계로 친밀한 관계(배우자·사실혼·동거·연인·전 연인·가족·친족 등) · 면식 관계(아는 사이 — 친구·선후배·동료·지인 등) · 일면식 없는 관계(모르는 사이)로 나눕니다. 관계가 공개 보도로 확인되지 않은 사건은 관계 미확인으로 두고, 생존자 방어·형사화와 민사·국가·기관 책임은 따로 둡니다.</dd></div>
+            </dl>
+          </div>
+        </details>
+        <ul class="guide-notes">
+          <li>강도·폭행·살인 등 죄명만 보면 젠더폭력으로 보이지 않아도, 여성 표적·관계·스토킹 맥락이 확인되면 해설에 함께 적습니다. (사실과 비호의 해석은 나눠 표시)</li>
+          <li>신상공개가 결정된 사건만 실명으로 적고, 나머지는 A씨(공범·제3자는 B씨)로 씁니다.</li>
+          <li>지역은 사건 발생지 6권역으로 묶었습니다. (민사 #02·#09는 상세에 재판지 서울을 함께 표기)</li>
+        </ul>
+      </div>
+
+      <div class="stat-card contact-card" id="contact">
+        <h3 class="card-title">제보·정정·비공개·연대 문의</h3>
+        <p>DM·멘션 대신 이메일로 보내 주세요. <span class="helper">(비공개 개인정보 제외)</span></p>
+        <p><a class="email-link" href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
+        <details class="more-fold" id="report-guide">
+          <summary>제보 시 포함 항목 보기</summary>
+          <div class="fold-body">
+            <ul class="checklist">
+              <li><span class="rc-mark" aria-hidden="true">①</span>사건명/일시</li>
+              <li><span class="rc-mark" aria-hidden="true">②</span>관할 법원/수사기관</li>
+              <li><span class="rc-mark" aria-hidden="true">③</span>공개 보도 링크</li>
+              <li><span class="rc-mark" aria-hidden="true">④</span>요청 내용(제보/정정/비공개)</li>
+            </ul>
+            <p class="helper">피해자 실명·신분증 등 비공개 개인정보는 제외하고 보내 주세요.</p>
+          </div>
+        </details>
+        <p class="helper">공식 채널 · <a href="https://x.com/biho_womyn" target="_blank" rel="noopener noreferrer">X @biho_womyn ↗</a> · <a href="https://www.instagram.com/biho_womyn" target="_blank" rel="noopener noreferrer">Instagram @biho_womyn ↗</a></p>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="footer-inner">
       <div class="footer-brand">
-        <img class="brand-logo brand-logo--footer" src="assets/biho-logo.png" alt="비호(庇護) : 비혼호남여성모임 로고" width="34" height="34" decoding="async">
+        <img class="brand-logo" src="assets/biho-logo.png" alt="" width="30" height="30" decoding="async">
         <div>
           <strong>비호(庇護) : 비혼호남여성모임</strong>
-          <p>호남에 사는 여성주의자 모임 · 성인지 관점 사법감시 · 피해생존자 연대</p>
+          <p class="helper">호남에 사는 여성주의자 모임 · 성인지 관점 사법감시 · 피해생존자 연대</p>
         </div>
       </div>
-      <div class="footer-meta">
-        <p class="footer-updated">최종 확인 <time id="updated-date" data-updated-date datetime="2026-12-30">2026. 12. 30.(수) 15:10</time></p>
-        <p class="footer-contact">제보·정정·비공개 문의 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
-        <p class="footer-copy">© 2026 비호(庇護) : 비혼호남여성모임</p>
-      </div>
+      <p class="helper">마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 15:40</time></p>
+      <p class="helper">제보·정정·비공개 문의 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
+      <p class="helper">© 2026 비호(庇護) : 비혼호남여성모임</p>
     </div>
   </footer>
 
-  <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
+  <nav class="bottom-tabs" id="bottom-tabs" aria-label="빠른 이동">
+    <a class="btab" href="#top" data-btab="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
+      <span>홈</span>
+    </a>
+    <a class="btab" href="#archive" data-btab="archive">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>사건</span>
+    </a>
+    <a class="btab" href="#schedule" data-btab="schedule">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3.5V7M16 3.5V7"/></svg>
+      <span>재판 일정</span>
+    </a>
+    
+    <button class="btab" type="button" id="more-tab" aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+      <span>더보기</span>
+    </button>
+  </nav>
 
-  <script src="app.js?v=20261230-7" defer></script>
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
+  <script src="app.js?v=20261230-8" defer></script>
 </body>
 </html>
