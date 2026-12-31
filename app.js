@@ -6,20 +6,7 @@
    ========================================================================== */
 (function () {
   "use strict";
-
-  var TYPE_LABEL = { criminal: "형사", civil: "민사", survivor: "생존자 형사화" };
-  var CRIMINAL_STAGES = ["investigation", "closed", "trial", "sentenced", "confirmed"];
-
-  /* 승인된 형사절차 5단계 + 쉬운 설명 ('수사 종결' 단계 — 공소권 없음 종결 2건, 2026-12-30 신설) */
-  var STAGE_DEFS = [
-    { key: "investigation", label: "수사 중", desc: "경찰·검찰이 아직 사실을 확인하고 있어요." },
-    { key: "closed", label: "수사 종결", desc: "수사가 끝나 기소 여부가 정해지는 단계예요." },
-    { key: "trial", label: "재판 중", desc: "법원에서 유죄·무죄와 양형을 다투고 있어요." },
-    { key: "sentenced", label: "선고", desc: "판결이 나왔지만 아직 최종 확정 전이에요." },
-    { key: "confirmed", label: "확정", desc: "더 다툴 수 없는 최종 판결이에요." }
-  ];
-  var STAGE_LABEL = {};
-  STAGE_DEFS.forEach(function (s) { STAGE_LABEL[s.key] = s.label; });
+  const { TYPE_LABEL, CRIMINAL_STAGES, STAGE_DEFS, STAGE_LABEL, typeOf, stageKeyOf, instanceOf, crimeTypesOf } = BihoCases;
 
   /* 2026-12-30 추가: 정렬 3종 · 20건씩 더보기 · 수사 중 180일+ 후속 미확인 표시 */
   var ARCHIVE_PAGE = 20;
@@ -138,11 +125,6 @@
   }
 
   /* ---------- 분류 도우미 ---------- */
-  function typeOf(c) { return TYPE_LABEL[c.caseType] ? c.caseType : "criminal"; }
-  function stageKeyOf(c) {
-    if (typeOf(c) !== "criminal") return null;
-    return CRIMINAL_STAGES.indexOf(c.processStage) !== -1 ? c.processStage : null;
-  }
   function stageBadgeText(c) {
     var t = typeOf(c);
     if (t === "criminal") {
@@ -180,34 +162,6 @@
   }
   /* 심급 — 데이터에 따로 필드가 없어 카드의 진행 단계 표기(stageLabel)·재판 기록(court.instance)·
      타임라인 라벨에서 '표기된 그대로' 읽어 냅니다. 추측으로 만들지 않습니다. */
-  function instanceOf(c) {
-    var t = typeOf(c);
-    var st = String(c.stageLabel || "");
-    var tr = c.trialRecord || {};
-    var courtInst = (tr.court && tr.court.instance) || "";
-    var tlLabels = (c.timeline || []).map(function (x) { return x.label || ""; }).join(" ");
-    if (t === "criminal") {
-      var ps = c.processStage;
-      if (ps === "investigation" || ps === "closed") return "재판 전";
-      if (ps === "confirmed") {
-        if (/대법원|상고심/.test(st + " " + tlLabels)) return "상고심";
-        if (/2심|항소심/.test(st + " " + tlLabels)) return "2심";
-        return "확정";
-      }
-      var src = st + " " + courtInst;
-      if (/상고심|대법원/.test(src)) return "상고심";
-      if (/항소심|2심/.test(src)) return "2심";
-      if (/1심/.test(src)) return "1심";
-      if (/상고심|대법원/.test(tlLabels)) return "상고심";
-      if (/항소심|2심/.test(tlLabels)) return "2심";
-      if (/1심/.test(tlLabels)) return "1심";
-      return "심급 미확인";
-    }
-    if (/1심/.test(st)) return "1심";
-    if (/2심|항소심/.test(st)) return "2심";
-    if (/확정/.test(st)) return "확정";
-    return "";
-  }
   function yearOf(c) {
     if (c.incidentYear === null || c.incidentYear === undefined || c.incidentYear === "") return "unknown";
     var y = Number(c.incidentYear);
@@ -434,7 +388,6 @@
   }
 
   /* ---------- 사건 아카이브: 검색·필터 ---------- */
-  function crimeTypesOf(c) { return Array.isArray(c.crimeTypes) ? c.crimeTypes : []; }
   function buildHaystack(c) {
     var s = c.suspect || {}, d = c.disclosure || {};
     var parts = [
@@ -477,6 +430,7 @@
     if (f.relation !== "all" && c.relationCategory !== f.relation) return false;
     var q = normalizeQuery(f.query);
     if (q) {
+      if (state.exactTitle === q) return normalizeQuery(c.title) === q;
       if (!c._hay) c._hay = buildHaystack(c);
       if (!q.split(" ").every(function (tok) { return c._hay.indexOf(tok) !== -1; })) return false;
     }
@@ -982,6 +936,8 @@
     return compareLatestCases(a, b);
   }
   function sortedArchiveCases() {
+    const query = normalizeQuery(state.f.query);
+    state.exactTitle = query && state.cases.some(c => normalizeQuery(c.title) === query) ? query : null;
     var filtered = state.cases.filter(matchesFilters);
     var cmp = state.f.sort === "oldest" ? compareOldestCases : (state.f.sort === "hearing" ? compareHearingCases : compareLatestCases);
     if(state.f.sort==="checked") cmp=function(a,b){
