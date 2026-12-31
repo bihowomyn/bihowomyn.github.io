@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>비호(庇護) : 비혼호남여성모임 · 사법감시 아카이브</title>
-  <meta name="description" content="비호(庇護) : 비혼호남여성모임 공식 홈페이지. 성인지 관점 사법감시와 피해생존자 연대, 가정폭력·성폭력·스토킹·교제폭력 등 여성폭력과 일면식 없는 남성에 의한 여성대상 살인·살인미수·중상해 등 가해사건을 기록하고, 수사와 재판의 진행 단계를 추적합니다.">
+  <meta name="description" content="비호(庇護) : 비혼호남여성모임 공식 홈페이지. 성인지 관점 사법감시와 피해생존자 연대, 가정폭력·성폭력·스토킹·교제폭력 등 여성폭력과 일면식 없는 남성에 의한 여성대상 살인·살인미수·중상해 등 형사사건을 기록하고, 수사와 재판의 진행 단계를 추적합니다.">
   <meta name="theme-color" content="#FAF7F2">
   <meta property="og:type" content="website">
   <meta property="og:title" content="비호(庇護) : 비혼호남여성모임 · 사법감시 아카이브">
-  <meta property="og:description" content="비호(庇護) : 비혼호남여성모임(@biho_womyn) — 성인지 관점 사법감시와 피해생존자 연대. 여성폭력·여성대상 살인 등 가해사건의 수사·기소·재판·선고 절차를 공개된 기록으로 추적합니다.">
+  <meta property="og:description" content="비호(庇護) : 비혼호남여성모임(@biho_womyn) — 성인지 관점 사법감시와 피해생존자 연대. 여성폭력·여성대상 살인 등 형사사건의 수사·기소·재판·선고 절차를 공개된 기록으로 추적합니다.">
   <meta property="og:site_name" content="비호(庇護) : 비혼호남여성모임">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:image" content="https://bihowomyn.github.io/assets/biho-logo.png">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261230-2">
+  <link rel="stylesheet" href="styles.css?v=20261230-3">
   <!-- 연구·자료 v1.1 추가분: 모바일 첫 화면의 '연구·자료' 진입 버튼 (PC는 상단 메뉴의 같은 링크를 사용) -->
   <style>
     .research-entry { display: none; }
@@ -118,14 +118,14 @@
         <div class="toolbar">
           <div class="filters" role="group" aria-label="사건 분류 필터">
             <button class="filter is-active" type="button" data-type="all" aria-pressed="true">전체 <span class="count" data-count="all">0</span></button>
-            <button class="filter" type="button" data-type="criminal" aria-pressed="false">가해사건(형사) <span class="count" data-count="criminal">0</span></button>
+            <button class="filter" type="button" data-type="criminal" aria-pressed="false">형사사건 <span class="count" data-count="criminal">0</span></button>
             <button class="filter" type="button" data-type="survivor" aria-pressed="false">젠더폭력 생존자 연대 <span class="count" data-count="survivor">0</span></button>
             <button class="filter" type="button" data-type="civil" aria-pressed="false">민사 · 연대 <span class="count" data-count="civil">0</span></button>
           </div>
         </div>
 
         <div class="subfilters">
-          <div class="chip-row" id="stage-chips" data-label="형사 과정" role="group" aria-label="가해사건(형사) 형사 과정 필터" hidden></div>
+          <div class="chip-row" id="stage-chips" data-label="형사 과정" role="group" aria-label="형사사건 형사 과정 필터" hidden></div>
           <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
           <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
           <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
@@ -187,7 +187,7 @@
               </button>
             </div>
             <div class="stage-scope">
-              <p>형사 가해사건 <strong data-count="criminal">0</strong>건 기준 · 생존자·민사 제외</p>
+              <p>형사사건 <strong data-count="criminal">0</strong>건 기준 · 생존자·민사 별도</p>
               <div id="stage-distribution" class="stage-distribution" role="img" aria-label="형사절차 집계 불러오는 중">
                 <span data-stage-bar="investigation"></span><span data-stage-bar="trial"></span><span data-stage-bar="sentenced"></span><span data-stage-bar="confirmed"></span><span data-stage-bar="unknown"></span>
               </div>
@@ -205,7 +205,7 @@
               </summary>
               <div class="metric-panel metric-panel--simple" id="metric-strip" aria-label="페미사이드 지표·유형별 세부 집계">
                 <div class="metric-grid" role="group" aria-label="사건 분류·형사 과정 세부 집계 (누르면 해당 필터로 이동)">
-                  <button class="mg-item" type="button" data-strip-type="criminal"><span class="mg-label">가해사건</span><strong class="mg-num" data-count="criminal">0</strong></button>
+                  <button class="mg-item" type="button" data-strip-type="criminal"><span class="mg-label">형사사건</span><strong class="mg-num" data-count="criminal">0</strong></button>
                   <button class="mg-item" type="button" data-strip-type="survivor"><span class="mg-label">생존자 연대</span><strong class="mg-num" data-count="survivor">0</strong></button>
                   <button class="mg-item" type="button" data-strip-type="civil"><span class="mg-label">민사·연대</span><strong class="mg-num" data-count="civil">0</strong></button>
                   <button class="mg-item" type="button" data-strip-stage="investigation"><span class="mg-label">수사 중</span><strong class="mg-num" data-count="stage-investigation">0</strong></button>
@@ -873,7 +873,7 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=302" defer></script>
+  <script src="app.js?v=20261230-3" defer></script>
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
 </body>
 </html>

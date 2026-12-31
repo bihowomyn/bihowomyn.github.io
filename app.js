@@ -7,7 +7,7 @@
   "use strict";
 
   var TYPES = {
-    criminal: { label: "가해사건(형사)" },
+    criminal: { label: "형사사건" },
     survivor: { label: "젠더폭력 생존자 연대" },
     civil: { label: "민사 · 연대" }
   };
@@ -1390,7 +1390,7 @@
         var label = STAGES[k] ? STAGES[k].label : "미분류";
         return label + " " + stageCounts[k] + "건";
       });
-      distribution.setAttribute("aria-label", "형사 가해사건 " + counts.criminal + "건 기준: " + desc.join(", "));
+      distribution.setAttribute("aria-label", "형사사건 " + counts.criminal + "건 기준: " + desc.join(", "));
       $$("[data-stage-bar]", distribution).forEach(function(seg) {
         var n = stageCounts[seg.dataset.stageBar] || 0;
         seg.style.flexBasis = counts.criminal ? (100 * n / counts.criminal) + "%" : "0%";
@@ -1534,7 +1534,7 @@
   function renderChips() {
     var q = normalizeQuery(state.query);
 
-    /* 세부 과정 칩 — 가해사건(형사) 선택 시에만 표시 */
+    /* 세부 과정 칩 — 형사사건 선택 시에만 표시 */
     var stageWrap = els.stageChips;
     stageWrap.replaceChildren();
     var showStage = state.type === "criminal";
@@ -2997,12 +2997,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261230-2", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261230-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261230-2", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261230-3", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
