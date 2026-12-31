@@ -1234,10 +1234,18 @@
       foot
     );
   }
+  function updateSolidarityUnionCount() {
+    var n = actionItemsByKind("sign").length + actionItemsByKind("petition").length;
+    var menu = $("#menu-union-count");
+    if (menu) menu.textContent = n + "건";
+    var side = $("#side-union-total");
+    if (side) side.textContent = "전체 " + n + "건 →";
+  }
   function renderSignatures() {
     if (!state.actions) return;
     var meta = state.actions.meta || {};
     var list = actionSort(actionItemsByKind("sign"));
+    updateSolidarityUnionCount();
     if ($("#signatures-lead") && meta.signLead) $("#signatures-lead").textContent = meta.signLead;
     if ($("#signatures-footnote") && meta.signNote) $("#signatures-footnote").textContent = meta.signNote;
     if ($("#signatures-total-count")) $("#signatures-total-count").textContent = list.length + "건";
@@ -1253,6 +1261,7 @@
     if (!state.actions) return;
     var meta = state.actions.meta || {};
     var list = actionSort(actionItemsByKind("petition"));
+    updateSolidarityUnionCount();
     if ($("#actions-lead") && meta.lead) $("#actions-lead").textContent = meta.lead;
     if ($("#actions-footnote") && meta.note) $("#actions-footnote").textContent = meta.note;
     if ($("#actions-total-count")) $("#actions-total-count").textContent = list.length + "건";
