@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF7F2">
+<title>숫자로 보는 기록 · 여성폭력 가해자 중심 분석 | 비호 사법감시 아카이브</title>
+<meta name="description" content="비호 사법감시 아카이브 공개 사건을 숫자로 정리한 기록입니다.">
+<link rel="icon" href="./assets/biho-logo.png">
+<style>
+  :root{
+    --ivory:#FAF7F2;
+    --paper:#FFFFFF;
+    --ink:#141414;
+    --ink-soft:#3A3631;
+    --muted:#6B645A;
+    --orange:#D9480F;
+    --orange-bright:#F96F08;
+    --orange-pale:#FFD9B8;
+    --orange-mid:#FFB273;
+    --orange-deep:#C9430E;
+    --track:#F1EBE1;
+    --hair:#E3DCD0;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 22px;}
+
+  /* ---------- 상단 뒤로가기 ---------- */
+  .backrow{display:flex;justify-content:flex-end;padding:16px 0 0;}
+  .back{
+    font-size:13.5px;font-weight:800;color:var(--ink);text-decoration:none;
+    letter-spacing:-0.01em;white-space:nowrap;
+  }
+  .back .arrow{color:var(--orange-bright);}
+  .back:hover,.back:focus-visible{color:var(--orange);text-decoration:underline;text-underline-offset:3px;}
+
+  /* ---------- 상단 바 ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 0 16px;
+    border-bottom:2px solid var(--ink);
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;}
+  .brand img{width:52px;height:52px;border-radius:50%;display:block;flex:none;}
+  .brand span{font-size:22px;font-weight:800;letter-spacing:-0.02em;white-space:nowrap;}
+  .topbar .asof{
+    font-size:16.5px;font-weight:800;color:var(--orange);letter-spacing:0;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .topbar .asof .short{display:none;}
+
+  /* ---------- 타이틀 ---------- */
+  .hero{padding:40px 0 10px;}
+  .hero h1{
+    margin:0;
+    font-size:clamp(42px,7.6vw,74px);
+    line-height:1.06;
+    font-weight:900;
+    letter-spacing:-0.04em;
+  }
+  .hero h1 .l1{color:var(--ink);display:block;}
+  .hero h1 .l2{color:var(--orange);display:block;}
+  .hero .sub{
+    margin:22px 0 0;
+    font-size:clamp(16px,2.1vw,21px);
+    font-weight:700;
+    line-height:1.5;
+    letter-spacing:-0.02em;
+  }
+  .hero .sub .hl{color:var(--orange);}
+
+  /* ---------- 패널 ---------- */
+  main{padding:20px 0 8px;}
+  .panel{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    border-radius:2px;
+    padding:24px 28px 24px;
+    margin:0 0 22px;
+  }
+  .panel-head{
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;
+    padding-bottom:14px;margin-bottom:20px;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .panel-head .idx{
+    font-size:15px;font-weight:900;color:var(--orange);letter-spacing:.04em;
+    font-variant-numeric:tabular-nums;
+  }
+  .panel-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-0.025em;line-height:1.3;}
+  .panel-head .basis{
+    margin-left:auto;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;
+  }
+  .read{
+    margin:20px 0 0;padding:2px 0 2px 13px;
+    border-left:4px solid var(--orange-bright);
+    font-size:15.5px;font-weight:600;line-height:1.65;color:var(--ink-soft);
+  }
+  .read b{color:var(--ink);font-weight:800;}
+  .caption{margin:12px 0 0;font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.55;}
+
+  /* ---------- 01 누적 막대 ---------- */
+  .stack{display:flex;gap:3px;height:56px;margin:2px 0 20px;}
+  .seg{
+    display:flex;align-items:center;justify-content:center;
+    min-width:0;font-size:15px;font-weight:800;letter-spacing:-0.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .seg.investigation{background:var(--orange-pale);color:var(--ink);}
+  .seg.closed{background:var(--orange-mid);color:var(--ink);}
+  .seg.trial{background:var(--orange-bright);color:var(--ink);}
+  .seg.sentenced{background:var(--orange-deep);color:#fff;}
+  .seg.confirmed{background:var(--ink);color:#fff;}
+  .legend{
+    display:grid;grid-template-columns:repeat(5,1fr);
+    gap:14px 16px;
+  }
+  .lg{display:flex;gap:9px;align-items:flex-start;}
+  .lg .chip{width:13px;height:13px;flex:none;margin-top:4px;border-radius:1px;}
+  .lg .chip.investigation{background:var(--orange-pale);box-shadow:inset 0 0 0 1px rgba(20,20,20,.18);}
+  .lg .chip.closed{background:var(--orange-mid);box-shadow:inset 0 0 0 1px rgba(20,20,20,.18);}
+  .lg .chip.trial{background:var(--orange-bright);}
+  .lg .chip.sentenced{background:var(--orange-deep);}
+  .lg .chip.confirmed{background:var(--ink);}
+  .lg .name{display:block;font-size:14.5px;font-weight:700;line-height:1.35;}
+  .lg .val{display:block;font-size:13.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;margin-top:2px;}
+  .lg .val b{color:var(--ink);font-weight:800;}
+
+  /* ---------- 02 사전 이력 ---------- */
+  .prior{display:grid;grid-template-columns:minmax(190px,230px) 1fr;gap:28px;align-items:center;}
+  .bignum{line-height:1;}
+  .bignum .n{display:block;font-size:66px;font-weight:900;color:var(--orange);letter-spacing:-0.045em;font-variant-numeric:tabular-nums;}
+  .bignum .cap{display:block;margin-top:12px;font-size:15px;font-weight:700;color:var(--ink-soft);}
+  .bignum .cap b{font-weight:800;color:var(--ink);}
+
+  /* ---------- 가로 막대 공통 ---------- */
+  .bars{display:flex;flex-direction:column;gap:15px;}
+  .brow{display:block;}
+  .brow .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px;}
+  .brow .lab{font-size:15px;font-weight:700;line-height:1.4;min-width:0;}
+  .brow .lab .plus{color:var(--orange);font-weight:800;padding:0 2px;}
+  .brow .lab .rank{
+    display:inline-block;width:20px;color:var(--orange);font-weight:900;
+    font-variant-numeric:tabular-nums;
+  }
+  .brow .v{font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .brow .v b{color:var(--ink);font-weight:800;font-size:14.5px;}
+  .track{height:13px;background:var(--track);border-radius:1px;overflow:hidden;}
+  .fill{height:100%;background:var(--orange-bright);}
+  .fill.ink{background:var(--ink);}
+  .fill.coral{background:var(--orange-deep);}
+
+  /* ---------- 03 복합 폭력 ---------- */
+  .lead{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;margin:0 0 24px;}
+  .lead .n{font-size:58px;font-weight:900;color:var(--orange);letter-spacing:-0.045em;line-height:1;font-variant-numeric:tabular-nums;}
+  .lead .desc{font-size:15.5px;font-weight:700;color:var(--ink-soft);line-height:1.55;}
+  .lead .desc b{color:var(--ink);font-weight:800;}
+  .subblock + .subblock{margin-top:28px;padding-top:24px;border-top:1px solid var(--hair);}
+  .subhead{display:flex;align-items:baseline;gap:10px;margin:0 0 14px;}
+  .subhead h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-0.02em;}
+  .subhead .unit{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap;}
+
+  /* ---------- 실제 사건 카드 ---------- */
+  .more{margin:38px 0 0;}
+  .more .eyebrow{display:block;font-size:14px;font-weight:800;color:var(--orange);letter-spacing:.02em;}
+  .more h2{margin:7px 0 16px;font-size:26px;font-weight:900;letter-spacing:-0.035em;line-height:1.25;}
+  .cases{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .case-card{
+    display:flex;flex-direction:column;gap:8px;
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    border-radius:2px;
+    padding:18px 18px 16px;
+    color:var(--ink);text-decoration:none;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .case-card:hover,.case-card:focus-visible{background:#FFF3E6;border-color:var(--orange);outline:none;}
+  .case-tag{font-size:12.5px;font-weight:800;color:var(--orange);letter-spacing:.01em;}
+  .case-title{font-size:16px;font-weight:700;line-height:1.55;letter-spacing:-0.015em;}
+  .case-go{margin-top:auto;padding-top:4px;font-size:13.5px;font-weight:800;}
+  .case-go .arrow{color:var(--orange);}
+  .case-note{margin:14px 0 0;font-size:12.5px;font-weight:600;color:var(--muted);}
+
+  /* ---------- 접기: 기록 기준 ---------- */
+  .limits{
+    margin:34px 0 0;
+    border-top:1.5px solid var(--ink);
+    border-bottom:1.5px solid var(--ink);
+  }
+  .limits summary{
+    list-style:none;cursor:pointer;
+    display:flex;align-items:center;gap:10px;
+    padding:16px 2px;
+    font-size:15px;font-weight:800;letter-spacing:-0.01em;
+  }
+  .limits summary::-webkit-details-marker{display:none;}
+  .limits summary::before{
+    content:"+";display:inline-flex;align-items:center;justify-content:center;
+    width:20px;height:20px;flex:none;
+    background:var(--ink);color:#fff;font-size:15px;font-weight:800;line-height:1;
+    border-radius:1px;
+  }
+  .limits[open] summary::before{content:"–";background:var(--orange);}
+  .limits .body{padding:0 2px 18px;}
+  .limits .body p{margin:0 0 6px;font-size:13.5px;line-height:1.7;color:var(--ink-soft);font-weight:500;}
+  .limits .body p:last-child{margin-bottom:0;}
+
+  /* ---------- 푸터 ---------- */
+  footer{padding:20px 0 44px;}
+  .foot{display:flex;align-items:baseline;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;}
+  .foot .org{font-size:15px;font-weight:800;letter-spacing:-0.01em;}
+  .foot .footlinks{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;}
+  .foot a{
+    font-size:18px;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;
+    font-variant-numeric:tabular-nums;
+  }
+  .foot a .arrow{color:var(--orange-bright);}
+  .foot a:hover,.foot a:focus-visible{color:var(--orange);}
+  .foot a.backlink{font-size:16px;}
+
+  /* ---------- 태블릿 ---------- */
+  @media (max-width:860px){
+    .legend{grid-template-columns:repeat(3,1fr);}
+  }
+
+  /* ---------- 모바일 ---------- */
+  @media (max-width:720px){
+    .wrap{padding:0 16px;}
+    .backrow{padding:13px 0 0;}
+    .topbar{padding:8px 0 13px;}
+    .brand img{width:42px;height:42px;}
+    .brand span{font-size:18px;}
+    .topbar .asof{font-size:13.5px;}
+    .hero{padding:28px 0 6px;}
+    .hero .sub{margin-top:16px;}
+    .panel{padding:19px 16px 19px;margin-bottom:16px;}
+    .panel-head h2{font-size:19px;}
+    .panel-head .basis{font-size:12.5px;}
+    .read{font-size:14.5px;}
+    .stack{height:46px;}
+    .legend{grid-template-columns:1fr 1fr;gap:12px 10px;}
+    .prior{grid-template-columns:1fr;gap:18px;}
+    .bignum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+    .bignum .n{font-size:54px;}
+    .bignum .cap{margin-top:0;}
+    .lead .n{font-size:48px;}
+    .lead .desc{font-size:14.5px;}
+    .cases{grid-template-columns:1fr;}
+    .more h2{font-size:22px;}
+    .brow .lab{font-size:14px;}
+    .brow .v{font-size:12.5px;}
+  }
+  @media (max-width:560px){
+    .topbar{flex-wrap:wrap;gap:6px 8px;}
+    .brand{gap:9px;}
+    .brand img{width:38px;height:38px;}
+    .brand span{font-size:16.5px;}
+    .topbar .asof{font-size:12.5px;}
+    .topbar .asof .long{display:none;}
+    .topbar .asof .short{display:inline;}
+    .seg .inner{display:none;}
+    .subhead{flex-wrap:wrap;}
+    .subhead .unit{margin-left:0;width:100%;}
+    .foot a{font-size:16px;}
+    .foot a.backlink{font-size:15px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .case-card{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="backrow"><a class="back" href="./"><span class="arrow" aria-hidden="true">←</span> 아카이브 홈으로</a></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="./assets/biho-logo.png" alt="비호 로고" width="52" height="52">
+      <span>비호 사법감시 아카이브</span>
+    </div>
+    <span class="asof"><span class="long">기록 기준 2027. 1. 1.</span><span class="short">2027. 1. 1. 기준</span></span>
+  </header>
+
+  <section class="hero">
+    <h1><span class="l1">여성폭력</span><span class="l2">가해자 중심 분석</span></h1>
+    <p class="sub"><span class="hl">한 사건에 겹친 여러 폭력</span> · 행위와 책임 주체를 중심으로 살핍니다.</p>
+  </section>
+
+  <main>
+
+    <!-- 01 사건이 어디서 멈춰 있나 -->
+    <section class="panel" aria-labelledby="s1">
+      <div class="panel-head">
+        <span class="idx">01</span>
+        <h2 id="s1">사건이 어디서 멈춰 있나</h2>
+        <span class="basis">형사사건 437건</span>
+      </div>
+
+      <div class="stack" role="img" aria-label="형사사건 437건의 진행 단계: 수사 중 115건 26.3%, 수사 종결 11건 2.5%, 재판 중 87건 19.9%, 선고(확정 전) 176건 40.3%, 최종 확정 48건 11.0%">
+        <div class="seg investigation" style="flex:115" title="수사 중 115건 (26.3%)"><span class="inner">26.3%</span></div>
+        <div class="seg closed" style="flex:11" title="수사 종결 11건 (2.5%)"></div>
+        <div class="seg trial" style="flex:87" title="재판 중 87건 (19.9%)"><span class="inner">19.9%</span></div>
+        <div class="seg sentenced" style="flex:176" title="선고(확정 전) 176건 (40.3%)"><span class="inner">40.3%</span></div>
+        <div class="seg confirmed" style="flex:48" title="최종 확정 48건 (11.0%)"><span class="inner">11.0%</span></div>
+      </div>
+
+      <ul class="legend" style="list-style:none;margin:0;padding:0;">
+        <li class="lg"><span class="chip investigation"></span><span><span class="name">수사 중</span><span class="val"><b>115건</b> · 26.3%</span></span></li>
+        <li class="lg"><span class="chip closed"></span><span><span class="name">수사 종결</span><span class="val"><b>11건</b> · 2.5%</span></span></li>
+        <li class="lg"><span class="chip trial"></span><span><span class="name">재판 중</span><span class="val"><b>87건</b> · 19.9%</span></span></li>
+        <li class="lg"><span class="chip sentenced"></span><span><span class="name">선고(확정 전)</span><span class="val"><b>176건</b> · 40.3%</span></span></li>
+        <li class="lg"><span class="chip confirmed"></span><span><span class="name">최종 확정</span><span class="val"><b>48건</b> · 11.0%</span></span></li>
+      </ul>
+
+      <p class="read">최종 확정된 사건은 <b>48건(11.0%)</b>뿐이고, 수사·재판 단계 <b>213건(48.7%)</b>과 선고 뒤 확정 전 <b>176건(40.3%)</b>이 아직 진행 중입니다.</p>
+    </section>
+
+    <!-- 02 사건 전부터 경고가 있었나 -->
+    <section class="panel" aria-labelledby="s2">
+      <div class="panel-head">
+        <span class="idx">02</span>
+        <h2 id="s2">사건 전부터 경고가 있었나</h2>
+        <span class="basis">전체 445건</span>
+      </div>
+
+      <div class="prior">
+        <div class="bignum">
+          <span class="n">43건</span>
+          <span class="cap">전체 445건의 <b>9.7%</b></span>
+        </div>
+        <div class="bars">
+          <div class="brow">
+            <div class="top">
+              <span class="lab">공식 신고·보호조치</span>
+              <span class="v"><b>34건</b> · 79.1%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill" style="width:79.1%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab">형사처분·징계</span>
+              <span class="v"><b>9건</b> · 20.9%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill ink" style="width:20.9%"></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">막대는 사전 이력이 확인된 43건의 구성 비율입니다. 전체 445건 기준으로는 공식 신고·보호조치 7.6%, 형사처분·징계 2.0%입니다.</p>
+
+      <p class="read">공개 기록에서 사건 전 신고·보호조치나 형사처분 이력이 확인된 사건은 전체 445건 중 <b>43건(9.7%)</b>입니다.</p>
+    </section>
+
+    <!-- 03 어떤 폭력이 함께 기록됐나 -->
+    <section class="panel" aria-labelledby="s3">
+      <div class="panel-head">
+        <span class="idx">03</span>
+        <h2 id="s3">어떤 폭력이 함께 기록됐나</h2>
+        <span class="basis">형사사건 437건</span>
+      </div>
+
+      <div class="lead">
+        <span class="n">302건</span>
+        <span class="desc">형사사건 437건의 <b>69.1%</b>에 두 가지 이상의 폭력 유형이 함께 기록됐습니다.</span>
+      </div>
+
+      <div class="subblock">
+        <div class="subhead">
+          <h3>함께 기록된 폭력 유형</h3>
+          <span class="unit">막대 길이는 가장 많이 기록된 조합 기준 · 형사사건 437건 대비</span>
+        </div>
+        <div class="bars">
+          <div class="brow">
+            <div class="top">
+              <span class="lab"><span class="rank">1</span>가정폭력<span class="plus">+</span>살인·살인미수</span>
+              <span class="v"><b>65건</b> · 14.9%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill coral" style="width:100%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab"><span class="rank">2</span>교제폭력<span class="plus">+</span>살인·살인미수</span>
+              <span class="v"><b>65건</b> · 14.9%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill" style="width:100%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab"><span class="rank">3</span>교제폭력<span class="plus">+</span>스토킹</span>
+              <span class="v"><b>51건</b> · 11.7%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill" style="width:78.5%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab"><span class="rank">4</span>디지털 성폭력<span class="plus">+</span>성폭력</span>
+              <span class="v"><b>45건</b> · 10.3%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill" style="width:69.2%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab"><span class="rank">5</span>살인·살인미수<span class="plus">+</span>스토킹</span>
+              <span class="v"><b>38건</b> · 8.7%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill" style="width:58.5%"></div></div>
+          </div>
+        </div>
+        <p class="caption">한 사건에 세 가지 이상 유형이 기록되면 각 조합에 한 번씩 포함됩니다.</p>
+      </div>
+
+      <div class="subblock">
+        <div class="subhead">
+          <h3>가해자와 피해자의 관계</h3>
+          <span class="unit">형사사건 437건 대비</span>
+        </div>
+        <div class="bars">
+          <div class="brow">
+            <div class="top">
+              <span class="lab">친밀한 관계</span>
+              <span class="v"><b>192건</b> · 43.9%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill" style="width:43.9%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab">관계 미확인</span>
+              <span class="v"><b>111건</b> · 25.4%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill ink" style="width:25.4%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab">면식 관계</span>
+              <span class="v"><b>80건</b> · 18.3%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill ink" style="width:18.3%"></div></div>
+          </div>
+          <div class="brow">
+            <div class="top">
+              <span class="lab">일면식 없는 관계</span>
+              <span class="v"><b>54건</b> · 12.4%</span>
+            </div>
+            <div class="track" aria-hidden="true"><div class="fill ink" style="width:12.4%"></div></div>
+          </div>
+        </div>
+        <p class="caption">친밀한 관계에는 배우자·전 연인·가족이 포함됩니다. 관계 분포는 형사사건만 셌습니다.</p>
+      </div>
+
+      <p class="read">형사사건 437건 중 <b>302건(69.1%)</b>에 폭력이 두 가지 이상 겹쳤고, 가해자와 피해자가 <b>친밀한 관계</b>인 사건이 <b>192건(43.9%)</b>으로 가장 많았습니다.</p>
+    </section>
+
+    <!-- 숫자 뒤의 실제 사건 보기 -->
+    <section class="more" aria-labelledby="more-h">
+      <span class="eyebrow">사건으로 이어 보기</span>
+      <h2 id="more-h">숫자 뒤의 실제 사건 보기</h2>
+      <div class="cases">
+        <a class="case-card" href="https://bihowomyn.github.io/#case-75" target="_blank" rel="noopener">
+          <span class="case-tag">#75 · 전북 군산 교제폭력 31회 신고·생존자 정당방위 사건</span>
+          <span class="case-title">31번의 신고와 출소 직후 재범을 국가는 막지 못했습니다. 왜 보호의 실패 대신, 생존자의 저항에만 무거운 형량(1심 징역 12년)이 내려졌습니까?</span>
+          <span class="case-go">사건 카드 보기 <span class="arrow">→</span></span>
+        </a>
+        <a class="case-card" href="https://bihowomyn.github.io/#case-71" target="_blank" rel="noopener">
+          <span class="case-tag">#71 · 경기 고양 분리조치 해제 요구 중 배우자 살해 사건</span>
+          <span class="case-title">가정폭력 신고로 이미 분리조치된 사건입니다. 가해자가 해제를 요구하며 피해자 앞에 다시 설 때까지, 누가 점검하고 누가 막았습니까?</span>
+          <span class="case-go">사건 카드 보기 <span class="arrow">→</span></span>
+        </a>
+        <a class="case-card" href="https://bihowomyn.github.io/#case-227" target="_blank" rel="noopener">
+          <span class="case-tag">#227 · 대전 서구 전 연인 성폭력·살해 사건 (장재원)</span>
+          <span class="case-title">감금·협박·성폭력·불법촬영이 겹친 사건입니다. 살해에 이르기 전, 여러 폭력의 징후를 따로 보지 않고 끊어 낼 장치는 어디에 있었습니까?</span>
+          <span class="case-go">사건 카드 보기 <span class="arrow">→</span></span>
+        </a>
+        <a class="case-card" href="https://bihowomyn.github.io/#case-22" target="_blank" rel="noopener">
+          <span class="case-tag">#22 · 서울 신당역 스토킹 보복 살인 사건 (전주환)</span>
+          <span class="case-title">이미 신고와 재판이 진행 중이었습니다. 직위해제 상태에서도 피해자 동선을 알아내고 선고 전날까지 접근할 수 있었던 책임을 누가 졌습니까?</span>
+          <span class="case-go">사건 카드 보기 <span class="arrow">→</span></span>
+        </a>
+      </div>
+      <p class="case-note">각 사건 카드에서 사실관계와 출처를 확인할 수 있습니다.</p>
+    </section>
+
+    <details class="limits">
+      <summary>기록 기준과 한계</summary>
+      <div class="body">
+        <p>기록 기준일 2027. 1. 1. · 공개 수사기관 발표와 언론 보도, 공개 판결로 확인된 사건 445건(형사 437 · 생존자 형사화 5 · 민사 3)을 사건 ID마다 한 번씩 셉니다. 진행 단계는 사건의 현재 분류를 따릅니다.</p>
+        <p>진행 단계·폭력 유형 조합·관계 분포는 형사사건 437건 기준이고, 사전 이력 43건은 전체 445건 기준입니다. 한 사건이 여러 폭력 유형과 조합에 포함될 수 있습니다.</p>
+        <p>기록이 없다는 것이 신고나 폭력이 없었다는 뜻은 아닙니다. 비호가 수집한 공개 사건은 전국 발생 사건 전체를 대표하지 않으며, 판결이 확정되기 전에는 무죄로 추정합니다.</p>
+      </div>
+    </details>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span class="org">비호(庇護) · 비혼호남여성모임</span>
+      <span class="footlinks">
+        <a href="https://bihowomyn.github.io/" target="_blank" rel="noopener">bihowomyn.github.io <span class="arrow">↗</span></a>
+        <a class="backlink" href="./"><span class="arrow" aria-hidden="true">←</span> 아카이브 홈으로</a>
+      </span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
