@@ -54,3 +54,16 @@ html[data-night] body .metric-bars button{background:#24272b!important}
 html[data-night] body .metric-bars button.is-active{background:#473123!important}
 html[data-night] body .brand-logo{background:#fff;border-radius:50%}
 @media(max-width:420px){.header-inner .brand-sub{display:none}.highlights .hearing-preview-head{flex-wrap:wrap}.highlights>*{padding:13px}.highlights h2,#hearing-preview-title{font-size:18px}}
+.quick a{display:grid;place-items:center;font-size:15px;font-weight:700;padding:0 18px;border:1px solid var(--rule);border-radius:24px;background:var(--sheet);color:var(--fg);min-height:44px}
+.quick a:hover{text-decoration:underline}
+.highlights>.schedule{background:none;border:0;padding:0}
+.schedule #hearing-preview,.schedule #upcoming-hearings{margin:0;background:var(--sheet);padding:18px;border:1px solid var(--rule);border-radius:18px;height:100%}
+.schedule #upcoming-hearings{padding:0}
+.schedule:has(details[open]) #hearing-preview,.schedule:has(#hearing-preview:not([hidden])) details:not([open]){display:none}
+.highlights:has(details[open]){grid-template-columns:minmax(0,1fr)}
+#upcoming-hearings .hearing-fold-summary{flex-wrap:wrap;gap:8px}
+.close-board{color:var(--accent);font-weight:700;font-size:14px}
+
+
+@media(max-width:800px){.quick{grid-template-columns:repeat(6,1fr)}.quick a,.quick button{font-size:13px;border:none;padding:0}.schedule #hearing-preview{padding:14px}}
+@media(max-width:350px){.archive-search-row #search-input{padding-left:32px;padding-right:30px}.search-icon{left:8px}}

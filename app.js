@@ -253,7 +253,7 @@
     return Math.round((b - a) / 86400000);
   }
 
-  /* 지난 미확인 기일 — 기일 날짜가 지났는데 결과·다음 기일이 공개 기록으로 확인되지 않은 재판 기록.
+  /* 결과 미확인 기일 — 기일 날짜가 지났는데 결과·다음 기일이 공개 기록으로 확인되지 않은 재판 기록.
      수사 중 사건(#18 등)은 제외하고, 실제 공판 기록이 있는 재판 단계 사건과 생존자 연대 사건(#13)만 셉니다. */
   function pastUnconfirmedOf(c) {
     var t = caseType(c);
@@ -265,7 +265,7 @@
   }
 
   /* 재판 확인 우선 순위 — 형량·중대성 순위가 아니라 '확인 필요한 순서'입니다.
-     0 결심 완료·선고 전 → 1 결심 예정 → 2 지난 미확인 → 3 14일 내 예정 → 4 기일 미정 → 5 기일 예정 → 90 그 밖 */
+     0 결심 완료·선고 전 → 1 결심 예정 → 2 결과 미확인 → 3 14일 내 예정 → 4 기일 미정 → 5 기일 예정 → 90 그 밖 */
   function priorityInfo(c) {
     if (caseType(c) !== "criminal" || c.processStage !== "trial") {
       return { rank: 90, label: "", cls: "", nextDate: null, lastPast: null };
@@ -280,7 +280,7 @@
     var info = { rank: 5, label: "", cls: "", nextDate: up ? up.date : null, lastPast: past.length ? past[0].date : null };
     if (up && /선고/.test(upKind) && decidedDone) { info.rank = 0; info.label = "결심 완료 · 선고 전"; info.cls = "urgent"; }
     else if (up && /결심/.test(upKind)) { info.rank = 1; info.label = "결심 예정"; info.cls = "urgent"; }
-    else if (!up && past.length) { info.rank = 2; info.label = "지난 미확인"; info.cls = "checking"; }
+    else if (!up && past.length) { info.rank = 2; info.label = "결과 미확인"; info.cls = "checking"; }
     else if (up && daysFromTodayKST(up.date) !== null && daysFromTodayKST(up.date) <= 14) { info.rank = 3; }
     else if (!up) { info.rank = 4; }
     return info;
@@ -601,12 +601,12 @@
       data.upcoming.forEach(function (item) { els.hearingBoardList.appendChild(buildUpcomingRow(item)); });
     }
 
-    /* 지난 미확인 */
+    /* 결과 미확인 */
     if (els.hbPanelPast) {
       els.hbPanelPast.replaceChildren();
       els.hbPanelPast.appendChild(el("p", { class: "hb-subnote", text: "기일이 지났지만 결과·다음 기일이 공개 기록으로 확인되지 않은 재판 기일입니다." }));
       var olPast = el("ol", { class: "hearing-board-list" });
-      if (!data.past.length) olPast.appendChild(el("li", { class: "hb-empty", text: "지난 미확인 기일이 없습니다." }));
+      if (!data.past.length) olPast.appendChild(el("li", { class: "hb-empty", text: "결과 미확인 기일이 없습니다." }));
       else data.past.forEach(function (item) { olPast.appendChild(buildPastRow(item)); });
       els.hbPanelPast.appendChild(olPast);
     }
@@ -622,7 +622,7 @@
     }
 
     if (els.hearingBoardCount) {
-      els.hearingBoardCount.textContent = "예정 " + data.upcoming.length + " · 지난 미확인 " + data.past.length + " · 미정 " + data.unknown.length;
+      els.hearingBoardCount.textContent = "예정 " + data.upcoming.length + " · 결과 미확인 " + data.past.length + " · 미정 " + data.unknown.length;
     }
   }
 

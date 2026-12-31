@@ -31,8 +31,8 @@
       .research-entry:focus-visible { outline: 3px solid var(--brand-deep); outline-offset: 2px; }
     }
   </style>
-<link rel="stylesheet" href="design.css?v=301">
-<script src="appearance.js?v=301"></script>
+<link rel="stylesheet" href="design.css?v=302">
+<script src="appearance.js?v=302"></script>
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -77,7 +77,7 @@
           </header>
 
         <!-- 기록 원칙 · 제보 · 안내(접힘) — 기존 상단 안내 바 + 전체 소개 문단 + '처음 오신 분께 — 보는 법' -->
-        <nav class="quick" aria-label="바로 가기"><button data-go="top">홈</button><button data-go="search-input">사건</button><button data-go="upcoming-hearings">재판 일정</button><button data-go="summary-strip">통계</button><button data-go="notice">더보기</button></nav>
+        <nav class="quick" aria-label="바로 가기"><button data-go="top">홈</button><button data-go="search-input">사건</button><button data-go="upcoming-hearings">재판 일정</button><button data-go="notice">더보기</button></nav>
  <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 (모바일 1줄) -->
         <div class="view-tabs view-tabs--oneline" role="tablist" aria-label="아카이브 보기 전환">
           <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
@@ -97,7 +97,7 @@
           <div class="search-wrap">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
             <label class="sr-only" for="search-input">사건 검색</label>
-            <input id="search-input" type="search" placeholder="사건명·지역·키워드 검색" autocomplete="off" spellcheck="false">
+            <input id="search-input" type="search" placeholder="사건명·지역 검색" autocomplete="off" spellcheck="false">
             <button id="search-clear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>×</button>
           </div>
               <a class="results-jump" id="search-results-jump" href="#result-line">결과 보기</a>
@@ -137,15 +137,15 @@
 
           </section>
 
-          <div class="highlights"><section id="hearing-preview" class="hearing-preview" aria-labelledby="hearing-preview-title" hidden>
-            <div class="hearing-preview-head"><h2 id="hearing-preview-title">다가오는 재판</h2><a href="#upcoming-hearings">전체 일정 보기</a></div>
+          <div class="highlights"><div class="schedule"><section id="hearing-preview" class="hearing-preview" aria-labelledby="hearing-preview-title" hidden>
+            <div class="hearing-preview-head"><h2 id="hearing-preview-title">재판 일정</h2><a href="#upcoming-hearings">전체 보기</a></div>
             <ul id="hearing-preview-list"></ul>
             <p class="hearing-preview-note">방청 전 법원에서 기일·시간·장소를 다시 확인해 주세요.</p>
           </section>
-          <section id="recent" hidden><h2>최근 확인한 사건</h2></section></div><details class="fold hearing-fold" id="upcoming-hearings" hidden>
+          <details class="fold hearing-fold" id="upcoming-hearings" hidden>
             <summary class="fold-summary hearing-fold-summary">
               <span class="hearing-board-dot" aria-hidden="true"></span>
-              <h3 class="fold-title" id="hearing-board-title">다가오는 재판 일정</h3>
+              <h3 class="fold-title" id="hearing-board-title">재판 일정</h3><span class="close-board">접기</span>
               <span class="hearing-board-count" id="hearing-board-count"></span>
               <span class="fold-chev" aria-hidden="true">▾</span>
             </summary>
@@ -168,7 +168,8 @@
             </div>
           </details>
 
-          <!-- 요약 스트립(한 줄, 누르면 해당 필터로) + '세부 집계 보기' 접힘 -->
+          </div><section id="recent" hidden><h2>최근 확인한 사건</h2></section></div>
+<!-- 요약 스트립(한 줄, 누르면 해당 필터로) + '지표별로 사건 찾기' 접힘 -->
           <div class="summary-strip summary-strip--compact" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
             <div class="strip-compact" role="group" aria-label="사건 현황 요약">
               <button class="sc-item sc-item--all" type="button" data-strip-type="all">
@@ -200,7 +201,7 @@
             </div>
             <details class="metric-details" id="metric-details">
               <summary class="metric-toggle" id="metric-toggle" aria-expanded="false" aria-controls="metric-details">
-                <span class="metric-toggle-label">세부 집계 보기</span><span class="metric-caret" aria-hidden="true">▾</span>
+                <span class="metric-toggle-label">지표별로 사건 찾기</span><span class="metric-caret" aria-hidden="true">▾</span>
               </summary>
               <div class="metric-panel metric-panel--simple" id="metric-strip" aria-label="페미사이드 지표·유형별 세부 집계">
                 <div class="metric-grid" role="group" aria-label="사건 분류·형사 과정 세부 집계 (누르면 해당 필터로 이동)">
@@ -233,7 +234,7 @@
             </details>
           </div>
 
-          <!-- 다가오는 재판 일정(접힘) — data/cases.json 자동 렌더링 -->
+          <!-- 재판 일정(접힘) — data/cases.json 자동 렌더링 -->
           <!-- ✊ 연대 행동(접힘): 실제로 진행·검증된 연대만 표시 -->
           <details class="fold solidarity-fold" id="solidarity">
             <summary class="fold-summary">
@@ -245,7 +246,7 @@
             <div class="fold-body">
               <div class="solidarity-actions" id="solidarity-actions" aria-live="polite" hidden></div>
               <p class="solidarity-empty">현재 공개 모집 중인 탄원·서명이 올라오면 여기에 표시됩니다.</p>
-              <p class="solidarity-guide">예정 공판 방청 연대는 <a href="#upcoming-hearings">'다가오는 재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
+              <p class="solidarity-guide">예정 공판 방청 연대는 <a href="#upcoming-hearings">'재판 일정' 보드</a>와 각 카드의 <strong>'다음 기일' 배지</strong>로 확인하세요.</p>
             </div>
           </details>
 
@@ -872,7 +873,7 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=301" defer></script>
+  <script src="app.js?v=302" defer></script>
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
 </body>
 </html>
