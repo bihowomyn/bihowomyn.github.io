@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261230-3">
+  <link rel="stylesheet" href="styles.css?v=20261230-4">
   <!-- 연구·자료 v1.1 추가분: 모바일 첫 화면의 '연구·자료' 진입 버튼 (PC는 상단 메뉴의 같은 링크를 사용) -->
   <style>
     .research-entry { display: none; }
@@ -73,7 +73,7 @@
         <header class="hero-slim">
           <h1 id="archive-title">비호 사법감시 아카이브</h1>
           <p class="hero-slim-desc">2024년부터 여성폭력 사건의 수사와 재판 과정을 기록합니다. 확정 전에는 무죄로 추정합니다.</p>
-          <p class="hero-updated"><strong>마지막 업데이트</strong> <time data-updated-date datetime="2026-12-28">2026. 12. 28.(월) 21:57</time></p>
+          <p class="hero-updated"><strong>마지막 업데이트</strong> <time data-updated-date datetime="2026-12-30">2026. 12. 30.(수) 15:10</time></p>
           </header>
 
         <!-- 기록 원칙 · 제보 · 안내(접힘) — 기존 상단 안내 바 + 전체 소개 문단 + '처음 오신 분께 — 보는 법' -->
@@ -81,7 +81,7 @@
  <!-- 상위 메인 전환 탭: 사건 아카이브 ↔ 연대 기록 ↔ 정책·입법 (모바일 1줄) -->
         <div class="view-tabs view-tabs--oneline" role="tablist" aria-label="아카이브 보기 전환">
           <button class="view-tab is-active" type="button" role="tab" id="tab-cases" aria-selected="true" aria-controls="panel-cases" data-view="cases">
-            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">55건</span>
+            <span class="view-tab-label">사건 아카이브</span><span class="view-tab-count" data-tab-count="cases">64건</span>
           </button>
           <button class="view-tab" type="button" role="tab" id="tab-solidarity" aria-selected="false" aria-controls="panel-solidarity" data-view="solidarity" tabindex="-1">
             <span class="view-tab-label">연대 기록</span><span class="view-tab-count" data-tab-count="solidarity">98건</span>
@@ -174,14 +174,14 @@
           <div class="chip-row" id="year-chips" data-label="발생 연도" role="group" aria-label="발생 연도 필터"></div>
           <div class="chip-row" id="region-chips" data-label="권역" role="group" aria-label="권역 필터 (6권역, 가나다순)"></div>
           <div class="chip-row" id="crime-chips" data-label="범죄유형" role="group" aria-label="범죄유형 필터"></div>
-          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 아래 ‘지표별로 사건 찾기’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>55</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
+          <p class="chip-note" id="crime-type-note">※ 범죄유형은 한국여성정책연구원(KWDI) 연구지표, 유엔 범죄분류(ICCS)·유럽 성평등연구소(EIGE)의 국제 분류, 국내 여성계 용법을 참고했습니다. 교제폭력은 친밀한 연애관계, 가정폭력은 가족·배우자 관계 안의 폭력입니다. 가해자와 피해자의 관계는 아래 ‘지표별로 사건 찾기’의 관계 기준 분류(친밀한 관계·면식 관계·일면식 없는 관계 등)로 따로 보여 줍니다. 한 사건에 여러 유형이 겹칠 수 있어 각 칩 건수 합은 <span data-total-count>64</span>건보다 큽니다. 확정 전 사건의 법적 판단은 무죄추정 원칙을 따릅니다.</p>
         </div>
 <!-- 요약 스트립(한 줄, 누르면 해당 필터로) + '지표별로 사건 찾기' 접힘 -->
           <div class="summary-strip summary-strip--compact" id="summary-strip" aria-label="사건 현황 요약 · 클릭하면 해당 필터로 이동">
             <div class="strip-compact" role="group" aria-label="사건 현황 요약">
               <button class="sc-item sc-item--all" type="button" data-strip-type="all">
-                <span class="sc-label">전체</span><strong class="sc-num" data-count="all">55</strong>
-                <span class="sc-sub" data-strip-sub>가해 50 · 생존자·민사 5</span>
+                <span class="sc-label">전체</span><strong class="sc-num" data-count="all">64</strong>
+                <span class="sc-sub" data-strip-sub>가해 57 · 생존자·민사 7</span>
               </button>
               <button class="sc-item sc-item--ongoing" type="button" data-strip-stage="ongoing">
                 <span class="sc-label">진행 중</span><strong class="sc-num" data-count="stage-ongoing">0</strong>
@@ -285,8 +285,6 @@
           <p class="sol-lead">
             비호가 2024년 8월 창립 이후 이어 온 재판 방청·기자회견·탄원·집회·면회 활동을 공개 기록(X·인스타그램·외부 보도)으로 확인된 범위에서 모았습니다.
           </p>
-
-          <section class="pf-section" id="sol-prefounding" aria-label="창립 이전 사건 아카이빙"></section>
 
           <!-- [알짜 기능 2026-12-27] 연대 기록 키워드 검색 -->
           <div class="sol-search" role="search" aria-label="연대 기록 검색">
@@ -748,7 +746,7 @@
           </summary>
           <div class="fold-body notice-fold-body">
             <div class="notice-row notice-meta">
-              <span class="notice-item"><strong>마지막 업데이트</strong> <time data-updated-date datetime="2026-12-28">2026. 12. 28.(월) 21:57</time></span>
+              <span class="notice-item"><strong>마지막 업데이트</strong> <time data-updated-date datetime="2026-12-30">2026. 12. 30.(수) 15:10</time></span>
             </div>
             <p class="notice-row notice-principle">
               <strong class="notice-key">기록 원칙</strong>
@@ -840,7 +838,7 @@
                 </details>
                 <ul class="guide-notes">
                   <li>강도·폭행·살인 등 죄명만 보면 젠더폭력으로 보이지 않아도, 여성 표적·관계·스토킹 맥락이 확인되면 해설에 함께 적습니다. <em>(사실과 비호의 해석은 나눠 표시)</em></li>
-                  <li>신상공개가 결정된 <strong><span data-named-count>14</span>건</strong>만 실명으로 적고, 나머지는 <em>A씨</em>(공범·제3자는 B씨)로 씁니다.</li>
+                  <li>신상공개가 결정됐거나 실명이 공개된 <strong><span data-named-count>19</span>건</strong>만 실명으로 적고, 나머지는 <em>A씨</em>(공범·제3자는 B씨)로 씁니다.</li>
                   <li>지역 칩은 사건 발생지 <strong>6권역</strong>으로 묶었습니다. <em>(민사 #01·#03은 상세에 재판지 서울 함께 표기)</em></li>
                 </ul>
               </div>
@@ -863,7 +861,7 @@
         </div>
       </div>
       <div class="footer-meta">
-        <p class="footer-updated">최종 확인 <time id="updated-date" data-updated-date datetime="2026-12-28">2026. 12. 28.(월) 21:57</time></p>
+        <p class="footer-updated">최종 확인 <time id="updated-date" data-updated-date datetime="2026-12-30">2026. 12. 30.(수) 15:10</time></p>
         <p class="footer-contact">제보·정정·비공개 문의 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
         <p class="footer-copy">© 2026 비호(庇護) : 비혼호남여성모임</p>
       </div>
@@ -872,7 +870,7 @@
 
   <button class="to-top" id="to-top" type="button" aria-label="맨 위로 올라가기" hidden>↑</button>
 
-  <script src="app.js?v=20261230-4" defer></script>
+  <script src="app.js?v=20261230-5" defer></script>
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
 </body>
 </html>
