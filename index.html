@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261231-01">
+  <link rel="stylesheet" href="styles.css?v=20261231-02">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -40,7 +40,7 @@
         <img class="brand-logo" src="assets/biho-logo.png" alt="" width="34" height="34" decoding="async">
         <span class="brand-name">비호 <span class="brand-hanja">庇護</span></span>
       </a>
-      <nav class="desk" aria-label="주요 메뉴"><a href="#top">홈</a><a href="#schedule">재판 일정</a><a href="#actions">연대행동</a></nav><div class="header-tools">
+      <nav class="desk" aria-label="주요 메뉴"><a href="#top">홈</a><a href="#schedule">재판 일정</a><a href="#signatures">연대서명</a><a href="#actions">연대행동</a></nav><div class="header-tools">
         <div class="theme-switch" role="group" aria-label="화면 색상">
           <button type="button" class="theme-btn" data-theme-pref-btn="auto" aria-pressed="true">자동</button>
           <button type="button" class="theme-btn" data-theme-pref-btn="light" aria-pressed="false">밝게</button>
@@ -68,7 +68,8 @@
       <li><a href="#recent" data-menu-link>최근 확인한 사건</a></li>
       <li><a href="#archive" data-menu-link>사건 아카이브 <span class="menu-count">440건</span></a></li>
       <li><a href="#solidarity" data-menu-link>비호 연대 기록 <span class="menu-count">98건</span></a></li>
-      <li><a href="#actions" data-menu-link>연대행동 <span class="menu-count">15건</span></a></li>
+      <li><a href="#signatures" data-menu-link>연대서명 <span class="menu-count">7건</span></a></li>
+      <li><a href="#actions" data-menu-link>연대행동(국회청원) <span class="menu-count">9건</span></a></li>
       
       <li><a href="#policy" data-menu-link>새로 발의된 법안 <span class="menu-count">11건</span></a></li>
       <li><a href="./research/index.html" data-menu-link>연구·자료</a></li>
@@ -114,7 +115,7 @@
         <h2 class="section-title" id="recent-title">최근 확인한 사건</h2>
         </div>
       <ul class="recent-list" id="recent-list"></ul>
-    </section><nav class="side-links" aria-label="자료 바로가기"><a href="#archive">사건 아카이브 <span id="side-total"></span></a><a href="#actions">연대행동 <span id="side-actions-total"></span></a><a href="#policy">법안과 정책 동향 <span>↗</span></a></nav><p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-31">2026. 12. 31.(목) 06:40</time></p>
+    </section><nav class="side-links" aria-label="자료 바로가기"><a href="#archive">사건 아카이브 <span id="side-total"></span></a><a href="#signatures">연대서명 <span id="side-signatures-total"></span></a><a href="#actions">연대행동 <span id="side-actions-total"></span></a><a href="#policy">법안과 정책 동향 <span>↗</span></a></nav><p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-31">2026. 12. 31.(목) 06:40</time></p>
 
       </aside>
 <section class="section" id="archive" aria-labelledby="archive-title">
@@ -213,17 +214,25 @@
       <div class="sol-list" id="sol-list"></div>
     </section>
 
-    <!-- ⑤-2 연대행동 (비호 연대 기록과 별개 목록) -->
+    <!-- ⑤-2 연대서명 (진행 중인 탄원·서명·연서명 7건) -->
+    <section class="section" id="signatures" aria-labelledby="signatures-title">
+      <div class="section-head">
+        <h2 class="section-title" id="signatures-title">연대서명</h2>
+        <span class="section-count" id="signatures-total-count">7건</span>
+      </div>
+      <p class="lead-text" id="signatures-lead">진행 중인 탄원·서명·연서명 링크를 모았습니다. 각 링크는 주최 측 구글폼으로 연결됩니다.</p>
+      <p class="result-line" id="signatures-result-line" role="status" aria-live="polite">연대서명을 불러오는 중…</p>
+      <div class="action-list" id="signature-list"></div>
+      <p class="helper" id="signatures-footnote">마감일은 주최 측 공지 기준 · 2026. 12. 31. 기준 접수 중 확인</p>
+    </section>
+
+    <!-- ⑤-3 연대행동 — 국회 국민동의청원 (연대서명과 별개 목록) -->
     <section class="section" id="actions" aria-labelledby="actions-title">
       <div class="section-head">
         <h2 class="section-title" id="actions-title">연대행동</h2>
-        <span class="section-count" id="actions-total-count">15건</span>
+        <span class="section-count" id="actions-total-count">9건</span>
       </div>
-      <p class="lead-text" id="actions-lead">진행 중인 탄원·서명·연서명과 국회 국민동의청원을 모았습니다. 비호 연대 기록과는 별개의 목록입니다.</p>
-      <div class="filter-block">
-        <p class="filter-label">구분</p>
-        <div class="chip-row" id="action-kind-chips" role="group" aria-label="연대행동 구분 필터"></div>
-      </div>
+      <p class="lead-text" id="actions-lead">국회 국민동의청원 목록입니다. 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다. 진행 중인 연대서명·탄원은 연대서명 섹션에서 확인하세요.</p>
       <p class="result-line" id="actions-result-line" role="status" aria-live="polite">연대행동을 불러오는 중…</p>
       <div class="action-list" id="action-list"></div>
       <p class="helper" id="actions-footnote">소리내봄(sorinaebom.kr) 참고 · 마감일은 주최 측 공지 기준</p>
@@ -361,6 +370,6 @@
   </nav>
 
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
-  <script src="app.js?v=20261231-topics" defer></script>
+  <script src="app.js?v=20261231-02" defer></script>
 </body>
 </html>

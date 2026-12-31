@@ -1,13 +1,15 @@
 {
   "meta": {
     "title": "연대행동",
-    "lead": "진행 중인 탄원·서명·연서명과 국회 국민동의청원을 모았습니다. 비호 연대 기록과는 별개의 목록입니다.",
+    "lead": "국회 국민동의청원 목록입니다. 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다. 진행 중인 연대서명·탄원은 연대서명 섹션에서 확인하세요.",
+    "signLead": "진행 중인 탄원·서명·연서명 링크를 모았습니다. 각 링크는 주최 측 구글폼으로 연결됩니다.",
+    "signNote": "마감일은 주최 측 공지 기준 · 2026. 12. 31. 기준 접수 중 확인",
     "updatedAt": "2026-12-31",
     "updatedText": "2026. 12. 31.(목) 06:40",
     "note": "소리내봄(sorinaebom.kr) 참고 · 마감일은 주최 측 공지 기준",
     "counts": {
-      "total": 15,
-      "sign": 6,
+      "total": 16,
+      "sign": 7,
       "petition": 9
     },
     "kindLabels": {
@@ -97,6 +99,18 @@
       "relatedCases": [
         2
       ]
+    },
+    {
+      "id": "suwon-hotline-sexual-violence-joint-signature",
+      "kind": "sign",
+      "title": "수원여성의전화 지속적 성폭력 사건 엄중 조사 촉구 연대서명",
+      "summary": "사단법인 수원여성의전화 부설 성·가정폭력통합상담소가 지원하는 사건(2024. 9.~12. 발생). 피해자의 경제적 어려움을 이용해 지속적인 성폭력이 발생했다는 피해 측 주장에도 불송치·불기소·항고 기각된 사안으로, 재정신청 단계에서 성인지 감수성을 반영한 엄중한 조사를 촉구하는 연대서명입니다.",
+      "organizer": "사단법인 수원여성의전화 부설 성·가정폭력통합상담소",
+      "deadline": null,
+      "deadlineText": "마감일 미표기 · 재정신청 예정 (접수 중)",
+      "deadlineNote": "2026. 12. 31. 기준 구글폼 접수 중 확인 · 항고 기각 후 재정신청 예정",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSf_2K50yMJpmId_knHTKfQxWUwmtlBBsK_tz0v-WD_SuDr1UA/viewform",
+      "relatedCases": []
     },
     {
       "id": "petition-news-images-titles",
