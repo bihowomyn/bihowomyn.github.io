@@ -1628,6 +1628,19 @@
     loadData().then(function (res) {
       var casesData = res[0], solData = res[1], polData = res[2], actData = res[3];
       state.cases = casesData.cases || [];
+      // 사건 요약과 두 연표에 동일한 공개 문구를 적용한다.
+      const linked = state.cases.find(c => c.id === "seoul-sindang-station-stalking-retaliation-murder-jeon-juhwan");
+      if (linked) {
+        linked.summary = [
+          "직장 동료에 대한 스토킹 등으로 재판을 받던 피고인이 피해자를 보복 살해했습니다.",
+          "두 사건은 제1심에서 따로 선고된 뒤 항소심에서 병합됐습니다. 대법원은 상고를 기각해 무기징역을 확정했습니다."
+        ];
+        for (const row of [...(linked.timeline || []), ...(linked.trialRecord?.hearings || [])]) {
+          if (row.date === "2022-09-14") row.note = "스토킹 등 사건의 제1심 재판 중 보복살인 발생";
+        }
+        if (linked.meaning) linked.meaning.assessment = linked.processStage === "confirmed"
+          ? "비호는 신고 이후 재판이 진행되는 동안 피해자의 안전과 개인정보를 지키기 위해 관계 기관과 사업주가 어떤 조치를 취했는지 점검할 것을 촉구합니다." : null;
+      }
       // 원자료의 확정 보도일 오기를 바로잡는다. 원자료 정정 후 자동으로 적용을 중단한다.
       state.cases.forEach(function (record) {
         if (record.id !== "hk2024-01-04" || record.caseNumber !== 29 ||
