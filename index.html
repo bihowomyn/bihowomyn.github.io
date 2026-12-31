@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261230-12">
+  <link rel="stylesheet" href="styles.css?v=20261231-01">
 </head>
 <body>
   <a class="skip-link" href="#archive">사건 아카이브로 건너뛰기</a>
@@ -40,7 +40,7 @@
         <img class="brand-logo" src="assets/biho-logo.png" alt="" width="34" height="34" decoding="async">
         <span class="brand-name">비호 <span class="brand-hanja">庇護</span></span>
       </a>
-      <nav class="desk" aria-label="주요 메뉴"><a href="#top">홈</a><a href="#schedule">재판 일정</a></nav><div class="header-tools">
+      <nav class="desk" aria-label="주요 메뉴"><a href="#top">홈</a><a href="#schedule">재판 일정</a><a href="#actions">연대행동</a></nav><div class="header-tools">
         <div class="theme-switch" role="group" aria-label="화면 색상">
           <button type="button" class="theme-btn" data-theme-pref-btn="auto" aria-pressed="true">자동</button>
           <button type="button" class="theme-btn" data-theme-pref-btn="light" aria-pressed="false">밝게</button>
@@ -66,15 +66,16 @@
       <li><a href="#top" data-menu-link>홈</a></li>
       <li><a href="#schedule" data-menu-link>다가오는 재판</a></li>
       <li><a href="#recent" data-menu-link>최근 확인한 사건</a></li>
-      <li><a href="#archive" data-menu-link>사건 아카이브 <span class="menu-count">102건</span></a></li>
+      <li><a href="#archive" data-menu-link>사건 아카이브 <span class="menu-count">440건</span></a></li>
       <li><a href="#solidarity" data-menu-link>비호 연대 기록 <span class="menu-count">98건</span></a></li>
+      <li><a href="#actions" data-menu-link>연대행동 <span class="menu-count">15건</span></a></li>
       
       <li><a href="#policy" data-menu-link>새로 발의된 법안 <span class="menu-count">11건</span></a></li>
       <li><a href="./research/index.html" data-menu-link>연구·자료</a></li>
       <li><a href="#about" data-menu-link>기록 기준과 문의 방법</a></li>
     </ul>
     <div class="menu-foot">
-      <p>마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 22:08</time></p>
+      <p>마지막 업데이트 <time data-updated-datetime datetime="2026-12-31">2026. 12. 31.(목) 06:40</time></p>
       <p><a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
     </div>
   </nav>
@@ -113,7 +114,7 @@
         <h2 class="section-title" id="recent-title">최근 확인한 사건</h2>
         </div>
       <ul class="recent-list" id="recent-list"></ul>
-    </section><nav class="side-links" aria-label="자료 바로가기"><a href="#archive">사건 아카이브 <span id="side-total"></span></a><a href="#policy">법안과 정책 동향 <span>↗</span></a></nav><p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 22:08</time></p>
+    </section><nav class="side-links" aria-label="자료 바로가기"><a href="#archive">사건 아카이브 <span id="side-total"></span></a><a href="#actions">연대행동 <span id="side-actions-total"></span></a><a href="#policy">법안과 정책 동향 <span>↗</span></a></nav><p class="hero-updated">마지막 업데이트 <time data-updated-datetime datetime="2026-12-31">2026. 12. 31.(목) 06:40</time></p>
 
       </aside>
 <section class="section" id="archive" aria-labelledby="archive-title">
@@ -123,9 +124,9 @@
       </div>
 
       <div class="type-tabs" id="type-tabs" role="group" aria-label="사건 구분">
-        <button type="button" class="type-tab is-active" data-type-filter="all" aria-pressed="true">전체 <span class="tab-count" data-type-count="all">102</span></button>
-        <button type="button" class="type-tab" data-type-filter="criminal" aria-pressed="false">형사 <span class="tab-count" data-type-count="criminal">95</span></button>
-        <button type="button" class="type-tab" data-type-filter="survivor" aria-pressed="false">생존자 형사화 <span class="tab-count" data-type-count="survivor">4</span></button>
+        <button type="button" class="type-tab is-active" data-type-filter="all" aria-pressed="true">전체 <span class="tab-count" data-type-count="all">440</span></button>
+        <button type="button" class="type-tab" data-type-filter="criminal" aria-pressed="false">형사 <span class="tab-count" data-type-count="criminal">432</span></button>
+        <button type="button" class="type-tab" data-type-filter="survivor" aria-pressed="false">생존자 형사화 <span class="tab-count" data-type-count="survivor">5</span></button>
         <button type="button" class="type-tab" data-type-filter="civil" aria-pressed="false">민사 <span class="tab-count" data-type-count="civil">3</span></button>
       </div>
 
@@ -210,6 +211,22 @@
       </div>
       <p class="result-line" id="sol-result-line" role="status" aria-live="polite">비호 연대 기록을 불러오는 중…</p>
       <div class="sol-list" id="sol-list"></div>
+    </section>
+
+    <!-- ⑤-2 연대행동 (비호 연대 기록과 별개 목록) -->
+    <section class="section" id="actions" aria-labelledby="actions-title">
+      <div class="section-head">
+        <h2 class="section-title" id="actions-title">연대행동</h2>
+        <span class="section-count" id="actions-total-count">15건</span>
+      </div>
+      <p class="lead-text" id="actions-lead">진행 중인 탄원·서명·연서명과 국회 국민동의청원을 모았습니다. 비호 연대 기록과는 별개의 목록입니다.</p>
+      <div class="filter-block">
+        <p class="filter-label">구분</p>
+        <div class="chip-row" id="action-kind-chips" role="group" aria-label="연대행동 구분 필터"></div>
+      </div>
+      <p class="result-line" id="actions-result-line" role="status" aria-live="polite">연대행동을 불러오는 중…</p>
+      <div class="action-list" id="action-list"></div>
+      <p class="helper" id="actions-footnote">소리내봄(sorinaebom.kr) 참고 · 마감일은 주최 측 공지 기준</p>
     </section>
 
     <!-- ⑦ 정책·법안 -->
@@ -321,7 +338,7 @@
           <p class="helper">호남에 사는 여성주의자 모임 · 성인지 관점 사법감시 · 피해생존자 연대</p>
         </div>
       </div>
-      <p class="helper">마지막 업데이트 <time data-updated-datetime datetime="2026-12-30">2026. 12. 30.(수) 22:08</time></p>
+      <p class="helper">마지막 업데이트 <time data-updated-datetime datetime="2026-12-31">2026. 12. 31.(목) 06:40</time></p>
       <p class="helper">제보·정정·비공개 문의 <a href="mailto:biho240816@gmail.com">biho240816@gmail.com</a></p>
       <p class="helper">© 2026 비호(庇護) : 비혼호남여성모임</p>
     </div>
@@ -345,6 +362,6 @@
   </nav>
 
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
-  <script src="app.js?v=20261230-12" defer></script>
+  <script src="app.js?v=20261231-01" defer></script>
 </body>
 </html>

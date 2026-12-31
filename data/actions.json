@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "title": "연대행동",
+    "lead": "진행 중인 탄원·서명·연서명과 국회 국민동의청원을 모았습니다. 비호 연대 기록과는 별개의 목록입니다.",
+    "updatedAt": "2026-12-31",
+    "updatedText": "2026. 12. 31.(목) 06:40",
+    "note": "소리내봄(sorinaebom.kr) 참고 · 마감일은 주최 측 공지 기준",
+    "counts": {
+      "total": 15,
+      "sign": 6,
+      "petition": 9
+    },
+    "kindLabels": {
+      "sign": "탄원·서명",
+      "petition": "국회청원"
+    }
+  },
+  "items": [
+    {
+      "id": "jang-yungi-2nd-appeal-petition",
+      "kind": "sign",
+      "title": "장윤기 2심 엄벌탄원서",
+      "summary": "전남광주에서 여성을 납치·성폭행 시도 후 살해하고 다른 여성을 살해하려 한 사건의 피고인 장윤기 2심 엄벌 탄원서. 1차 마감 2026. 12. 31., 2차 마감은 2심 선고 전까지.",
+      "organizer": "탄원서 폼(구글폼)",
+      "deadline": "2026-12-31",
+      "deadlineText": "1차 2026. 12. 31. 마감 · 2차 2심 선고 전",
+      "deadlineNote": "1차 마감 2026. 12. 31. · 2차 마감 2심 선고 전까지",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLScPL9gPg_Fpy39aVqzXWC5Yng6lx4aHgljuMnT5sNMlNeqTSg/viewform",
+      "relatedCases": [
+        336
+      ]
+    },
+    {
+      "id": "incheon-namdong-homeplus-petition",
+      "kind": "sign",
+      "title": "인천 남동구 홈플러스 푸드코트 사건 엄벌 요구 탄원 서명",
+      "summary": "인천 남동구 홈플러스 푸드코트에서 발생한 여성 대상 사건의 엄벌을 요구하는 탄원 서명.",
+      "organizer": "탄원서 폼(구글폼)",
+      "deadline": "2026-12-31",
+      "deadlineText": "~2026. 12. 31.",
+      "deadlineNote": "~2026. 12. 31.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSf-NX2M2wOtrHhoWRG8N_QN89omwDSjnIHLUrOYABwPIXSMMQ/viewform",
+      "relatedCases": []
+    },
+    {
+      "id": "ansan-pub-juvenile-laborer-petition",
+      "kind": "sign",
+      "title": "안산 주점 청소년 노동자 준강간 사건 엄벌 탄원서",
+      "summary": "안산의 주점에서 일하던 청소년 노동자를 준강간한 사건의 엄벌을 요구하는 탄원서.",
+      "organizer": "탄원서 폼(구글폼)",
+      "deadline": "2026-12-31",
+      "deadlineText": "~2026. 12. 31.",
+      "deadlineNote": "~2026. 12. 31.",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdAZM-mZBWFd7vlfXnIEESbTwo5XfVO4i2zHUntwih4Mv6PMg/viewform",
+      "relatedCases": [
+        275
+      ]
+    },
+    {
+      "id": "gunsan-relationship-violence-letter-project",
+      "kind": "sign",
+      "title": "군산 교제폭력 정당방위 사건 생존자 연대의 편지 프로젝트",
+      "summary": "군산 교제폭력 정당방위 사건 생존자에게 연대의 편지를 보내는 프로젝트. 폼 안내에 따라 월 1회 우편으로 전달됩니다.",
+      "organizer": "연대의 편지 프로젝트(구글폼)",
+      "deadline": "2026-12-31",
+      "deadlineText": "~2026. 12. 31. (소리내봄 표기)",
+      "deadlineNote": "소리내봄 표기 ~2026. 12. 31. · 폼 본문 월 1회 우편 전달",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdKZgtPUFQdb0KvdiidNw4ZfBX7ywSTkc7WFLW25EfGJJPw0Q/viewform",
+      "relatedCases": [
+        75
+      ]
+    },
+    {
+      "id": "changwon-survivor-solidarity-petition",
+      "kind": "sign",
+      "title": "경남 창원 성폭력 생존자 ‘보복성 고소’(인용) 피해자 연대·선처 탄원",
+      "summary": "여성의당이 모집하는 선처 탄원서. 과거 성폭력 사건의 상대 남성 측 고소로 스토킹 재판을 받는 생존자의 선처를 구합니다. ‘보복성 고소’는 여성의당의 표현(인용)입니다.",
+      "organizer": "여성의당",
+      "deadline": "2026-12-31",
+      "deadlineText": "여성의당 12/25 공지 ‘올해 안(~12/31)’ · 소리내봄 ‘~2027. 1. 31.’",
+      "deadlineNote": "여성의당 12/25 공지 ‘올해 안(~12/31)’ · 소리내봄 ‘~2027. 1. 31.’",
+      "url": "https://forms.gle/bmR6sSTTNRe4tPVT8",
+      "relatedCases": [
+        133
+      ]
+    },
+    {
+      "id": "may18-yeolmae-state-violence-joint-signature",
+      "kind": "sign",
+      "title": "5·18 계엄군 국가성폭력 ‘열매’ 국가배상 연서명",
+      "summary": "5·18 민주화운동 당시 계엄군·수사관의 국가성폭력 피해자 ‘열매’ 국가배상 소송을 지지하는 연서명.",
+      "organizer": "연서명 폼(구글폼)",
+      "deadline": "2027-01-17",
+      "deadlineText": "~2027. 1. 17.(일) 자정",
+      "deadlineNote": "~2027. 1. 17.(일) 자정",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSfqaDvCj-BQY_Mde1iW-lCWxCTp3ZZaeiIp60h2a1DBljMTVg/viewform",
+      "relatedCases": [
+        2
+      ]
+    },
+    {
+      "id": "petition-news-images-titles",
+      "title": "뉴스의 허위·오인 유발 참고 이미지와 성별 편향적 제목 표기 개선에 관한 청원",
+      "deadline": "2026-12-31",
+      "deadlineText": "~2026. 12. 31.",
+      "deadlineNote": "~2026. 12. 31.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5D48FF05E77E4FE7E064ECE7A7064E8B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-minor-digital-sex-crime",
+      "title": "미성년자 디지털 성범죄 피해자의 반복 피해 방지와 실질적인 수사·보호 대책 마련 촉구에 관한 청원",
+      "deadline": "2026-12-31",
+      "deadlineText": "~2026. 12. 31.",
+      "deadlineNote": "~2026. 12. 31.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CB1AC76EF8734EDE064B49691C6967B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-true-statement-defamation",
+      "title": "진실을 알린 피해자가 처벌받지 않도록 사실적시 명예훼손죄 폐지 및 공익적 피해사실 공유 보호를 위한 「형법」 개정에 관한 청원",
+      "deadline": "2027-01-07",
+      "deadlineText": "~2027. 1. 7.",
+      "deadlineNote": "~2027. 1. 7.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CB1BCB0AE660619E064ECE7A7064E8B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-violent-criminal-permanent-isolation",
+      "title": "흉악범 영구 격리와 엄정한 수형 환경 마련을 위한 형사·교정제도 개편에 관한 청원",
+      "deadline": "2027-01-07",
+      "deadlineText": "~2027. 1. 7.",
+      "deadlineNote": "~2027. 1. 7.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CB1BAA48377044FE064ECE7A7064E8B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-misogyny-crime-legal-definition",
+      "title": "여성혐오 범죄의 독립적 법적 정의 신설 및 제도적 대응 체계 마련에 관한 청원",
+      "deadline": "2027-01-07",
+      "deadlineText": "~2027. 1. 7.",
+      "deadlineNote": "~2027. 1. 7.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CB1E2E586EA546DE064B49691C6967B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-culture-artist-work-criteria",
+      "title": "성범죄 문제가 제기된 문화예술인의 작품 및 콘텐츠 활용 기준 마련과 피해자 보호를 위한 입법 촉구에 관한 청원",
+      "deadline": "2027-01-14",
+      "deadlineText": "~2027. 1. 14.",
+      "deadlineNote": "~2027. 1. 14.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CC8501F4B82221EE064ECE7A7064E8B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-suspect-identity-disclosure",
+      "title": "피의자 신상공개 개정 요청에 관한 청원",
+      "deadline": "2027-01-17",
+      "deadlineText": "~2027. 1. 17.",
+      "deadlineNote": "~2027. 1. 17.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5E308EBBF4C71C68E064ECE7A7064E8B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-subcontract-harassment-gap",
+      "title": "원하청 간 성희롱·성폭력 및 직장 내 괴롭힘 사각지대 해소와 외국계·대기업 원청 책임 강화를 위한 「남녀고용평등법」·「근로기준법」 등 개정에 관한 청원",
+      "deadline": "2027-01-17",
+      "deadlineText": "~2027. 1. 17.",
+      "deadlineNote": "~2027. 1. 17.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CB3F592A22F565DE064B49691C6967B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    },
+    {
+      "id": "petition-self-defense-criteria",
+      "title": "정당방위 판단 기준 명문화를 위한 「형법」 개정에 관한 청원",
+      "deadline": "2027-01-17",
+      "deadlineText": "~2027. 1. 17.",
+      "deadlineNote": "~2027. 1. 17.",
+      "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CBD5E4F7BED016FE064ECE7A7064E8B",
+      "kind": "petition",
+      "organizer": "국회 국민동의청원",
+      "summary": "국회 국민동의청원 — 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다."
+    }
+  ]
+}

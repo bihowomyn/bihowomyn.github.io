@@ -1,8 +1,8 @@
 /* ==========================================================================
    비호 庇護 사법감시 아카이브
-   data/cases.json(사건 102건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 11건)을
-   읽어 첫 화면 · 사건 카드 · 비호 연대 기록 · 정책·법안을 그립니다.
-   데이터 기준: 102건 병합 반영 (2026-12-30, 공개 7fc4cf5 기준) · '수사 종결' 단계 신설
+   data/cases.json(사건 440건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 11건) ·
+   data/actions.json(연대행동 15건)을 읽어 첫 화면 · 사건 카드 · 비호 연대 기록 · 연대행동 · 정책·법안을 그립니다.
+   데이터 기준: 440건 병합 반영 (2026-12-31) · 가해자 성별(perpetratorGender) 통계 · 연대행동 신설
    ========================================================================== */
 (function () {
   "use strict";
@@ -45,6 +45,8 @@
     meta: {},
     solidarity: null,
     policy: null,
+    actions: null,
+    actionKind: "all",
     f: { type: "all", stage: "all", crime: [], region: "all", year: "all", relation: "all", query: "", sort: "latest" },
     sol: { type: "all", year: "all", query: "", caseNum: null },
     policyKind: "all",
@@ -1226,6 +1228,82 @@
     $("#solidarity-total-count").textContent = all.length + "건";
     renderSolidarityChips();
   }
+  /* ---------- 연대행동 15건 (탄원·서명 6 · 국회청원 9) ---------- */
+  var ACTION_KIND_ORDER = ["all", "sign", "petition"];
+  function actionKindLabel(key) {
+    var m = (state.actions && state.actions.meta && state.actions.meta.kindLabels) || {};
+    if (key === "all") return "전체";
+    return m[key] || key;
+  }
+  function ddayOf(iso) {
+    if (!iso) return null;
+    var diff = daysFrom(iso);
+    if (diff === null) return null;
+    return diff;
+  }
+  function ddayText(diff) {
+    if (diff === null) return "";
+    if (diff > 0) return "D-" + diff;
+    if (diff === 0) return "오늘 마감";
+    return "마감 " + Math.abs(diff) + "일 지남";
+  }
+  function renderActionChips() {
+    var items = state.actions.items || [];
+    var counts = { all: items.length, sign: 0, petition: 0 };
+    items.forEach(function (it) { if (counts[it.kind] !== undefined) counts[it.kind] += 1; });
+    var row = $("#action-kind-chips");
+    if (!row) return;
+    row.replaceChildren();
+    ACTION_KIND_ORDER.forEach(function (k) {
+      if (k !== "all" && !counts[k]) return;
+      row.appendChild(el("button", { type: "button", class: "chip", dataset: { actionKind: k }, "aria-pressed": state.actionKind === k ? "true" : "false" },
+        el("span", { text: actionKindLabel(k) }), el("span", { class: "chip-count", text: String(counts[k] || 0) })));
+    });
+  }
+  function renderActions() {
+    if (!state.actions) return;
+    var meta = state.actions.meta || {};
+    var all = state.actions.items || [];
+    if ($("#actions-lead") && meta.lead) $("#actions-lead").textContent = meta.lead;
+    if ($("#actions-footnote") && meta.note) $("#actions-footnote").textContent = meta.note;
+    if ($("#actions-total-count")) $("#actions-total-count").textContent = all.length + "건";
+    if ($("#side-actions-total")) $("#side-actions-total").textContent = "전체 " + all.length + "건 →";
+    var list = all.filter(function (it) { return state.actionKind === "all" || it.kind === state.actionKind; });
+    list = list.slice().sort(function (a, b) {
+      var da = a.deadline || "9999-12-31", db = b.deadline || "9999-12-31";
+      if (da !== db) return da.localeCompare(db);
+      return a.kind === b.kind ? 0 : (a.kind === "sign" ? -1 : 1);
+    });
+    var box = $("#action-list");
+    if (!box) return;
+    box.replaceChildren();
+    list.forEach(function (it) {
+      var diff = ddayOf(it.deadline);
+      // 마감 임박(5일 이내)만 D-day 배지를 강조합니다.
+      var cls = "act-dday" + (diff !== null && diff <= 5 ? " is-soon" : "") + (diff !== null && diff < 0 ? " is-past" : "");
+      var head = el("div", { class: "act-head" },
+        el("span", { class: "act-kind act-kind--" + (it.kind || "sign"), text: actionKindLabel(it.kind) }),
+        diff !== null ? el("span", { class: cls, text: ddayText(diff) }) : null,
+        el("span", { class: "act-deadline", text: it.deadlineText || "" })
+      );
+      var title = el("h3", { class: "act-title" }, el("a", { href: it.url, target: "_blank", rel: "noopener noreferrer", text: it.title + " ↗" }));
+      var foot = el("div", { class: "act-foot" });
+      if (it.organizer) foot.appendChild(el("span", { class: "act-organizer", text: "주최 · " + it.organizer }));
+      (it.relatedCases || []).forEach(function (n) {
+        foot.appendChild(el("button", { type: "button", class: "sol-case-btn", dataset: { caseJump: String(n) }, "aria-label": "#" + pad2(n) + " 사건 카드로 이동", text: "관련 사건 #" + pad2(n) }));
+      });
+      box.appendChild(el("article", { class: "action-item", id: "action-" + it.id },
+        head, title,
+        it.summary ? el("p", { class: "act-summary", text: it.summary }) : null,
+        it.deadlineNote && it.deadlineNote !== it.deadlineText ? el("p", { class: "act-note", text: "마감 안내 · " + it.deadlineNote }) : null,
+        foot
+      ));
+    });
+    var line = $("#actions-result-line");
+    if (line) line.textContent = list.length ? (list.length + "건") + (state.actionKind !== "all" ? " · " + actionKindLabel(state.actionKind) : "") : "조건에 맞는 연대행동이 없어요.";
+    renderActionChips();
+  }
+
   /* ---------- 정책·법안 11건 ---------- */
   var POLICY_KIND_LABEL = { legis: "새로 발의된 법안", admin: "행정·시행·회의", recommend: "개선 권고" };
   function renderPolicyChips() {
@@ -1549,6 +1627,13 @@
       state.sol.year = btn.dataset.solYear; renderSolidarity();
     });
 
+    /* 연대행동 필터 */
+    var aRow = $("#action-kind-chips");
+    if (aRow) aRow.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-action-kind]"); if (!btn) return;
+      state.actionKind = btn.dataset.actionKind; renderActions();
+    });
+
     /* 정책·법안 검색·필터 */
     var pInput = $("#policy-search");
     pInput.addEventListener("input", function () { state.policyQuery = pInput.value; renderPolicy(); });
@@ -1571,7 +1656,8 @@
     return Promise.all([
       fetch("data/cases.json").then(function (r) { if (!r.ok) throw new Error("cases.json " + r.status); return r.json(); }),
       fetch("data/solidarity.json").then(function (r) { if (!r.ok) throw new Error("solidarity.json " + r.status); return r.json(); }),
-      fetch("data/policy.json").then(function (r) { if (!r.ok) throw new Error("policy.json " + r.status); return r.json(); })
+      fetch("data/policy.json").then(function (r) { if (!r.ok) throw new Error("policy.json " + r.status); return r.json(); }),
+      fetch("data/actions.json").then(function (r) { if (!r.ok) throw new Error("actions.json " + r.status); return r.json(); })
     ]);
   }
   function start() {
@@ -1579,11 +1665,12 @@
     applyTheme(currentPref(), false);
     bindEvents();
     loadData().then(function (res) {
-      var casesData = res[0], solData = res[1], polData = res[2];
+      var casesData = res[0], solData = res[1], polData = res[2], actData = res[3];
       state.cases = casesData.cases || [];
       state.meta = casesData.meta || {};
       state.solidarity = solData;
       state.policy = polData;
+      state.actions = actData;
 
       /* 마지막 업데이트 표기 (공개 데이터의 meta.updatedText 그대로) */
       if (state.meta.updatedText) {
@@ -1600,6 +1687,7 @@
       renderRecent();
       renderArchive();
       renderSolidarity();
+      renderActions();
 
       renderPolicy();
       updateActiveTab();
@@ -1609,10 +1697,11 @@
         var view = new URLSearchParams(location.search).get("view");
         if (view === "solidarity") document.getElementById("solidarity").scrollIntoView();
         else if (view === "policy") document.getElementById("policy").scrollIntoView();
+        else if (view === "actions") document.getElementById("actions").scrollIntoView();
       } catch (e) { /* 무시 */ }
 
       var live = $("#live-status");
-      if (live) live.textContent = "사건 " + state.cases.length + "건 · 비호 연대 기록 " + state.solidarity.items.length + "건을 불러왔습니다.";
+      if (live) live.textContent = "사건 " + state.cases.length + "건 · 비호 연대 기록 " + state.solidarity.items.length + "건 · 연대행동 " + ((state.actions && state.actions.items && state.actions.items.length) || 0) + "건을 불러왔습니다.";
       document.documentElement.setAttribute("data-loaded", "1");
       /* #case-NN 해시로 들어온 경우 해당 사건 카드로 이동 */
       handleCaseHash();
