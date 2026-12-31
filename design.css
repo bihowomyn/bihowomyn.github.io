@@ -45,7 +45,7 @@ html[data-night] body .metric-bars button{background:#24272b!important}
 html[data-night] body .metric-bars button.is-active{background:#473123!important}
 html[data-night] body .brand-logo{background:#fff;border-radius:50%}
 .quick a{display:grid;place-items:center;font-size:15px;font-weight:700;padding:0 18px;border:1px solid var(--rule);border-radius:24px;background:var(--sheet);color:var(--fg);min-height:44px}
-.quick a:hover{text-decoration:underline}
+.quick a:hover,.reports a:hover{text-decoration:underline}
 #upcoming-hearings .hearing-fold-summary{flex-wrap:wrap;gap:8px}
 @media(max-width:350px){.archive-search-row #search-input{padding-left:32px;padding-right:30px}.search-icon{left:8px}}
 .home-updates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;align-items:start}
