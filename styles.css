@@ -4014,6 +4014,52 @@ details[open] > .fold-summary .fold-chev { transform: rotate(180deg); }
 .hb-kind.is-checking { background: #fff; color: var(--brand-deep-hover); border: 1px dashed var(--brand-deep); }
 .hb-kind.is-unknown { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-strong); }
 .hb-date--unknown { color: var(--text-secondary); font-size: 11.5px; }
+/* 결과 미확인 — 여러 지난 기일을 묶은 한 줄(요약문은 줄바꿈으로 전부 보이게) · 다음 기일이 잡힌 사건의 지난 공판 접힘 그룹 */
+.hb-court--multi { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.4; word-break: keep-all; }
+.hb-past-fold { margin-top: 6px; border-top: 1px dashed var(--border); }
+.hb-past-fold > summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 4px 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+.hb-past-fold > summary:hover { color: var(--brand-deep-hover); }
+.hb-past-fold > summary::before { content: "\25B8"; flex: none; font-size: 11px; color: var(--brand-deep); }
+.hb-past-fold[open] > summary::before { content: "\25BE"; }
+.hb-past-fold > summary:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 1px; border-radius: 8px; }
+.hb-past-fold-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.hb-past-fold-note {
+  margin: 0 4px 6px;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .hb-kind.is-checking { white-space: nowrap; }
+}
 
 /* 새 기일 행은 오른쪽 화살표 없이 5칸(데스크톱) / 3칸(모바일) 배치 */
 .hb-item { grid-template-columns: 138px 60px 34px minmax(0, 1fr) minmax(0, 186px); }

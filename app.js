@@ -333,12 +333,19 @@
     return shortenCourt(name);
   }
 
-  /* 기일 보드 장소: 공개 데이터에 구체 법정 호수 표기가 있으면 그대로 쓰고(현재 데이터에는 없음 —
-     법정 호실 비노출 원칙), 없으면 확인된 법원·재판부명만 보여 주고 "법정 미확인"을 덧붙입니다(호수를 지어내지 않음). */
+  /* 기일 보드 장소: 공개 데이터에 구체 법정 호수 표기가 있으면 그대로 쓰고(2026-12-27 승인 6건 +
+     2026-12-30 승인 2건(#58 318호·#59 230호)만 호수를 적음 — 그 밖은 법정 호실 비노출 원칙).
+     호수 없는 place는 법원·재판부명으로만 쓰되, note·재판 기록에서 추린 법원명이 짧고 멀쩡하면
+     그 표시를 그대로 두고 note 문장이 통째로 들어가는 경우(#45)에만 place를 씁니다(호수를 지어내지 않음). */
   function boardCourtInfo(c, note, place) {
     var p = String(place || "").trim();
     if (p && /\d+\s*호/.test(p)) return { text: p.replace(/\s+/g, " "), hasPlace: true };
-    return { text: boardCourtName(c, note), hasPlace: false };
+    var fallback = boardCourtName(c, note);
+    if (p) {
+      var pName = shortenCourt(p.replace(/\s*법정\s*$/, ""));
+      if (pName && (!fallback || fallback.length > 18 || /—/.test(fallback))) return { text: pName, hasPlace: false };
+    }
+    return { text: fallback, hasPlace: false };
   }
 
   function boardKindLabel(kind, c) {
@@ -426,7 +433,14 @@
     if (/공판/.test(s)) return "공판";
     if (/변론/.test(s)) return "변론";
     if (/심문/.test(s)) return "심문";
+    if (/재판/.test(s)) return "재판";
     return "기일";
+  }
+
+  function shortMonthDay(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length < 3) return String(iso || "");
+    return Number(p[1]) + ". " + Number(p[2]) + ".";
   }
 
   /* 같은 날짜 안 시간 정렬용 — 본문 날짜 표기(dateText)에 적힌 시:분을 분 단위로 바꿉니다.
@@ -457,15 +471,21 @@
       return (Number(a.c.caseNumber) || 0) - (Number(b.c.caseNumber) || 0);
     });
 
-    var past = [];
+    /* 결과 미확인 — 같은 사건의 지난 미확인 기일이 여러 개여도 사건당 1행으로 묶습니다.
+       다음 기일이 이미 잡힌 사건의 지난 공판은 접힌 그룹(pastFolded)으로 따로 둡니다. */
+    var pastAll = [];
     state.cases.forEach(function (c) {
-      pastUnconfirmedOf(c).forEach(function (t) { past.push({ c: c, t: t }); });
+      var items = pastUnconfirmedOf(c);
+      if (!items.length) return;
+      pastAll.push({ c: c, items: items, latest: items[0], upcoming: upcomingHearingOf(c) });
     });
-    past.sort(function (a, b) {
-      var byDate = String(b.t.date).localeCompare(String(a.t.date));
+    pastAll.sort(function (a, b) {
+      var byDate = String(b.latest.date).localeCompare(String(a.latest.date));
       if (byDate !== 0) return byDate;
       return (Number(b.c.caseNumber) || 0) - (Number(a.c.caseNumber) || 0);
     });
+    var past = pastAll.filter(function (g) { return !g.upcoming; });
+    var pastFolded = pastAll.filter(function (g) { return !!g.upcoming; });
 
     var unknown = state.cases.filter(function (c) {
       if (caseType(c) !== "criminal" || c.processStage !== "trial") return false;
@@ -474,7 +494,7 @@
       return true;
     }).sort(function (a, b) { return (Number(b.caseNumber) || 0) - (Number(a.caseNumber) || 0); });
 
-    return { upcoming: upcoming, past: past, unknown: unknown };
+    return { upcoming: upcoming, past: past, pastFolded: pastFolded, pastCount: pastAll.length, unknown: unknown };
   }
 
   function buildUpcomingRow(item) {
@@ -510,16 +530,33 @@
     return el("li", { class: "hb-row" }, main, icsBtn);
   }
 
-  function buildPastRow(item) {
-    var c = item.c, t = item.t;
+  /* 지난 미확인 기일 묶음의 요약 문구 — 1건이면 기존 문구, 2건 이상이면 한 줄 묶음 요약 */
+  function pastGroupSummary(group) {
+    var items = group.items;
+    if (items.length === 1) {
+      var only = items[0];
+      return [only.label || "기일", only.stateText || "결과 미확인"].filter(Boolean).join(" · ");
+    }
+    var chrono = items.slice().reverse();
+    return "지난 기일 " + items.length + "회 · " + chrono.map(function (t) {
+      return pastKindLabel(t.label) + " " + shortMonthDay(t.date);
+    }).join(" · ") + "(모두 결과 미확인)";
+  }
+
+  function buildPastRow(group) {
+    var c = group.c, items = group.items, t = group.latest;
     var num = Number(c.caseNumber) || 0;
     var kindLabel = pastKindLabel(t.label);
     var time = boardTimeFrom(t.dateText);
-    var sub = [t.label || "기일", t.stateText || "결과 미확인"].filter(Boolean).join(" · ");
+    var sub = pastGroupSummary(group);
+    var multi = items.length > 1;
+    var aria = multi
+      ? boardDateText(t.date) + " " + kindLabel + " " + hbNumText(c) + " — " + c.title + " · 지난 기일 " + items.length + "회(" + items.slice().reverse().map(function (x) { return pastKindLabel(x.label) + " " + shortMonthDay(x.date); }).join(" · ") + ") · 모두 결과 미확인 · 카드로 이동"
+      : boardDateText(t.date) + " " + (t.label || "기일") + " " + hbNumText(c) + " — " + c.title + " · 기일 경과 · 결과 미확인 · 카드로 이동";
     var main = el("button", {
       type: "button", class: "hb-item", "data-case-number": String(num),
-      title: t.note || sub,
-      "aria-label": boardDateText(t.date) + " " + (t.label || "기일") + " " + hbNumText(c) + " — " + c.title + " · 기일 경과 · 결과 미확인 · 카드로 이동"
+      title: multi ? items.map(function (x) { return boardDateText(x.date) + " " + (x.label || "기일"); }).join(" · ") : (t.note || sub),
+      "aria-label": aria
     },
       el("span", { class: "hb-date" },
         el("time", { datetime: t.date, text: boardDateText(t.date) }),
@@ -528,19 +565,27 @@
       el("span", { class: "hb-kind is-checking", text: kindLabel }),
       el("span", { class: "hb-num", text: hbNumText(c) }),
       el("span", { class: "hb-name", text: boardCaseTitle(c) }),
-      el("span", { class: "hb-court", text: sub })
+      el("span", { class: "hb-court" + (multi ? " hb-court--multi" : ""), text: sub })
     );
     return el("li", { class: "hb-row hb-row--single" }, main);
   }
 
+  /* '기일 미정' 탭 안에서 '결과 미확인'(진행 중 절차의 결과가 아직 공개 보도로 확인되지 않음)을 배지로 구분 */
+  function isResultUnknownCase(c) {
+    return /결과 미확인/.test(String(c.stageLabel || ""));
+  }
+
   function buildUnknownRow(c) {
     var num = Number(c.caseNumber) || 0;
+    var resultUnknown = isResultUnknownCase(c);
     var main = el("button", {
       type: "button", class: "hb-item hb-unknown", "data-case-number": String(num),
-      "aria-label": hbNumText(c) + " — " + c.title + " · 기일 미정 · 카드로 이동"
+      "aria-label": hbNumText(c) + " — " + c.title + (resultUnknown ? " · 기일 미정 · 진행 결과 미확인 · 카드로 이동" : " · 기일 미정 · 카드로 이동")
     },
       el("span", { class: "hb-date hb-date--unknown", text: "기일 미정" }),
-      el("span", { class: "hb-kind is-unknown", text: "재판 중" }),
+      resultUnknown
+        ? el("span", { class: "hb-kind is-checking", text: "결과 미확인" })
+        : el("span", { class: "hb-kind is-unknown", text: "재판 중" }),
       el("span", { class: "hb-num", text: hbNumText(c) }),
       el("span", { class: "hb-name", text: boardCaseTitle(c) }),
       el("span", { class: "hb-court", text: c.stageLabel || "다음 기일 미확인" })
@@ -552,7 +597,7 @@
     if (!els.hearingBoard || !els.hearingBoardList) return;
     var data = scheduleData();
     state._hb = data;
-    var total = data.upcoming.length + data.past.length + data.unknown.length;
+    var total = data.upcoming.length + (data.pastCount || 0) + data.unknown.length;
     if (!total) {
       els.hearingBoard.hidden = true;
       return;
@@ -561,7 +606,8 @@
     var tabs = ["upcoming", "past", "unknown"];
     if (tabs.indexOf(state.hbTab) === -1) state.hbTab = "upcoming";
     ["upcoming", "past", "unknown"].forEach(function (k) {
-      $$('[data-hb-count="' + k + '"]').forEach(function (n) { n.textContent = String((data[k] || []).length); });
+      var cnt = k === "past" ? (data.pastCount || 0) : (data[k] || []).length;
+      $$('[data-hb-count="' + k + '"]').forEach(function (n) { n.textContent = String(cnt); });
       var tab = $('.hb-tab[data-hb-tab="' + k + '"]');
       if (tab) {
         var on = state.hbTab === k;
@@ -585,17 +631,29 @@
     /* 결과 미확인 */
     if (els.hbPanelPast) {
       els.hbPanelPast.replaceChildren();
-      els.hbPanelPast.appendChild(el("p", { class: "hb-subnote", text: "기일이 지났지만 결과·다음 기일이 공개 기록으로 확인되지 않은 재판 기일입니다." }));
+      els.hbPanelPast.appendChild(el("p", { class: "hb-subnote", text: "기일이 지났지만 결과·다음 기일이 공개 기록으로 확인되지 않은 재판 기일입니다. 같은 사건의 지난 기일은 한 줄로 묶어 보여 줍니다." }));
       var olPast = el("ol", { class: "hearing-board-list" });
-      if (!data.past.length) olPast.appendChild(el("li", { class: "hb-empty", text: "결과 미확인 기일이 없습니다." }));
-      else data.past.forEach(function (item) { olPast.appendChild(buildPastRow(item)); });
+      if (!data.past.length && !data.pastFolded.length) olPast.appendChild(el("li", { class: "hb-empty", text: "결과 미확인 기일이 없습니다." }));
+      else data.past.forEach(function (group) { olPast.appendChild(buildPastRow(group)); });
       els.hbPanelPast.appendChild(olPast);
+      if (data.pastFolded.length) {
+        var olFolded = el("ol", { class: "hearing-board-list" });
+        data.pastFolded.forEach(function (group) { olFolded.appendChild(buildPastRow(group)); });
+        els.hbPanelPast.appendChild(el("details", { class: "hb-past-fold" },
+          el("summary", null,
+            el("span", { text: "다음 기일이 잡힌 사건의 지난 공판" }),
+            el("span", { class: "hb-past-fold-count", text: data.pastFolded.length + "건" })
+          ),
+          el("p", { class: "hb-past-fold-note", text: "다음 기일이 이미 잡혀 있어 결과 확인 우선순위가 낮은 지난 공판입니다. 펼치면 지난 기일을 확인할 수 있습니다." }),
+          olFolded
+        ));
+      }
     }
 
     /* 기일 미정 */
     if (els.hbPanelUnknown) {
       els.hbPanelUnknown.replaceChildren();
-      els.hbPanelUnknown.appendChild(el("p", { class: "hb-subnote", text: "재판 중이지만 다음 기일이 공개 기록으로 아직 확인되지 않은 사건입니다." }));
+      els.hbPanelUnknown.appendChild(el("p", { class: "hb-subnote", text: "재판 중이지만 다음 기일이 공개 기록으로 아직 확인되지 않은 사건입니다. ‘결과 미확인’ 배지는 진행 중인 절차의 결과가 공개 보도로 확인되지 않은 사건을 뜻합니다." }));
       var olUnknown = el("ol", { class: "hearing-board-list" });
       if (!data.unknown.length) olUnknown.appendChild(el("li", { class: "hb-empty", text: "기일 미정 사건이 없습니다." }));
       else data.unknown.forEach(function (c) { olUnknown.appendChild(buildUnknownRow(c)); });
@@ -2857,12 +2915,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261230-6", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261230-7", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261230-6", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261230-7", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
