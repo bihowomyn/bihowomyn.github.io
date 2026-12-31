@@ -3181,9 +3181,9 @@ i { font-style: normal; }
 
 
 /* ==========================================================================
-   2026-12-25 아카이브 확장 1차분 — 판결의 의미 · 창립 이전 사건 아카이빙
+   2026-12-25 아카이브 확장 1차분 — 판결의 의미 · 주요 사건 아카이빙
    ① 선고 완료 18건 [비호 해설·의견] — 판결의 의미 박스 (비호 연대 · 요구 / 판결 평가 · 남은 과제)
-   ② 연대 기록 탭 — 비호 직접 연대 96건 집계 + 창립 이전 사건 아카이빙 목록
+   ② 연대 기록 탭 — 비호 직접 연대 96건 집계 + 주요 사건 아카이빙 목록
    ========================================================================== */
 
 /* ① 판결의 의미 — 사실 영역과 분리된 의견 박스 (회색 좌측 바 + 점선 테두리) */
@@ -3208,7 +3208,7 @@ i { font-style: normal; }
 .meaning-part--assessment .meaning-part-label { background: var(--badge-sentenced-bg); color: var(--badge-sentenced-text); border-color: var(--badge-sentenced-border); }
 .meaning-text { font-size: 13.5px; line-height: 1.72; color: var(--text-primary); word-break: keep-all; overflow-wrap: anywhere; }
 
-/* ② 창립 이전 사건 아카이빙 섹션 */
+/* ② 주요 사건 아카이빙 섹션 (2026-12-30 연대 기록 탭에서 제거) */
 .pf-section {
   margin-top: 18px; padding: 16px 16px 17px; background: var(--surface);
   border: 1px solid var(--border); border-top: 3px solid var(--brand-orange);
@@ -3270,7 +3270,7 @@ i { font-style: normal; }
 }
 .pf-source-link:hover { background: var(--brand-tint); border-color: var(--brand-tint-border); color: var(--brand-deep-hover); }
 
-/* 창립 이전 아카이빙 9건 — 접었다 펴는 카드 */
+/* 주요 사건 아카이빙 9건 — 접었다 펴는 카드 (2026-12-30 사건 아카이브로 편입) */
 .pf-archive-head { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--border-strong); }
 .pf-archive-title { font-size: 15px; font-weight: 900; line-height: 1.45; letter-spacing: -0.01em; color: var(--text-primary); word-break: keep-all; }
 .pf-archive-count { margin-top: 3px; font-size: 12px; font-weight: 800; color: var(--brand-deep-hover); }

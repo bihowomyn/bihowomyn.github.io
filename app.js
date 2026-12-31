@@ -23,11 +23,11 @@
   STAGES.ongoing = { label: "진행 중" };
 
   /* [표시용] 접힌 카드 한 줄 요약만 간추린 문구 — 원문(c.stageLabel)·펼친 카드·data/cases.json 은 그대로 둡니다.
-     · #47: 같은 모양의 '증인신문(2026. …)' 이 두 번 반복되던 줄을 한 줄로 정리
-     · #50: #49('혐의 인정')와 나란히 '혐의 부인'이 줄 앞쪽에 바로 보이도록 */
+     · #36: 같은 모양의 '증인신문(2026. …)' 이 두 번 반복되던 줄을 한 줄로 정리
+     · #38: #48('혐의 인정')와 나란히 '혐의 부인'이 줄 앞쪽에 바로 보이도록 */
   var ONE_LINE_DISPLAY = {
-    "47": "1심 재판 중 · 증인신문(11.11·12.1)·피고인신문(12.22) 예정",
-    "50": "1심 재판 중 · 혐의 부인 · 첫 공판(2026. 9. 16.)"
+    "36": "1심 재판 중 · 증인신문(11.11·12.1)·피고인신문(12.22) 예정",
+    "38": "1심 재판 중 · 혐의 부인 · 첫 공판(2026. 9. 16.)"
   };
 
   var YEARS = ["2026", "2025", "2024", "pre2023", "unknown"];
@@ -232,7 +232,7 @@
   }
 
   /* [알짜 기능 2026-12-27] 재판 기일 성격의 타임라인 항목만 추립니다.
-     수사 단계 기록(#18 '구속영장 신청 방침' 등)은 재판 기일로 세지 않습니다. */
+     수사 단계 기록(#30 '구속영장 신청 방침' 등)은 재판 기일로 세지 않습니다. */
   function isHearingEvent(t) {
     if (!t || !t.date || !isHearingTimelineItem(t)) return false;
     if (["pending", "unconfirmed", "scheduled"].indexOf(t.state) === -1) return false;
@@ -253,7 +253,7 @@
   }
 
   /* 결과 미확인 기일 — 기일 날짜가 지났는데 결과·다음 기일이 공개 기록으로 확인되지 않은 재판 기록.
-     수사 중 사건(#18 등)은 제외하고, 실제 공판 기록이 있는 재판 단계 사건과 생존자 연대 사건(#13)만 셉니다. */
+     수사 중 사건(#30 등)은 제외하고, 실제 공판 기록이 있는 재판 단계 사건과 생존자 연대 사건(#24)만 셉니다. */
   function pastUnconfirmedOf(c) {
     var t = caseType(c);
     if (t === "criminal" && c.processStage === "investigation") return [];
@@ -1063,7 +1063,7 @@
      2026-12-25 시안: 상단 「판결의 의미」 박스 + 재판 기록 안 사법감시 관점(commentary)을
      이 한 곳으로 통합합니다. 공개된 사실 영역(타임라인·재판 기록)과 분리된 의견 섹션이며,
      법원의 공식 판단이 아님을 안내 줄로 밝힙니다.
-     - data["justiceView"].opinion 이 있으면 그것이 대표 의견(#21 운영진 문구),
+     - data["justiceView"].opinion 이 있으면 그것이 대표 의견(#34 운영진 문구),
        없으면 meaning.assessment(판결 평가 · 남은 과제)를 대표 의견으로 씁니다.
      - meaning.solidarity가 있으면 같은 섹션 안에 「비호 연대 · 요구」로 함께 표시합니다.
      - trialRecord.commentary 항목은 '함께 기록할 감시 지점'으로 아래에 붙입니다.
@@ -1174,7 +1174,7 @@
     var oneLine = null;
     var oneLineFull = null;
     if (shortOneLine && c.stageLabel) {
-      /* #47·#50: 접힌 카드에서는 간추린 문구, 펼치면 원문(c.stageLabel) 전체를 그대로 보여 줍니다. */
+      /* #36·#38: 접힌 카드에서는 간추린 문구, 펼치면 원문(c.stageLabel) 전체를 그대로 보여 줍니다. */
       oneLine = el("span", { class: "case-oneline case-oneline--short", text: shortOneLine });
       oneLineFull = el("span", { class: "case-oneline case-oneline--full", text: c.stageLabel });
     } else if (oneLineText) {
@@ -2857,12 +2857,12 @@
     window.addEventListener("hashchange", openReportGuideFromHash);
     openReportGuideFromHash();
 
-    var pCases = fetch("data/cases.json?v=20261230-4", { cache: "no-store" })
+    var pCases = fetch("data/cases.json?v=20261230-6", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       });
-    var pSolid = fetch("data/solidarity.json?v=20261230-4", { cache: "no-store" })
+    var pSolid = fetch("data/solidarity.json?v=20261230-6", { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
