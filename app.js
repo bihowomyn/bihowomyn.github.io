@@ -1,16 +1,16 @@
 /* ==========================================================================
    비호 庇護 사법감시 아카이브
-   data/cases.json(사건 64건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 11건)을
+   data/cases.json(사건 102건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 11건)을
    읽어 첫 화면 · 사건 카드 · 연대 기록 · 정책·법안을 그립니다.
-   데이터 기준: 공개 사이트 e6fa0f2 (2026-12-30 15:40) 그대로 복사 · 수정 없음
+   데이터 기준: 102건 병합 반영 (2026-12-30, 공개 7fc4cf5 기준) · '수사 종결' 단계 신설
    ========================================================================== */
 (function () {
   "use strict";
 
   var TYPE_LABEL = { criminal: "형사사건", civil: "민사", survivor: "생존자 연대" };
-  var CRIMINAL_STAGES = ["investigation", "trial", "sentenced", "confirmed"];
+  var CRIMINAL_STAGES = ["investigation", "closed", "trial", "sentenced", "confirmed"];
 
-  /* 승인된 형사절차 5단계 + 쉬운 설명 (자료에 '수사 종결' 단계 사건은 현재 0건) */
+  /* 승인된 형사절차 5단계 + 쉬운 설명 ('수사 종결' 단계 — 공소권 없음 종결 2건, 2026-12-30 신설) */
   var STAGE_DEFS = [
     { key: "investigation", label: "수사 중", desc: "경찰·검찰이 아직 사실을 확인하고 있어요." },
     { key: "closed", label: "수사 종결", desc: "수사가 끝나 기소 여부가 정해지는 단계예요." },
@@ -185,7 +185,7 @@
     var tlLabels = (c.timeline || []).map(function (x) { return x.label || ""; }).join(" ");
     if (t === "criminal") {
       var ps = c.processStage;
-      if (ps === "investigation") return "재판 전";
+      if (ps === "investigation" || ps === "closed") return "재판 전";
       if (ps === "confirmed") {
         if (/대법원|상고심/.test(st + " " + tlLabels)) return "상고심";
         if (/2심|항소심/.test(st + " " + tlLabels)) return "2심";
@@ -233,7 +233,7 @@
   /* 기일 보드 장소 — live e6fa0f2(2026-12-30 15:40)의 boardCourtInfo 규칙 그대로:
      공개 데이터에 구체 법정 호수 표기가 있으면 그대로 쓰고(승인된 호수만),
      호수 없는 place는 법원·재판부명으로만 쓰되 note·재판 기록에서 추린 법원명이 짧고 멀쩡하면
-     그 표시를 그대로 두고 note 문장이 통째로 들어가는 경우(#45)에만 place를 씁니다(호수를 지어내지 않음). */
+     그 표시를 그대로 두고 note 문장이 통째로 들어가는 경우(#80)에만 place를 씁니다(호수를 지어내지 않음). */
   function boardCourtName(c, note) {
     var tr = c.trialRecord || {};
     var name = (tr.court && tr.court.courtName) || "";
@@ -272,7 +272,7 @@
     return null;
   }
   function pastUnconfirmedOf(c) {
-    if (typeOf(c) === "criminal" && c.processStage === "investigation") return [];
+    if (typeOf(c) === "criminal" && (c.processStage === "investigation" || c.processStage === "closed")) return [];
     return (c.timeline || []).filter(isHearingEvent).filter(function (e) {
       return e.date < state.today && (e.state === "unconfirmed" || e.state === "pending");
     }).sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
@@ -1347,7 +1347,7 @@
   }
   /* URL 해시(#case-12)로 들어올 때도 같은 점프를 그대로 탑니다. */
   function handleCaseHash() {
-    var m = String(location.hash || "").match(/^#case-(\d{1,2})$/i);
+    var m = String(location.hash || "").match(/^#case-(\d{1,3})$/i);
     if (m) jumpToCase(m[1]);
   }
 
