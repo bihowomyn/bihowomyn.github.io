@@ -554,24 +554,6 @@
     var data = scheduleData();
     state._hb = data;
     var total = data.upcoming.length + data.past.length + data.unknown.length;
-    var preview = $("#hearing-preview"), previewList = $("#hearing-preview-list");
-    if (preview && previewList) {
-      preview.hidden = total === 0;
-      previewList.replaceChildren();
-      if (!data.upcoming.length) {
-        previewList.appendChild(el("li", { class: "hearing-preview-empty", text: "확인된 예정 기일이 없습니다." }));
-      } else data.upcoming.slice(0,3).forEach(function(item) {
-        var c = item.c, h = item.h;
-        var t = boardTimeFrom(h.dateText);
-        previewList.appendChild(el("li", null,
-          el("button", {type:"button", class:"hearing-preview-row", "data-preview-case": String(c.caseNumber)},
-            el("span", {class:"preview-date"}, el("time", {datetime:h.date,text:boardDateText(h.date)}),
-              el("span", {class:"preview-time",text:t || "시간 미확인"})),
-            el("span", {class:"preview-description"}, el("span",{class:"preview-title",text:c.title}),
-              el("span",{class:"preview-place",text:boardKindLabel(h.kind,c) + " · " + (h.court || "법원 미확인")})),
-            el("span", {class:"preview-arrow", "aria-hidden":"true", text:"›"}))));
-      });
-    }
     if (!total) {
       els.hearingBoard.hidden = true;
       return;
@@ -622,7 +604,7 @@
     }
 
     if (els.hearingBoardCount) {
-      els.hearingBoardCount.textContent = "예정 " + data.upcoming.length + " · 결과 미확인 " + data.past.length + " · 미정 " + data.unknown.length;
+      els.hearingBoardCount.textContent = "예정 " + data.upcoming.length + "건";
     }
   }
 
@@ -2694,15 +2676,6 @@
         jumpToCaseFromSolidarity(btn.dataset.caseJump);
       });
     }
-    var preview = $("#hearing-preview");
-    if (preview) {
-      preview.addEventListener("click", function(ev) {
-        var row = ev.target.closest("button[data-preview-case]");
-        if (row) jumpToCase(row.dataset.previewCase);
-        var link = ev.target.closest("a[href='#upcoming-hearings']");
-        if (link && els.hearingBoard) els.hearingBoard.open = true;
-      });
-    }
     var policySearch = $("#policy-search"), policyClear = $("#policy-search-clear");
     if (policySearch && policyClear) {
       policySearch.addEventListener("input", function() {
@@ -3023,7 +2996,7 @@
               var date = validSortDate(c.verifiedAt);
               var row = el("button",{type:"button"},el("time",{datetime:date,text:date.replace(/-/g,".")}),el("span",{text:c.title}));
               row.addEventListener("click",function(){jumpToCase(c.caseNumber);});
-              recent.appendChild(row);
+              $("#recent-items").appendChild(row);
               recent.hidden = false;
             });
         }

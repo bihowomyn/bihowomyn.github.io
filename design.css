@@ -7,16 +7,9 @@ body{background:var(--bg);color:var(--fg);padding-bottom:env(safe-area-inset-bot
 .hero-slim-desc{font-size:16px;line-height:1.7;word-break:keep-all}
 #search-input{font-size:16px;min-height:50px;background:var(--sheet);border:1px solid var(--border-strong);border-radius:14px}
 :focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
-.highlights{display:grid;gap:16px;margin:18px 0;grid-template-columns:1fr 1fr}
-.highlights>*{background:var(--sheet);border:1px solid var(--rule);border-radius:18px;padding:20px;margin:0;min-width:0;box-shadow:none}
-.highlights h2,#hearing-preview-title{font-size:20px;line-height:1.5;letter-spacing:-.04em;margin:0}
-.highlights h2:before{content:"";display:inline-block;background:#f96f08;width:4px;height:17px;border-radius:3px;margin-right:9px;vertical-align:-1px}
 #recent button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--rule);background:none;color:inherit;padding:10px 0;min-height:48px;font:inherit;font-size:15px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
-#recent h2{margin-bottom:10px}
 #recent time{color:var(--accent);font-size:14px;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
 #recent button:hover,.quick button:hover{color:var(--accent);text-decoration:underline}
-.highlights .preview-title{font-size:15px;line-height:1.55}
-.highlights .preview-place,.highlights .hearing-preview-note,.hero-updated{font-size:14px}
 .case-card .case-title{font-size:20px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .case-card .case-card-summary{padding:18px 24px}
 .case-card p,.fold-body p{line-height:1.75}
@@ -28,8 +21,6 @@ body{background:var(--bg);color:var(--fg);padding-bottom:env(safe-area-inset-bot
 #notice{margin:24px 0}
 .rh-global{flex-wrap:wrap}
 @media(max-width:800px){
-.highlights{grid-template-columns:1fr}
-.highlights>*{padding:16px}
 .header-inner .header-links{display:none}
 .header-inner .brand-name{font-size:14px;white-space:normal}
 .case-card .case-title{font-size:18px}
@@ -53,17 +44,33 @@ html[data-night] body .metric-bars .metric-bar-fill{background:#ffab70!important
 html[data-night] body .metric-bars button{background:#24272b!important}
 html[data-night] body .metric-bars button.is-active{background:#473123!important}
 html[data-night] body .brand-logo{background:#fff;border-radius:50%}
-@media(max-width:420px){.header-inner .brand-sub{display:none}.highlights .hearing-preview-head{flex-wrap:wrap}.highlights>*{padding:13px}.highlights h2,#hearing-preview-title{font-size:18px}}
 .quick a{display:grid;place-items:center;font-size:15px;font-weight:700;padding:0 18px;border:1px solid var(--rule);border-radius:24px;background:var(--sheet);color:var(--fg);min-height:44px}
 .quick a:hover{text-decoration:underline}
-.highlights>.schedule{background:none;border:0;padding:0}
-.schedule #hearing-preview,.schedule #upcoming-hearings{margin:0;background:var(--sheet);padding:18px;border:1px solid var(--rule);border-radius:18px;height:100%}
-.schedule #upcoming-hearings{padding:0}
-.schedule:has(details[open]) #hearing-preview,.schedule:has(#hearing-preview:not([hidden])) details:not([open]){display:none}
-.highlights:has(details[open]){grid-template-columns:minmax(0,1fr)}
 #upcoming-hearings .hearing-fold-summary{flex-wrap:wrap;gap:8px}
-.close-board{color:var(--accent);font-weight:700;font-size:14px}
-
-
-@media(max-width:800px){.quick{grid-template-columns:repeat(6,1fr)}.quick a,.quick button{font-size:13px;border:none;padding:0}.schedule #hearing-preview{padding:14px}}
 @media(max-width:350px){.archive-search-row #search-input{padding-left:32px;padding-right:30px}.search-icon{left:8px}}
+.home-updates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0;align-items:start}
+.home-updates .fold{margin:0;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;min-width:0}
+.home-updates:has(details[open]){grid-template-columns:minmax(0,1fr)}
+.home-updates .fold-summary{padding:12px 16px;min-height:52px;display:flex;align-items:center;gap:10px}
+.home-updates .fold-title{font-size:16px;font-weight:700;margin:0;flex:0 1 auto}
+.home-updates .fold-chev{margin-left:auto}
+.home-updates .hearing-board-count{font-size:14px;color:var(--accent)}
+#recent-items{padding:0 16px 8px}
+#recent-items button{color:var(--fg)}
+#recent-items button:hover{color:var(--accent)}
+@media(max-width:800px){
+.quick{grid-template-columns:repeat(6,1fr)}
+.quick a,.quick button{font-size:13px;border:none;padding:0}
+.home-updates{gap:6px;margin:10px 0}
+.home-updates .fold-summary{gap:4px;min-height:46px;padding:9px 8px}
+.home-updates .fold-title{font-size:14px}
+.home-updates .hearing-board-count{font-size:12px}
+.home-updates .hearing-board-dot{display:none}
+}
+@media(max-width:420px){.header-inner .brand-sub{display:none}}
+@media(min-width:801px){
+.home-updates:not(:has(details[open])):has(#solidarity:not([hidden])){grid-template-columns:1fr 1fr 1.2fr}
+html[data-night] body nav.quick{background:transparent!important}
+}
+@media(max-width:800px){.home-updates #solidarity{grid-column:1/-1;padding:0}.home-updates #solidarity summary{padding-inline:12px;gap:8px}}
+@media(max-width:350px){.home-updates #upcoming-hearings summary{flex-wrap:nowrap;gap:3px;padding-inline:6px}.home-updates .fold-title{font-size:13px}.home-updates .fold-chev{width:12px;flex:0 0 12px}}
