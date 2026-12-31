@@ -344,7 +344,7 @@
     </div>
   </footer>
 
-  <nav class="bottom-tabs" id="bottom-tabs" aria-label="빠른 이동">
+  <nav class="bottom-tabs" id="bottom-tabs" style="grid-template-columns:repeat(4,minmax(0,1fr))" aria-label="빠른 이동">
     <a class="btab" href="#top" data-btab="home">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>
       <span>홈</span>
@@ -354,7 +354,6 @@
       <span>재판</span>
     </a>
     
-    
     <button class="btab" type="button" id="more-tab" aria-controls="menu-panel" aria-expanded="false" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
       <span>더보기</span>
@@ -362,6 +361,6 @@
   </nav>
 
   <span id="live-status" class="sr-only" role="status" aria-live="polite"></span>
-  <script src="app.js?v=20261231-01" defer></script>
+  <script src="app.js?v=20261231-topics" defer></script>
 </body>
 </html>
