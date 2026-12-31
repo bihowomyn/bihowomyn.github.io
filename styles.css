@@ -502,7 +502,7 @@ main { max-width: var(--page-max); margin: 0 auto; padding: 0 16px; }
 .empty-title { font-weight: 800; font-size: 17px; }
 .empty-state .reset-btn { margin-top: 12px; }
 
-/* ---------- 연대 기록 ---------- */
+/* ---------- 비호 연대 기록 ---------- */
 .sol-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
 .sol-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; box-shadow: var(--shadow); }
 .sol-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }

@@ -1,13 +1,13 @@
 /* ==========================================================================
    비호 庇護 사법감시 아카이브
    data/cases.json(사건 102건) · data/solidarity.json(연대 98건) · data/policy.json(정책·법안 11건)을
-   읽어 첫 화면 · 사건 카드 · 연대 기록 · 정책·법안을 그립니다.
+   읽어 첫 화면 · 사건 카드 · 비호 연대 기록 · 정책·법안을 그립니다.
    데이터 기준: 102건 병합 반영 (2026-12-30, 공개 7fc4cf5 기준) · '수사 종결' 단계 신설
    ========================================================================== */
 (function () {
   "use strict";
 
-  var TYPE_LABEL = { criminal: "형사사건", civil: "민사", survivor: "생존자 연대" };
+  var TYPE_LABEL = { criminal: "형사", civil: "민사", survivor: "생존자 형사화" };
   var CRIMINAL_STAGES = ["investigation", "closed", "trial", "sentenced", "confirmed"];
 
   /* 승인된 형사절차 5단계 + 쉬운 설명 ('수사 종결' 단계 — 공소권 없음 종결 2건, 2026-12-30 신설) */
@@ -152,7 +152,7 @@
       if (/1심|진행/.test(label)) return "민사 재판 중";
       return "소송 진행";
     }
-    return c.phaseLabel || "생존자 연대";
+    return c.phaseLabel || "생존자 형사화";
   }
   /* 180일+ 후속 미확인 — 수사 중(investigation) 사건 가운데, 타임라인에 날짜가 적힌
      마지막 공개 절차(없으면 발생일)로부터 기준일(오늘, KST)까지 FOLLOWUP_DAYS일 이상 지나도록
@@ -875,7 +875,7 @@
     var relatedActs = solidarityForCase(num);
     if (relatedActs.length) {
       wrap.appendChild(el("div", { class: "cd-solidarity-row" },
-        el("button", { type: "button", class: "link-btn", dataset: { openSolidarity: String(num) }, "aria-label": "연관 연대 활동 " + relatedActs.length + "건 — 연대 기록에서 보기" },
+        el("button", { type: "button", class: "link-btn", dataset: { openSolidarity: String(num) }, "aria-label": "연관 연대 활동 " + relatedActs.length + "건 — 비호 연대 기록에서 보기" },
           "✊ 연관 연대 활동 " + relatedActs.length + "건 보기 〉")
       ));
     }
@@ -1153,7 +1153,7 @@
     });
   }
 
-  /* ---------- 연대 기록 98건 ---------- */
+  /* ---------- 비호 연대 기록 98건 ---------- */
   function solTypeLabel(key) {
     var types = (state.solidarity && state.solidarity.types) || [];
     for (var i = 0; i < types.length; i++) if (types[i].key === key) return types[i].label;
@@ -1229,7 +1229,7 @@
     if (state.sol.year !== "all") bits.push(state.sol.year + "년");
     if (state.sol.caseNum) bits.push("#" + pad2(state.sol.caseNum) + " 관련");
     if (q) bits.push("검색어 ‘" + state.sol.query.trim() + "’");
-    $("#sol-result-line").textContent = list.length ? bits.join(" · ") : "조건에 맞는 연대 기록이 없어요.";
+    $("#sol-result-line").textContent = list.length ? bits.join(" · ") : "조건에 맞는 비호 연대 기록이 없어요.";
     $("#solidarity-total-count").textContent = all.length + "건";
     renderSolidarityChips();
   }
@@ -1535,7 +1535,7 @@
       }
     });
 
-    /* 연대 기록 검색·필터 */
+    /* 비호 연대 기록 검색·필터 */
     var solInput = $("#solidarity-search"), solClear = $("#solidarity-search-clear");
     solInput.addEventListener("input", function () {
       state.sol.query = solInput.value;
@@ -1617,7 +1617,7 @@
       } catch (e) { /* 무시 */ }
 
       var live = $("#live-status");
-      if (live) live.textContent = "사건 " + state.cases.length + "건 · 연대 기록 " + state.solidarity.items.length + "건을 불러왔습니다.";
+      if (live) live.textContent = "사건 " + state.cases.length + "건 · 비호 연대 기록 " + state.solidarity.items.length + "건을 불러왔습니다.";
       document.documentElement.setAttribute("data-loaded", "1");
       /* #case-NN 해시로 들어온 경우 해당 사건 카드로 이동 */
       handleCaseHash();
