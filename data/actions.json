@@ -3,9 +3,9 @@
     "title": "연대행동",
     "lead": "국회 국민동의청원 목록입니다. 5만 명 동의 시 소관 상임위원회 심사 대상이 됩니다. 진행 중인 연대서명·탄원은 연대서명 섹션에서 확인하세요.",
     "signLead": "진행 중인 탄원·서명·연서명 링크를 모았습니다. 각 링크는 주최 측 구글폼으로 연결됩니다.",
-    "signNote": "마감일은 주최 측 공지 기준 · 2026. 12. 31. 기준 접수 중 확인",
-    "updatedAt": "2027-01-01",
-    "updatedText": "2027. 1. 1.(금) 02:30",
+    "signNote": "마감일은 주최 측 공지 기준 · 2027. 1. 2. 기준 접수·마감 상태 확인",
+    "updatedAt": "2027-01-02",
+    "updatedText": "2027. 1. 2.(토) 10:05",
     "note": "소리내봄(sorinaebom.kr) 참고 · 마감일은 주최 측 공지 기준",
     "counts": {
       "total": 16,
@@ -24,12 +24,12 @@
       "title": "장윤기 2심 엄벌탄원서",
       "summary": "전남광주에서 여성을 납치·성폭행 시도 후 살해하고 다른 여성을 살해하려 한 사건의 피고인 장윤기 2심 엄벌 탄원서. 1차 마감 2026. 12. 31., 2차 마감은 2심 선고 전까지.",
       "organizer": "탄원서 폼(구글폼)",
-      "deadline": "2026-12-31",
-      "deadlineText": "1차 2026. 12. 31. 마감 · 2차 2심 선고 전",
-      "deadlineNote": "1차 마감 2026. 12. 31. · 2차 마감 2심 선고 전까지",
+      "deadline": null,
+      "deadlineText": "1차 마감 경과(2026. 12. 31.) · 2차 2심 선고 전 접수 중",
+      "deadlineNote": "1차 마감 2026. 12. 31. 경과 · 2차 마감은 2심 선고 전까지(2심 2차 공판 2027. 1. 19. 16:00 예정) · 폼 접수 중(2027. 1. 2. 확인)",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLScPL9gPg_Fpy39aVqzXWC5Yng6lx4aHgljuMnT5sNMlNeqTSg/viewform",
       "relatedCases": [
-        339
+        343
       ]
     },
     {
@@ -38,9 +38,9 @@
       "title": "인천 남동구 홈플러스 푸드코트 사건 엄벌 요구 탄원 서명",
       "summary": "인천 남동구 홈플러스 푸드코트에서 발생한 여성 대상 사건의 엄벌을 요구하는 탄원 서명.",
       "organizer": "탄원서 폼(구글폼)",
-      "deadline": "2026-12-31",
-      "deadlineText": "~2026. 12. 31.",
-      "deadlineNote": "~2026. 12. 31.",
+      "deadline": null,
+      "deadlineText": "마감일 확인 중 · 폼 접수 가능(2027. 1. 2. 확인)",
+      "deadlineNote": "폼 본문에 마감일 표기 없음 · 2026. 12. 31. 마감·연장 공지 미확인 · 제출 버튼 활성(2027. 1. 2. 확인)",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSf-NX2M2wOtrHhoWRG8N_QN89omwDSjnIHLUrOYABwPIXSMMQ/viewform",
       "relatedCases": []
     },
@@ -50,12 +50,12 @@
       "title": "안산 주점 청소년 노동자 준강간 사건 엄벌 탄원서",
       "summary": "안산의 주점에서 일하던 청소년 노동자를 준강간한 사건의 엄벌을 요구하는 탄원서.",
       "organizer": "탄원서 폼(구글폼)",
-      "deadline": "2026-12-31",
-      "deadlineText": "~2026. 12. 31.",
-      "deadlineNote": "~2026. 12. 31.",
+      "deadline": null,
+      "deadlineText": "진행 중 · 마감일 공지 확인 중",
+      "deadlineNote": "공동대책위 '탄원·서명운동 지속' 방침(2026. 11. 16. 보도) · 폼 접수 가능(2027. 1. 2. 확인) · 구체 마감일 공지 미확인",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSdAZM-mZBWFd7vlfXnIEESbTwo5XfVO4i2zHUntwih4Mv6PMg/viewform",
       "relatedCases": [
-        278
+        284
       ]
     },
     {
@@ -64,12 +64,12 @@
       "title": "군산 교제폭력 정당방위 사건 생존자 연대의 편지 프로젝트",
       "summary": "군산 교제폭력 정당방위 사건 생존자에게 연대의 편지를 보내는 프로젝트. 폼 안내에 따라 월 1회 우편으로 전달됩니다.",
       "organizer": "연대의 편지 프로젝트(구글폼)",
-      "deadline": "2026-12-31",
-      "deadlineText": "~2026. 12. 31. (소리내봄 표기)",
-      "deadlineNote": "소리내봄 표기 ~2026. 12. 31. · 폼 본문 월 1회 우편 전달",
+      "deadline": null,
+      "deadlineText": "상시 접수(월 1회 우편 전달)",
+      "deadlineNote": "폼 본문: 월 1회 취합·인쇄 후 생존자에게 우편 전달 · 마감일 없음(2027. 1. 2. 확인)",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSdKZgtPUFQdb0KvdiidNw4ZfBX7ywSTkc7WFLW25EfGJJPw0Q/viewform",
       "relatedCases": [
-        75
+        81
       ]
     },
     {
@@ -78,12 +78,12 @@
       "title": "경남 창원 성폭력 생존자 ‘보복성 고소’(인용) 피해자 연대·선처 탄원",
       "summary": "여성의당이 모집하는 선처 탄원서. 과거 성폭력 사건의 상대 남성 측 고소로 스토킹 재판을 받는 생존자의 선처를 구합니다. ‘보복성 고소’는 여성의당의 표현(인용)입니다.",
       "organizer": "여성의당",
-      "deadline": "2026-12-31",
-      "deadlineText": "여성의당 12/25 공지 ‘올해 안(~12/31)’ · 소리내봄 ‘~2027. 1. 31.’",
-      "deadlineNote": "여성의당 12/25 공지 ‘올해 안(~12/31)’ · 소리내봄 ‘~2027. 1. 31.’",
-      "url": "https://forms.gle/bmR6sSTTNRe4tPVT8",
+      "deadline": "2027-01-14",
+      "deadlineText": "여성의당 2026. 12. 25. 공지 · 2027. 1. 14. 선고 전까지 모집",
+      "deadlineNote": "여성의당 2026. 12. 25. 공지 기준(2027. 1. 14. 선고 예정) · 폼 접수 가능(2027. 1. 2. 확인) · 소리내봄 '~2027. 1. 31.' 표기와 상충하나 주최 측 공지 기준",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSffRL_fZaJ007nAqzguNrtyoPAzLRlA8HEpES_eLTySTr77vg/viewform",
       "relatedCases": [
-        133
+        141
       ]
     },
     {
@@ -97,7 +97,7 @@
       "deadlineNote": "~2027. 1. 17.(일) 자정",
       "url": "https://docs.google.com/forms/d/e/1FAIpQLSfqaDvCj-BQY_Mde1iW-lCWxCTp3ZZaeiIp60h2a1DBljMTVg/viewform",
       "relatedCases": [
-        2
+        4
       ]
     },
     {
@@ -116,8 +116,8 @@
       "id": "petition-news-images-titles",
       "title": "뉴스의 허위·오인 유발 참고 이미지와 성별 편향적 제목 표기 개선에 관한 청원",
       "deadline": "2026-12-31",
-      "deadlineText": "~2026. 12. 31.",
-      "deadlineNote": "~2026. 12. 31.",
+      "deadlineText": "마감(2026. 12. 31.) · 종료 여부 미확인",
+      "deadlineNote": "동의 기간 2026. 12. 31. 경과(공개 집계 2026. 12. 14. 기준 14,321명 · 5만 명 미달) · 국회전자청원 페이지 접속 불가로 종료·회부 여부 미확인",
       "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5D48FF05E77E4FE7E064ECE7A7064E8B",
       "kind": "petition",
       "organizer": "국회 국민동의청원",
@@ -127,8 +127,8 @@
       "id": "petition-minor-digital-sex-crime",
       "title": "미성년자 디지털 성범죄 피해자의 반복 피해 방지와 실질적인 수사·보호 대책 마련 촉구에 관한 청원",
       "deadline": "2026-12-31",
-      "deadlineText": "~2026. 12. 31.",
-      "deadlineNote": "~2026. 12. 31.",
+      "deadlineText": "마감(2026. 12. 31.) · 종료 여부 미확인",
+      "deadlineNote": "동의 기간 2026. 12. 31. 경과(공개 집계 2026. 12. 14. 기준 943명 · 5만 명 미달) · 국회전자청원 페이지 접속 불가로 종료·회부 여부 미확인",
       "url": "https://petitions.assembly.go.kr/proceed/onGoingAll/5CB1AC76EF8734EDE064B49691C6967B",
       "kind": "petition",
       "organizer": "국회 국민동의청원",
